@@ -3,7 +3,7 @@ plugins {
 }
 
 // Verze MC / loaderu / Fabric API drž stejné jako ostatní Meow mody (viz AGENTS.md).
-version = '0.1.0-dev+26.3'
+version = '0.1.0+26.3'
 group = 'dev.meow.variants'
 
 loom {

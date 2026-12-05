@@ -9,7 +9,7 @@ Each mob gets its look once, when it first appears in the world. The look depend
 
 A place can have more than one look, so two creepers from the same jungle do not have to match. The looks are redesigned mobs, not recolours: growths, stone, ice, bones and wrappings that belong to the place.
 
-Creepers, zombies, skeletons, spiders and endermen are covered. Vanilla variants such as the husk, the stray or the bogged stay as they are.
+Creepers, zombies, skeletons, spiders and endermen are covered: 51 looks across 25 places, from sandstone creepers and ice-crusted zombies to crystal skeletons, poison-dart-frog spiders and endermen with wither-skeleton bones in the Nether. Zombies in a desert pyramid rise as mummies. Vanilla variants such as the husk, the stray or the bogged stay as they are.
 
 ## Add your own with a data pack
 
@@ -17,7 +17,7 @@ Every variant is one small JSON file with a texture and the conditions for it, i
 
 ## Compatibility
 
-The mod only swaps the texture. Models and animations stay vanilla, so it works next to mods that change mob behaviour or draw things on mobs. If you remove the mod, every mob returns to its vanilla look.
+The mod swaps the texture and draws small parts that stick out (hat brims, branches, icicles) on top of the vanilla model. Models and animations stay vanilla, so it works next to mods that change mob behaviour or draw things on mobs. If you remove the mod, every mob returns to its vanilla look.
 
 Operators can try looks with `/meow_variants set`, `reset` and `reroll`.
 

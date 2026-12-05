@@ -1514,7 +1514,7 @@ public final class VariantArt {
                 g.drawString(look.title(), cellLeft + (cellWidth - g.getFontMetrics().stringWidth(look.title())) / 2, cellHeight - 24);
                 g.setColor(new Color(0xD4DCCC));
                 g.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 13));
-                var note = column == 0 ? "vanilla" : look.key() + (column <= choice.kept().size() ? " · vybráno" : look.old() ? " · z minula" : " · nový");
+                var note = column == 0 ? "vanilla" : look.old() ? "z minula" : column > choice.kept().size() ? "nový" : "";
                 g.drawString(note, cellLeft + (cellWidth - g.getFontMetrics().stringWidth(note)) / 2, cellHeight - 8);
             }
             g.dispose();

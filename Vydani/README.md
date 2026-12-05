@@ -1,10 +1,10 @@
 # Vydání Mob Variants
 
-Zatím žádná vydaná verze. Mod je ve vývoji (`0.1.0-dev+26.3`), vzhledy se teprve vybírají.
+První verze `0.1.0+26.3` (alpha, 51 vzhledů) nahraná na Modrinth 5. prosince 2026, ID verze `q9eUb3Lw`.
 
 ## Projekt na Modrinthu
 
-Založen 5. prosince 2026 přes API jako **koncept (draft)**. Veřejně není vidět, ke schválení odeslaný není a nemá žádnou verzi.
+Založen 5. prosince 2026 přes API. Týž den **odeslán ke schválení** (stav `processing`, po schválení `unlisted` jako ostatní Meow mody): verze 0.1.0, galerie 5 obrázků (přehled vzhledů po mobech z `previewVariantArt`), prostředí Client / Server = Required / Required.
 
 | Pole | Hodnota |
 |---|---|
@@ -17,11 +17,9 @@ Založen 5. prosince 2026 přes API jako **koncept (draft)**. Veřejně není vi
 | Categories | Mobs, navíc Decoration |
 | License | All Rights Reserved (stejně jako Fletching Table) |
 
-## Co ještě chybí před odesláním ke schválení
+## Co zbývá
 
-- hotové vzhledy ve hře a první verze (JAR, Fabric 26.3, závislost Fabric API)
-- prostředí Client / Server = Required / Required. Přes API se u projektu bez verze nenastavilo, zůstalo „unknown“; nastavit s první verzí nebo na webu
-- ikona 512 × 512 a snímky do galerie
-- popis přepsat podle skutečného obsahu první verze (teď popisuje záměr)
+- test ve hře (vyčnívající části zatím ve hře nikdo neviděl)
+- snímky ze hry do galerie místo přehledu vzhledů
 
 Token je v proměnné prostředí `MODRINTH_API_KEY` (uživatelská). Do repozitáře ani do logů se nezapisuje.
