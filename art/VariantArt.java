@@ -1056,11 +1056,11 @@ public final class VariantArt {
                     "....sSsSsS....", "sSsS.....sSsSs", "..sSsSsSsSs...", "sSsSs...sSsSsS", ".sSsSsSsSsSsS.", "sSsSsSsSsSsSsS")));
     }
 
-    /** What was chosen on the chooser page so far, by its letters: A designs(), B C approaches(), D E F secondRound(), G H I thirdRound(), J K L fourthRound(), M N O fifthRound(), P Q R sixthRound(), S T U seventhRound(), V W Y eighthRound(). X is never a letter: it means none of these. */
+    /** What was chosen on the chooser page so far, by its letters: A designs(), B C approaches(), D E F secondRound(), G H I thirdRound(), J K L fourthRound(), M N O fifthRound(), P Q R sixthRound(), S T U seventhRound(), V W Y eighthRound(), then ninthRound() (letters follow on in each place). X is never a letter: it means none of these. */
     private static final Map<String, String> KEPT = Map.ofEntries(
-        Map.entry("creeper/desert", "BC"), Map.entry("creeper/badlands", "AC"), Map.entry("creeper/snowy", "CE"), Map.entry("creeper/jungle", "DF"),
+        Map.entry("creeper/desert", "BC"), Map.entry("creeper/badlands", "AC"), Map.entry("creeper/snowy", "C"),
         Map.entry("creeper/swamp", "AG"), Map.entry("creeper/cave", "CI"),
-        Map.entry("zombie/snowy", "C"), Map.entry("zombie/jungle", "U"), Map.entry("zombie/swamp", "AJ"), Map.entry("zombie/cave", "AI"), Map.entry("zombie/mummy", "ADE"),
+        Map.entry("zombie/snowy", "CVW"), Map.entry("zombie/jungle", "UW"), Map.entry("zombie/swamp", "AJ"), Map.entry("zombie/cave", "AI"), Map.entry("zombie/mummy", "ADE"),
         Map.entry("skeleton/desert", "IL"), Map.entry("skeleton/badlands", "AB"), Map.entry("skeleton/jungle", "FG"), Map.entry("skeleton/cave", "AJ"),
         Map.entry("spider/desert", "GHI"), Map.entry("spider/snowy", "CE"), Map.entry("spider/jungle", "AD"), Map.entry("spider/swamp", "BE"), Map.entry("spider/cave", "CD"),
         Map.entry("enderman/warped", "AD"), Map.entry("enderman/nether", "JM"), Map.entry("enderman/snowy", "OP"), Map.entry("enderman/desert", "JN"));
@@ -1535,7 +1535,10 @@ public final class VariantArt {
      * The first letter still on offer in a place next to the newest round. A place answered with X loses
      * everything shown there so far; one left undecided keeps the earlier looks from D on.
      */
-    private static final Map<String, Character> ON_OFFER_FROM = Map.of("zombie/snowy", 'V', "zombie/jungle", 'V');
+    private static final Map<String, Character> ON_OFFER_FROM = Map.of();
+
+    /** Earlier looks the user turned down after all; never offered again. */
+    private static final Map<String, String> REJECTED = Map.of("creeper/snowy", "E");
 
     /** Letters by position in a place's rounds, skipping X, which on the page means "none of these". */
     private static final String LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWYZ";
@@ -2433,6 +2436,59 @@ public final class VariantArt {
         return plain;
     }
 
+    /**
+     * Ninth round: the creeper in snow and in the jungle again. The user does not remember choosing the igloo
+     * in snow or anything in the jungle, so those choices were taken back. Natural and muted, like the creeper
+     * looks that were chosen elsewhere (sandstone, layered rock, mud, mangrove bark, dripstone): the mob made
+     * of what lies around it.
+     */
+    private static Map<String, List<Design>> ninthRound() {
+        var again = new LinkedHashMap<String, List<Design>>();
+        Rect[] head = HEAD.sides(), body = CREEPER_BODY.sides(), legs = CREEPER_LEG.sides();
+        Rect[] whole = join(head, body, legs);
+        Rect face = HEAD.front(), top = HEAD.top(), chest = CREEPER_BODY.front();
+        var rime = pal('f', 0xB8CCD4, 'F', 0xDCE8EC);
+        again.put("creeper/snowy", List.of(
+            alt("creeper", "balvan pod sněhem")
+                .colour(ramp(Zone.ALL, 0x16181A, 0x3E4246, 0x62666A, 0x84888C, 0xA6AAAE))
+                .detail(material("cobblestone", 0.85f, Cover.ALL, whole), material("snow", 0.95f, Cover.ALL, top),
+                    material("snow", 0.92f, Cover.settled(2, 2001), join(head, body)), material("snow", 0.8f, Cover.settled(1, 2002), legs),
+                    keepDark(0.3f, 0x0E1012, face))
+                .extra("head", 0, -1, SNOW, ".wWwwWw."),
+            alt("creeper", "ledová kra")
+                .colour(ramp(Zone.ALL, 0x141C22, 0x34444E, 0x56686E, 0x7C8C92, 0xA4B2B6))
+                .detail(material("packed_ice", 0.4f, Cover.ALL, whole), material("snow", 0.92f, Cover.ALL, top), material("snow", 0.9f, Cover.settled(1, 2011), join(head, body)),
+                    paint(chest, 0, 1, pal('c', 0x2A3840), "..c.....", "..cc....", "...c..c.", "...cc.c.", "....cc..", "....c...", "...cc..."),
+                    keepDark(0.3f, 0x0C1216, face))
+                .extra("body", 8, 2, FROST, "i", "I"),
+            alt("creeper", "omrzlý")
+                .colour(ramp(Zone.ALL, 0x0C140E, 0x243426, 0x3E5240, 0x5E705E, 0x86968A))
+                .detail(paint(chest, 0, 0, rime, "f.......", ".f....f.", ".Ff..f..", "..f.fF..", "..fFf...", "...f....", "...f..f.", "...ff.F.", "....fff.", ".....f..", ".....f.."),
+                    paint(CREEPER_BODY.back(), 0, 1, rime, "....f...", "....fF..", ".f...f..", ".ff..f..", "..Ffff..", "...f...."),
+                    specks(0xDCE8EC, 0.05f, 0.85f, 2021, whole), material("snow", 0.92f, Cover.ALL, top), material("snow", 0.85f, Cover.settled(1, 2022), head),
+                    keepDark(0.3f, 0x080C08, face))
+                .extra("head", 1, -2, rime, ".f..F.", "fFffFf")));
+        var moss = pal('l', 0x4E6A2E, 'L', 0x3A5224, 'v', 0x5E7A36);
+        again.put("creeper/jungle", List.of(
+            alt("creeper", "z mechového kamene")
+                .colour(ramp(Zone.ALL, 0x141612, 0x3A3E36, 0x5A5E52, 0x7A7E70, 0x9A9E8E))
+                .detail(material("mossy_cobblestone", 0.9f, Cover.ALL, whole), keepDark(0.3f, 0x0C0E0A, face)),
+            alt("creeper", "z kmene")
+                .colour(ramp(Zone.ALL, 0x1A120A, 0x3E2E1C, 0x5E4A30, 0x7E6646, 0x9C845E))
+                .detail(material("jungle_log", 0.9f, Cover.ALL, whole), material("moss_block", 0.8f, Cover.blobs(0.22f, 2.2f, 2031), whole),
+                    keepDark(0.3f, 0x0E0A06, face))
+                .extra("head", 1, -1, moss, "l.Lv.l")
+                .extra("body", 8, 4, moss, "l", "L"),
+            alt("creeper", "zarostlý mechem")
+                .colour(ramp(Zone.ALL, 0x0E140A, 0x26321C, 0x3E4C2C, 0x5A6A40, 0x7A8A58))
+                .detail(material("moss_block", 0.85f, Cover.blobs(0.45f, 2.4f, 2041), whole), material("rooted_dirt", 0.6f, Cover.climbing(2, 2042), legs),
+                    keepDark(0.3f, 0x080A06, face))
+                .extra("head", 8, 2, moss, "l", "v", "L", "l")
+                .extra("head", -1, 3, moss, "v", "l", "L")
+                .extra("body", 8, 6, moss, "L", "l", "v")));
+        return again;
+    }
+
     // ---- Mobs ------------------------------------------------------------------------------------------------
 
     /** A face of the texture drawn flat on the preview doll. Flip mirrors it, for the limb on the other side. */
@@ -2513,7 +2569,8 @@ public final class VariantArt {
             var last = fifthRound();
             var sixth = sixthRound();
             var seventh = seventhRound();
-            var newest = eighthRound();
+            var eighth = eighthRound();
+            var newest = ninthRound();
             var choices = new ArrayList<Choice>();
             for (var design : designs()) {
                 var mob = MOBS.get(design.mob);
@@ -2524,7 +2581,7 @@ public final class VariantArt {
                     write(render(jar, mob.baby(), design, false), new File(output, path + "_baby.png"));
                 if (!choosing) continue;
                 var key = design.mob + "/" + design.name;
-                // By letter: A, then B C, then D E F, then G H I, then J K L, then M N O, then P Q R, then S T U, then V W Y.
+                // By letter: A, then B C, then D E F, then G H I, then J K L, then M N O, then P Q R, then S T U, then V W Y, then the ninth round.
                 var rounds = new ArrayList<>(List.of(design));
                 rounds.addAll(others.getOrDefault(key, List.of()));
                 rounds.addAll(more.getOrDefault(key, List.of()));
@@ -2533,6 +2590,7 @@ public final class VariantArt {
                 rounds.addAll(last.getOrDefault(key, List.of()));
                 rounds.addAll(sixth.getOrDefault(key, List.of()));
                 rounds.addAll(seventh.getOrDefault(key, List.of()));
+                rounds.addAll(eighth.getOrDefault(key, List.of()));
                 rounds.addAll(newest.getOrDefault(key, List.of()));
                 var chosen = KEPT.getOrDefault(key, "");
                 var kept = new ArrayList<Look>();
@@ -2543,10 +2601,11 @@ public final class VariantArt {
                 }
                 // Still short of two looks: the newest round first, then the earlier one where it was left undecided.
                 if (kept.size() < 2 && newest.containsKey(key) && !SKIPPED.contains(key)) {
-                    for (int i = 21; i < rounds.size(); i++)
+                    int fresh = rounds.size() - newest.get(key).size();
+                    for (int i = fresh; i < rounds.size(); i++)
                         offered.add(new Look(String.valueOf(letter(i)), rounds.get(i).title, render(jar, mob.base(), rounds.get(i), true), rounds.get(i).extras, false));
-                    for (int i = index(ON_OFFER_FROM.getOrDefault(key, 'D')); i < 21; i++)
-                        if (chosen.indexOf(letter(i)) < 0)
+                    for (int i = index(ON_OFFER_FROM.getOrDefault(key, 'D')); i < fresh; i++)
+                        if (chosen.indexOf(letter(i)) < 0 && REJECTED.getOrDefault(key, "").indexOf(letter(i)) < 0)
                             offered.add(new Look(String.valueOf(letter(i)), rounds.get(i).title, render(jar, mob.base(), rounds.get(i), true), rounds.get(i).extras, true));
                 }
                 choices.add(new Choice(design.mob, design.name, design.place, kept, offered));
