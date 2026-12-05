@@ -1,0 +1,4 @@
+{
+  "commands.meow_variants.changed": "Changed the look of %s mob(s) to %s",
+  "commands.meow_variants.none": "No targeted mob can wear that look"
+}

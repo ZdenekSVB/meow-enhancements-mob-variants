@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mob Variants – výběr vzhledů (8. kolo)</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#1d2330;color:#e8e2d4;font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:22px 24px 60px}
+h1{font-size:20px;margin:0 0 4px}
+h2{font-size:17px;margin:34px 0 12px;color:#f3e2b8;display:flex;align-items:center;gap:14px;border-top:1px solid #333c52;padding-top:16px}
+h2 img{background:#8792a3;border-radius:5px}
+.sub{color:#9aa3b5;margin:0 0 6px}
+img{image-rendering:pixelated;display:block}
+b.k{background:#141922;border-radius:4px;padding:0 7px;color:#f2c94c}
+.legend{display:flex;gap:20px;flex-wrap:wrap;margin:12px 0 0;color:#c9c2b2}
+.legend span{display:flex;gap:7px;align-items:center}
+button{background:#3a4560;color:#fff;border:0;border-radius:5px;padding:5px 11px;cursor:pointer;font:inherit}
+button:hover{background:#4a5677}
+.place{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;margin-bottom:12px}
+.place .who{font-weight:600;text-align:right;color:#f3e2b8}
+.place .who small{display:block;font-weight:400;color:#9aa3b5}
+.place.ok .who small{color:#7fcf8a}
+.place.done{opacity:.6}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch}
+.card{background:#2a3142;border:2px solid transparent;border-radius:8px;padding:8px 9px 9px;cursor:pointer;transition:border-color .1s;user-select:none}
+.card:hover{border-color:#4a5677}
+.card.on{border-color:#f2c94c;background:#3a4257}
+.card.kept,.card.kept:hover{border-color:#4f9a5c;background:#26382f;cursor:default}
+.card.kept b.k{color:#7fcf8a}
+.card .lbl{font-weight:600;margin-bottom:6px;display:flex;gap:7px;align-items:center;white-space:nowrap}
+.card .pic{background:#8792a3;border-radius:5px;display:flex;justify-content:center}
+.card.on .pic{background:#a3aebf}
+.card.no{display:flex;align-items:center;justify-content:center;min-width:54px;color:#77819a;font-size:24px}
+.card.no.on{border-color:#e06c5a;color:#e06c5a;background:#3a2c30}
+.card.no small{display:block;font-size:11px;margin-left:5px}
+.why{flex-basis:100%;display:flex;gap:6px;flex-wrap:wrap;align-items:center;color:#9aa3b5;font-size:12px}
+.chip{background:#2a3142;border:1px solid #3a4560;border-radius:12px;padding:2px 10px;cursor:pointer;color:#c9c2b2;user-select:none}
+.chip:hover{border-color:#4a5677}
+.chip.on{border-color:#f2c94c;color:#f2c94c;background:#3a4257}
+.card.skip.on{border-color:#9aa3b5;color:#c9d0de;background:#30364a}
+.sep{align-self:center;color:#77819a;font-size:20px;padding:0 2px}
+.sep.txt{font-size:12px;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:1px}
+.card.old{background:#252b3a}
+.card.old .lbl{color:#b3ac9c}
+#pick{position:sticky;bottom:0;margin-top:26px;background:#141922;border:1px solid #3a4560;border-radius:8px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#pick code{flex:1 1 420px;background:#2a3142;padding:5px 9px;border-radius:4px;color:#f2c94c;font:12px/1.5 Consolas,monospace;max-height:5.2em;overflow:auto;user-select:all}
+#pick input{flex:1 1 220px;background:#2a3142;border:1px solid #3a4560;border-radius:5px;color:#e8e2d4;padding:5px 9px;font:inherit}
+#count{color:#9aa3b5;white-space:nowrap}
+@media(max-width:640px){main{padding:14px 10px 40px}.place{grid-template-columns:1fr}.place .who{text-align:left}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Mob Variants – 8. kolo výběru</h1>
+  <p class="sub">Zbývá po jednom vzhledu: zombie ve sněhu (ledovec máš) a v džungli (liány máš). Podle tvých důvodů jsou nové návrhy tlumené a bez roztomilostí – šedé mrtvé tělo, vybledlé oblečení a jen to, co v tom místě opravdu leží (sníh, led, kožešina; kořeny, mech a choroše, spadané listí). Písmeno X přeskakuju, to je „nic z toho“. <b>✓ stačí</b> = jeden vzhled tady stačí.</p>
+  <div class="legend">
+    <span><b class="k">✓</b>vybráno dřív</span>
+    <span><b class="k">V</b><b class="k">W</b><b class="k">Y</b>nové návrhy</span>
+  </div>
+  <div id="app"></div>
+  <div id="pick">
+    <span id="count"></span>
+    <code id="pickTxt"></code>
+    <input id="note" placeholder="poznámka (nepovinné)">
+    <button id="copy">Zkopírovat</button>
+    <button id="clear">Vymazat</button>
+  </div>
+</main>
+<script>
+const MOBS=/*DATA*/[];
+const KEY='meow-variants-vyber-8';
+let S={},W={},NOTE='';
+const WHY=['moc obyčejné','moc barevné','moc dětské','nehodí se k místu','chci strašidelnější','chci víc přírodní','chci postavu','chci zvíře','chci něco jako ledovec'];
+try{const saved=JSON.parse(localStorage.getItem(KEY))||{};S=saved.pick||{};W=saved.why||{};NOTE=saved.note||''}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({pick:S,why:W,note:NOTE}))}catch(e){}}
+function card(m,p,l,zoom){
+ const pic=`<div class="pic"><img src="${l.img}" style="width:${m.w*zoom}px;height:${m.h*zoom}px" alt="${l.title}"></div>`;
+ return l.kept?`<div class="card kept"><div class="lbl"><b class="k">✓</b>${l.title}</div>${pic}</div>`
+  :`<div class="card${l.old?' old':''}" data-pick="${m.id}/${p.id}:${l.key}"><div class="lbl"><b class="k">${l.key}</b>${l.title}</div>${pic}</div>`;
+}
+function build(){
+ document.getElementById('app').innerHTML=MOBS.map(m=>
+  `<h2><img src="${m.vanilla}" style="width:${m.w*2}px;height:${m.h*2}px" title="vanilla"><span>${m.name}</span></h2>`+
+  m.places.map(p=>{const kept=p.looks.filter(l=>l.kept),fresh=p.looks.filter(l=>!l.kept&&!l.old),old=p.looks.filter(l=>l.old);
+   if(!p.need)return `<div class="place done"><div class="who">${p.place}<small>${kept.length?'✓ hotovo':'– vynecháno'}</small></div><div class="row">${kept.map(l=>card(m,p,l,Math.max(2,m.zoom-2))).join('')}</div></div>`;
+   return `<div class="place" data-place="${m.id}/${p.id}"><div class="who">${p.place}<small></small></div><div class="row">`+
+    kept.map(l=>card(m,p,l,m.zoom)).join('')+(kept.length?'<span class="sep">+</span>':'')+fresh.map(l=>card(m,p,l,m.zoom)).join('')+(old.length?'<span class="sep txt">z minula</span>':'')+old.map(l=>card(m,p,l,m.zoom)).join('')+
+    `<div class="card no" data-pick="${m.id}/${p.id}:X" title="nic z toho – zkusit jinak">✗</div>`+(kept.length?`<div class="card no skip" data-pick="${m.id}/${p.id}:=" title="jeden vzhled tady stačí">✓<small>stačí</small></div>`:`<div class="card no skip" data-pick="${m.id}/${p.id}:-" title="tady variantu nechci – místo vynechat">–</div>`)+`<div class="why">proč ne:${WHY.map((w,i)=>`<span class="chip" data-why="${m.id}/${p.id}:${i}">${w}</span>`).join('')}</div></div></div>`}).join('')).join('');
+ document.getElementById('note').value=NOTE;
+}
+const open=()=>MOBS.flatMap(m=>m.places.filter(p=>p.need).map(p=>({m,p,id:m.id+'/'+p.id})));
+const WORD={'-':'vynechat','=':'stačí'},LONE=s=>s==='X'||s==='-'||s==='=';
+function done(o){const s=S[o.id]||'';return LONE(s)||s.length>=o.p.need}
+function code(){
+ const text=MOBS.map(m=>{const rows=m.places.filter(p=>p.need);
+  return rows.length?m.id+': '+rows.map(p=>p.place+' '+(WORD[S[m.id+'/'+p.id]]||(S[m.id+'/'+p.id]||'?').split('').join('+'))+((W[m.id+'/'+p.id]||[]).length?' ['+W[m.id+'/'+p.id].map(i=>WHY[i]).join(', ')+']':'')).join(', '):''}).filter(Boolean).join(' | ');
+ return NOTE.trim()?text+' | pozn: '+NOTE.trim():text;
+}
+function update(){
+ for(const c of document.querySelectorAll('[data-pick]')){const[id,k]=c.dataset.pick.split(':');c.classList.toggle('on',(S[id]||'').includes(k))}
+ for(const c of document.querySelectorAll('[data-why]')){const[id,i]=c.dataset.why.split(':');c.classList.toggle('on',(W[id]||[]).includes(+i))}
+ const all=open();
+ for(const o of all){const row=document.querySelector(`[data-place="${o.id}"]`),s=S[o.id]||'',left=o.p.need-(LONE(s)?0:s.length);
+  row.classList.toggle('ok',done(o));
+  row.querySelector('small').textContent=s==='X'?'zkusit jinak':WORD[s]?WORD[s]:left>0?`vyber ještě ${left}`:'✓ vybráno'}
+ document.getElementById('count').textContent=`Tvůj výběr ${all.filter(done).length}/${all.length}:`;
+ document.getElementById('pickTxt').textContent=code();
+}
+function toggle(id,k){
+ let s=S[id]||'';
+ if(LONE(k))s=s===k?'':k;
+ else{s=s.replace(/[X=-]/g,'');s=s.includes(k)?s.replace(k,''):[...s+k].sort().join('')}
+ if(s)S[id]=s;else delete S[id];
+}
+function copied(button){button.textContent='Zkopírováno';setTimeout(()=>button.textContent='Zkopírovat',1200)}
+function copy(button){
+ const box=document.getElementById('pickTxt');
+ const select=()=>{const range=document.createRange();range.selectNodeContents(box);const sel=getSelection();sel.removeAllRanges();sel.addRange(range);try{document.execCommand('copy')}catch(e){}copied(button)};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(box.textContent).then(()=>copied(button),select);else select();
+}
+document.addEventListener('click',e=>{
+ const y=e.target.closest('[data-why]');
+ if(y){const[id,i]=y.dataset.why.split(':');const list=W[id]||[];W[id]=list.includes(+i)?list.filter(x=>x!==+i):[...list,+i].sort((a,b)=>a-b);save();update();return}
+ const c=e.target.closest('[data-pick]');
+ if(c){const[id,k]=c.dataset.pick.split(':');toggle(id,k);save();update();return}
+ if(e.target.id==='copy')copy(e.target);
+ if(e.target.id==='clear'){S={};W={};NOTE='';document.getElementById('note').value='';save();update()}
+});
+document.getElementById('note').addEventListener('input',e=>{NOTE=e.target.value;save();update()});
+build();update();
+</script>
+</body>
+</html>

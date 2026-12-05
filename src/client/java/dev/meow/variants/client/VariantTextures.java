@@ -1,0 +1,43 @@
+package dev.meow.variants.client;
+
+import dev.meow.variants.MeowVariants;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
+import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.LivingEntity;
+
+/** Turns the variant a mob wears into the texture to draw it with. */
+public final class VariantTextures {
+    /** Texture replacing the mob's own one for this frame; absent means the ordinary look. */
+    public static final RenderStateDataKey<Identifier> TEXTURE = RenderStateDataKey.create();
+
+    /** Asset id to its texture file, empty when no resource pack has it. Cleared on resource reload. */
+    private static final Map<Identifier, Optional<Identifier>> FILES = new ConcurrentHashMap<>();
+
+    private VariantTextures() {
+    }
+
+    public static Identifier of(LivingEntity entity, boolean baby) {
+        var worn = entity.getAttached(MeowVariants.VARIANT);
+        if (worn == null || worn.equals(MeowVariants.NONE)) return null;
+        var registry = entity.registryAccess().lookup(MeowVariants.VARIANTS);
+        if (registry.isEmpty()) return null;
+        var variant = registry.get().getValue(worn);
+        if (variant == null) return null;
+        // Babies of some mobs use their own texture layout, so they only change when the variant has one for them.
+        var asset = baby ? variant.babyAssetId().orElse(null) : variant.assetId();
+        return asset == null ? null : FILES.computeIfAbsent(asset, VariantTextures::file).orElse(null);
+    }
+
+    static void forgetFiles() {
+        FILES.clear();
+    }
+
+    private static Optional<Identifier> file(Identifier asset) {
+        var file = asset.withPath(path -> "textures/" + path + ".png");
+        return Minecraft.getInstance().getResourceManager().getResource(file).map(resource -> file);
+    }
+}

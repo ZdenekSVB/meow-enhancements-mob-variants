@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "meow_variants",
+  "version": "${version}",
+  "name": "Meow Enhancements — Mob Variants",
+  "description": "Mobs look different depending on where they come from: desert creepers, frozen zombies, mossy skeletons and more. Add your own with a data pack.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.meow.variants.MeowVariants"],
+    "client": ["dev.meow.variants.client.MeowVariantsClient"]
+  },
+  "mixins": [
+    {"config": "meow_variants.client.mixins.json", "environment": "client"}
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

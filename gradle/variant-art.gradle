@@ -1,0 +1,37 @@
+// Variant textures are drawn over the vanilla ones at build time (see art/VariantArt.java).
+// A hand-drawn PNG at the same path in src/client/resources replaces the generated one.
+def variantArt = layout.buildDirectory.dir('generated/variant-art')
+def handDrawn = 'src/client/resources'
+def launcher = javaToolchains.launcherFor(java.toolchain)
+def vanillaClientJar = {
+    sourceSets.client.compileClasspath.files.find { file ->
+        file.name.endsWith('.jar') && new java.util.zip.ZipFile(file).withCloseable {
+            it.getEntry('assets/minecraft/textures/entity/creeper/creeper.png') != null
+        }
+    }
+}
+
+def makeVariantArt = tasks.register('generateVariantArt', Exec) {
+    inputs.file('art/VariantArt.java')
+    inputs.files(fileTree(handDrawn) { include 'assets/meow_variants/textures/entity/**/*.png' })
+    outputs.dir(variantArt)
+    doFirst {
+        delete variantArt
+        commandLine launcher.get().executablePath.asFile, 'art/VariantArt.java', vanillaClientJar(),
+            variantArt.get().asFile, file(handDrawn)
+    }
+}
+
+// For choosing looks: a page to click the choice together (it composes a code to send back) and the same as a sheet.
+// ./gradlew previewVariantArt
+tasks.register('previewVariantArt', Exec) {
+    doFirst {
+        commandLine launcher.get().executablePath.asFile, 'art/VariantArt.java', vanillaClientJar(),
+            new File(temporaryDir, 'textures'), file(handDrawn), file('Navrhy/navrhy-varianty.png'),
+            file('art/vyber-sablona.html'), file('Navrhy/vyber-variant.html')
+    }
+}
+
+tasks.named('processClientResources') {
+    from(makeVariantArt)
+}

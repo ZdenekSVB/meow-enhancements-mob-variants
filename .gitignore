@@ -1,0 +1,9 @@
+.gradle/
+build/
+run/
+.idea/
+*.iml
+*.log
+
+# Vygenerované náhledy výběru (obsahují pixely z vanilla textur, jdou znovu vytvořit přes previewVariantArt)
+Navrhy/

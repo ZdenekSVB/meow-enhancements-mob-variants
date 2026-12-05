@@ -1,0 +1,13 @@
+{
+  "entity": "minecraft:skeleton",
+  "asset_id": "meow_variants:entity/skeleton/jungle",
+  "spawn_conditions": [
+    {
+      "priority": 1,
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": "#meow_variants:jungle"
+      }
+    }
+  ]
+}
