@@ -15,16 +15,18 @@ import net.minecraft.world.entity.animal.cow.Cow;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.zombie.Zombie;
 import net.minecraft.world.entity.variant.SpawnContext;
+import net.minecraft.world.entity.variant.StructureCheck;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.levelgen.structure.BuiltinStructures;
 import net.minecraft.world.phys.Vec3;
 
 public final class VariantGameTest {
     @GameTest
     public void shippedVariantsLoad(GameTestHelper test) {
         var registry = test.getLevel().registryAccess().lookupOrThrow(MeowVariants.VARIANTS);
-        test.assertValueEqual(registry.size(), 24, "shipped variants");
+        test.assertValueEqual(registry.size(), 51, "shipped variants");
         registry.listElements().forEach(variant -> test.assertTrue(variant.value().entities().size() > 0,
             variant.key().identifier() + " names no mob"));
         test.succeed();
@@ -38,6 +40,8 @@ public final class VariantGameTest {
         try {
             biome(test, pos, Biomes.DESERT);
             expect(test, new Creeper(EntityTypes.CREEPER, level), pos, "creeper/desert");
+            // The zombie of the desert keeps its vanilla look (the husk is the desert's own), the mummy is only for the pyramid.
+            expect(test, new Zombie(EntityTypes.ZOMBIE, level), pos, "none");
             biome(test, pos, Biomes.SNOWY_PLAINS);
             expect(test, new Zombie(EntityTypes.ZOMBIE, level), pos, "zombie/snowy");
             expect(test, new Creeper(EntityTypes.CREEPER, level), pos, "creeper/snowy");
@@ -46,6 +50,37 @@ public final class VariantGameTest {
         } finally {
             FillBiomeCommand.fill(level, pos.offset(-7, -7, -7), pos.offset(7, 7, 7), original);
         }
+        test.succeed();
+    }
+
+    @GameTest
+    public void aPlaceMixesItsLooks(GameTestHelper test) {
+        var pos = test.absolutePos(new BlockPos(1, 40, 1));
+        var level = test.getLevel();
+        var original = level.getBiome(pos);
+        var seen = new java.util.HashSet<Identifier>();
+        try {
+            biome(test, pos, Biomes.SNOWY_PLAINS);
+            for (int i = 0; i < 40; i++) seen.add(expect(test, new Zombie(EntityTypes.ZOMBIE, level), pos, "zombie/snowy"));
+        } finally {
+            FillBiomeCommand.fill(level, pos.offset(-7, -7, -7), pos.offset(7, 7, 7), original);
+        }
+        // Three looks of equal priority: forty zombies all in one of them would be a broken pick, not bad luck.
+        test.assertTrue(seen.size() > 1, "snowy zombies all wear " + seen);
+        test.succeed();
+    }
+
+    @GameTest
+    public void mummiesOnlyInThePyramid(GameTestHelper test) {
+        var registry = test.getLevel().registryAccess().lookupOrThrow(MeowVariants.VARIANTS);
+        var mummies = registry.listElements().filter(variant -> variant.key().identifier().getPath().startsWith("zombie/mummy/")).toList();
+        test.assertValueEqual(mummies.size(), 3, "mummy looks");
+        for (var mummy : mummies)
+            for (var selector : mummy.value().spawnConditions().selectors())
+                test.assertTrue(selector.condition().orElse(null) instanceof StructureCheck check
+                        && check.requiredStructures().size() == 1
+                        && check.requiredStructures().get(0).is(BuiltinStructures.DESERT_PYRAMID),
+                    mummy.key().identifier() + " may show up outside the desert pyramid");
         test.succeed();
     }
 
@@ -101,11 +136,15 @@ public final class VariantGameTest {
             level.registryAccess().lookupOrThrow(Registries.BIOME).getOrThrow(biome));
     }
 
-    private static void expect(GameTestHelper test, Mob mob, BlockPos pos, String look) {
+    /** Places the mob and checks it wears one of the looks of the place ("creeper/desert"), or none. */
+    private static Identifier expect(GameTestHelper test, Mob mob, BlockPos pos, String place) {
         place(test, mob, pos);
         Identifier worn = mob.getAttached(MeowVariants.VARIANT);
         mob.discard();
-        test.assertValueEqual(worn, MeowVariants.id(look), mob.getType().toShortString() + " at " + pos);
+        String where = mob.getType().toShortString() + " at " + pos + " wears " + worn;
+        if (place.equals("none")) test.assertValueEqual(worn, MeowVariants.NONE, where);
+        else test.assertTrue(worn != null && worn.getNamespace().equals(MeowVariants.MOD_ID) && worn.getPath().startsWith(place + "/"), where + ", not one of " + place);
+        return worn;
     }
 
     private static void place(GameTestHelper test, Mob mob, BlockPos pos) {

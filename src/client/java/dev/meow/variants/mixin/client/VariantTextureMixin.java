@@ -2,6 +2,7 @@ package dev.meow.variants.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import dev.meow.variants.client.VariantExtras;
 import dev.meow.variants.client.VariantTextures;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
@@ -23,6 +24,8 @@ abstract class VariantTextureMixin<S extends LivingEntityRenderState> {
         at = @At("TAIL"))
     private void meow_variants$rememberTexture(LivingEntity entity, S state, float delta, CallbackInfo ci) {
         state.setData(VariantTextures.TEXTURE, VariantTextures.of(entity, state.isBaby));
+        // Extras are drawn for the grown-up model only: babies are shaped differently.
+        state.setData(VariantExtras.EXTRAS, state.isBaby ? null : VariantExtras.of(entity));
     }
 
     @ModifyExpressionValue(method = "getRenderType", at = @At(value = "INVOKE",

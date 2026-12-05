@@ -1,0 +1,27 @@
+{
+  "entity": "minecraft:zombie",
+  "asset_id": "meow_variants:entity/zombie/cave/hornik",
+  "baby_asset_id": "meow_variants:entity/zombie/cave/hornik_baby",
+  "spawn_conditions": [
+    {
+      "priority": 2,
+      "condition": {
+        "type": "meow_variants:all_of",
+        "conditions": [
+          {
+            "type": "minecraft:biome",
+            "biomes": "#minecraft:is_overworld"
+          },
+          {
+            "type": "meow_variants:height",
+            "max_y": 8
+          },
+          {
+            "type": "meow_variants:sky",
+            "visible": false
+          }
+        ]
+      }
+    }
+  ]
+}

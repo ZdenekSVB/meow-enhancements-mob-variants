@@ -1,0 +1,14 @@
+{
+  "entity": "minecraft:zombie",
+  "asset_id": "meow_variants:entity/zombie/jungle/s_chorosi",
+  "baby_asset_id": "meow_variants:entity/zombie/jungle/s_chorosi_baby",
+  "spawn_conditions": [
+    {
+      "priority": 1,
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": "#meow_variants:jungle"
+      }
+    }
+  ]
+}

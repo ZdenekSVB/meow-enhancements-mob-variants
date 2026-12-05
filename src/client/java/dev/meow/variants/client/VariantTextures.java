@@ -21,6 +21,12 @@ public final class VariantTextures {
     }
 
     public static Identifier of(LivingEntity entity, boolean baby) {
+        var asset = asset(entity, baby);
+        return asset == null ? null : FILES.computeIfAbsent(asset, VariantTextures::file).orElse(null);
+    }
+
+    /** The asset id of the variant the mob wears, or null when it wears none. */
+    static Identifier asset(LivingEntity entity, boolean baby) {
         var worn = entity.getAttached(MeowVariants.VARIANT);
         if (worn == null || worn.equals(MeowVariants.NONE)) return null;
         var registry = entity.registryAccess().lookup(MeowVariants.VARIANTS);
@@ -28,8 +34,7 @@ public final class VariantTextures {
         var variant = registry.get().getValue(worn);
         if (variant == null) return null;
         // Babies of some mobs use their own texture layout, so they only change when the variant has one for them.
-        var asset = baby ? variant.babyAssetId().orElse(null) : variant.assetId();
-        return asset == null ? null : FILES.computeIfAbsent(asset, VariantTextures::file).orElse(null);
+        return baby ? variant.babyAssetId().orElse(null) : variant.assetId();
     }
 
     static void forgetFiles() {

@@ -1,0 +1,14 @@
+{
+  "entity": "minecraft:zombie",
+  "asset_id": "meow_variants:entity/zombie/mummy/rozmotana",
+  "baby_asset_id": "meow_variants:entity/zombie/mummy/rozmotana_baby",
+  "spawn_conditions": [
+    {
+      "priority": 3,
+      "condition": {
+        "type": "minecraft:structure",
+        "structures": "minecraft:desert_pyramid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "entity": "minecraft:zombie",
+  "asset_id": "meow_variants:entity/zombie/snowy/v_ledove_kruste",
+  "baby_asset_id": "meow_variants:entity/zombie/snowy/v_ledove_kruste_baby",
+  "spawn_conditions": [
+    {
+      "priority": 1,
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": "#meow_variants:snowy"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "entity": "minecraft:enderman",
+  "asset_id": "meow_variants:entity/enderman/snowy/jinovatka",
+  "spawn_conditions": [
+    {
+      "priority": 1,
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": "#meow_variants:snowy"
+      }
+    }
+  ]
+}

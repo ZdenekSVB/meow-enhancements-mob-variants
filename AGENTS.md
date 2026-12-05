@@ -20,8 +20,9 @@ Všechny mody ve složce `Meow Enhancements` musí jít nainstalovat a hrát spo
 
 ## Jak to funguje
 
-- Varianta = soubor `data/<namespace>/meow_variants/mob_variant/<mob>/<jméno>.json` (synchronizovaný dynamický registr, jde přidat datapackem):
+- Varianta = soubor `data/<namespace>/meow_variants/mob_variant/<mob>/<místo>/<vzhled>.json` (synchronizovaný dynamický registr, jde přidat datapackem):
   `entity`, `asset_id` (→ `textures/<cesta>.png`), volitelně `baby_asset_id` a `chance`, `spawn_conditions` ve stejném formátu jako vanilla varianty vlka/krávy.
+- Víc vzhledů na jednom místě = víc souborů se stejnými podmínkami a prioritou (hra mezi nimi vybírá náhodně). Mumie (`zombie/mummy/*`) mají jen `minecraft:structure` `minecraft:desert_pyramid` s prioritou 3; zombie v poušti zůstává vanilla.
 - Podmínky: vanilla `minecraft:biome`, `minecraft:structure`, `minecraft:moon_brightness` + vlastní `meow_variants:height` (`min_y`/`max_y`), `meow_variants:sky` (`visible`), `meow_variants:all_of`, `meow_variants:not`.
 - Vybírá se jednou, když mob poprvé vstoupí do světa (`ServerEntityEvents.ENTITY_LOAD`): nejvyšší priorita vyhrává, mezi stejnými náhodně. `meow_variants:none` = mob už byl posouzen a zůstává vanilla.
 - Biomy přes vlastní tagy `data/meow_variants/tags/worldgen/biome/` (obsahují i volitelné `#c:is_*`, takže fungují s mody na biomy).
@@ -31,15 +32,15 @@ Všechny mody ve složce `Meow Enhancements` musí jít nainstalovat a hrát spo
 
 ## Textury a návrhy vzhledu
 
-Vzhledy se kreslí při buildu přes vanilla texturu podle návrhů v `art/VariantArt.java`: přebarvení + detaily (oblečení, vzory, porost). V repu tak nejsou žádné pixely od Mojangu. Ručně nakreslená textura na stejné cestě v `src/client/resources/assets/meow_variants/textures/entity/<mob>/<jméno>.png` má přednost a návrh se přeskočí.
+Vzhledy se kreslí při buildu přes vanilla texturu podle návrhů v `art/VariantArt.java`: přebarvení + detaily (oblečení, vzory, porost). V repu tak nejsou žádné pixely od Mojangu. Ručně nakreslená textura na stejné cestě v `src/client/resources/assets/meow_variants/textures/entity/<mob>/<místo>/<vzhled>.png` má přednost a návrh se přeskočí.
 
 - Pokrývky hlavy u zombie a skeletona se kreslí do vrstvy `hat` vanilla modelu (nepotřebují nový model).
-- `extra(...)` v návrhu = část, která z vanilla modelu vyčnívá (květ, krempa, krystal). **Zatím je jen v náhledu, ve hře se nekreslí** — potřebuje vlastní vrstvu připnutou na část modelu (bez změny vanilla modelu, kvůli šípům z Fletching Table).
+- `extra(...)` v návrhu = část, která z vanilla modelu vyčnívá (květ, krempa, krystal). Build ji podle `Bone` u moba převede na kostičky připnuté k částem vanilla modelu (`assets/meow_variants/extras/entity/<mob>/<místo>/<vzhled>.json`, `extrasJson()`): pixel přes část modelu = 1 px před její plochou, pixel mimo = vyčnívá z nejbližší části (tloušťka jako část, max 4), plná řada přes celou šířku části a dál (krempa) = obepne ji dokola. Ve hře je kreslí `ExtrasLayer` (Fabric `LivingEntityRenderLayerRegistrationCallback`, bílá textura `extras_white.png` obarvená po kouscích) — model zůstává vanilla, takže šípy z Fletching Table sedí. Mláďata extras nemají.
 - Mládě dostává jen přebarvení (`colour`), detaily (`detail`) jsou kreslené na rozložení dospělé textury.
 
 `./gradlew previewVariantArt` → `Navrhy/vyber-variant.html` (klikací výběr, dole se skládá kód, který uživatel pošle zpět) a `Navrhy/navrhy-varianty.png` (totéž jako obrázek). Stránka se skládá ze šablony `art/vyber-sablona.html`.
 
-Kola výběru ve `VariantArt.java`: `designs()` = A (zatím jediné, co se píše do modu), `approaches()` = B a C, `secondRound()` = D, E, F, `thirdRound()` = G, H, I, `fourthRound()` = J, K, L, `fifthRound()` = M, N, O, `sixthRound()` = P, Q, R, `seventhRound()` = S, T, U, `eighthRound()` = V, W, Y, `ninthRound()` = creeper sníh a džungle znovu, `tenthRound()` = creeper džungle (písmena navazují v daném místě, tady G H I a J K L; `REJECTED` = dřív nabídnuté, které uživatel odmítl dodatečně) (písmeno X se přeskakuje, na stránce znamená „nic z toho“ – `LETTERS`, `letter()`, `index()`); `KEPT` drží, co už uživatel vybral, `ON_OFFER_FROM` od kterého písmene se v místě ještě nabízí starší návrhy (po X jen nové), `SKIPPED` místa, kde variantu nechce vůbec (zombie v poušti – při přenosu do modu tam žádnou variantu nedávat a původní smazat). 4. kolo je pro místa odmítnutá třikrát (zombie, enderman): mění tvar moba (výrůstky, kosti a díry, zvířecí vzor), ne jen povrch. Na stránce jde místo i vynechat (`–`, v kódu „vynechat“). Stránka ukazuje vybrané zeleně a nabízí jen to, co ještě chybí (nejnovější kolo, a z minulého jen tam, kde nechal „?“). Od 3. kola platí styl: méně dětské a barevné, víc reálné a přírodní podle oblasti. K tomu je `material(blok, síla, Cover, plochy)`: položí přes moba skutečnou vanilla texturu bloku z client JARu (písek, mech, bláto, kámen…) a nechá mu vlastní stínování. Nepoužívat šedé textury, které hra barví až za běhu (listí, tráva, liány, lekníny). Po dokončení výběru přenést vybrané návrhy do `designs()` (víc vzhledů na jedno místo = víc souborů se stejnou prioritou) a nevybrané smazat.
+Výběr je hotový (2026-12-05): `designs()` vrací 51 vybraných vzhledů, každý ve vlastní metodě (`look(mob, místo, název)`; soubor = název bez diakritiky). Kola výběru a nevybrané návrhy jsou smazané (v gitu do commitu `ef0ab41`). Stránka `vyber-variant.html` je teď jen přehled. Styl platí dál: méně dětské a barevné, víc reálné a přírodní podle oblasti. K tomu je `material(blok, síla, Cover, plochy)`: položí přes moba skutečnou vanilla texturu bloku z client JARu (písek, mech, bláto, kámen…) a nechá mu vlastní stínování. Nepoužívat šedé textury, které hra barví až za běhu (listí, tráva, liány, lekníny). Nové vzhledy zase nejdřív přes klikací stránku s volbami.
 
 ## Testování
 
