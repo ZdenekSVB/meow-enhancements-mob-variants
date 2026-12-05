@@ -1056,9 +1056,9 @@ public final class VariantArt {
                     "....sSsSsS....", "sSsS.....sSsSs", "..sSsSsSsSs...", "sSsSs...sSsSsS", ".sSsSsSsSsSsS.", "sSsSsSsSsSsSsS")));
     }
 
-    /** What was chosen on the chooser page so far, by its letters: A designs(), B C approaches(), D E F secondRound(), G H I thirdRound(), J K L fourthRound(), M N O fifthRound(), P Q R sixthRound(), S T U seventhRound(), V W Y eighthRound(), then ninthRound() (letters follow on in each place). X is never a letter: it means none of these. */
+    /** What was chosen on the chooser page so far, by its letters: A designs(), B C approaches(), D E F secondRound(), G H I thirdRound(), J K L fourthRound(), M N O fifthRound(), P Q R sixthRound(), S T U seventhRound(), V W Y eighthRound(), then ninthRound() and tenthRound() (letters follow on in each place). X is never a letter: it means none of these. */
     private static final Map<String, String> KEPT = Map.ofEntries(
-        Map.entry("creeper/desert", "BC"), Map.entry("creeper/badlands", "AC"), Map.entry("creeper/snowy", "C"),
+        Map.entry("creeper/desert", "BC"), Map.entry("creeper/badlands", "AC"), Map.entry("creeper/snowy", "CG"), Map.entry("creeper/jungle", "H"),
         Map.entry("creeper/swamp", "AG"), Map.entry("creeper/cave", "CI"),
         Map.entry("zombie/snowy", "CVW"), Map.entry("zombie/jungle", "UW"), Map.entry("zombie/swamp", "AJ"), Map.entry("zombie/cave", "AI"), Map.entry("zombie/mummy", "ADE"),
         Map.entry("skeleton/desert", "IL"), Map.entry("skeleton/badlands", "AB"), Map.entry("skeleton/jungle", "FG"), Map.entry("skeleton/cave", "AJ"),
@@ -2489,6 +2489,37 @@ public final class VariantArt {
         return again;
     }
 
+    /**
+     * Tenth round: the creeper in the jungle, next to the one made of a jungle log. Still the mob made of what
+     * grows or lies on the jungle floor, muted: bamboo, a termite mound, podzol with ferns.
+     */
+    private static Map<String, List<Design>> tenthRound() {
+        var floor = new LinkedHashMap<String, List<Design>>();
+        Rect[] head = HEAD.sides(), body = CREEPER_BODY.sides(), legs = CREEPER_LEG.sides();
+        Rect[] whole = join(head, body, legs);
+        Rect face = HEAD.front();
+        var shoot = pal('l', 0x5E7A36, 'L', 0x4A6228, 'b', 0x8A8A4A);
+        var fern = pal('f', 0x3E5A26, 'F', 0x2E4A1C, 'v', 0x4E6A2E);
+        floor.put("creeper/jungle", List.of(
+            alt("creeper", "z bambusu")
+                .colour(ramp(Zone.ALL, 0x1A1C0C, 0x3E4420, 0x606A32, 0x828C48, 0xA2AA66))
+                .detail(material("bamboo_block", 0.85f, Cover.ALL, whole), rings(5, 1, 0x2A2E14, 0.5f, body), keepDark(0.3f, 0x0E100A, face))
+                .extra("head", 2, -3, shoot, ".l..", "lL.l", ".Ll.")
+                .extra("body", 8, 3, shoot, "b", "l"),
+            alt("creeper", "termitiště")
+                .colour(ramp(Zone.ALL, 0x1E140C, 0x463222, 0x684C34, 0x8A6A4C, 0xA8886A))
+                .detail(material("coarse_dirt", 0.85f, Cover.ALL, whole), material("rooted_dirt", 0.7f, Cover.blobs(0.3f, 2f, 2101), whole),
+                    specks(0x140E08, 0.06f, 0.95f, 2102, join(body, legs)), keepDark(0.3f, 0x0E0A06, face))
+                .extra("head", 1, -2, pal('d', 0x6E5236, 'D', 0x54402A), ".dD...", "dDdDd."),
+            alt("creeper", "s kapradím")
+                .colour(ramp(Zone.ALL, 0x1A120A, 0x3A2A1A, 0x5A4430, 0x7A6046, 0x987C5E))
+                .detail(material("podzol_top", 0.85f, Cover.ALL, whole), material("moss_block", 0.75f, Cover.climbing(3, 2111), legs), keepDark(0.3f, 0x0E0A06, face))
+                .extra("head", -1, -3, fern, "f.....F.", ".fv..vf.", "..fFFf..")
+                .extra("body", -2, 6, fern, "fv", ".F")
+                .extra("body", 8, 8, fern, "vf", "F.")));
+        return floor;
+    }
+
     // ---- Mobs ------------------------------------------------------------------------------------------------
 
     /** A face of the texture drawn flat on the preview doll. Flip mirrors it, for the limb on the other side. */
@@ -2570,7 +2601,8 @@ public final class VariantArt {
             var sixth = sixthRound();
             var seventh = seventhRound();
             var eighth = eighthRound();
-            var newest = ninthRound();
+            var ninth = ninthRound();
+            var newest = tenthRound();
             var choices = new ArrayList<Choice>();
             for (var design : designs()) {
                 var mob = MOBS.get(design.mob);
@@ -2581,7 +2613,7 @@ public final class VariantArt {
                     write(render(jar, mob.baby(), design, false), new File(output, path + "_baby.png"));
                 if (!choosing) continue;
                 var key = design.mob + "/" + design.name;
-                // By letter: A, then B C, then D E F, then G H I, then J K L, then M N O, then P Q R, then S T U, then V W Y, then the ninth round.
+                // By letter: A, then B C, then D E F, then G H I, then J K L, then M N O, then P Q R, then S T U, then V W Y, then the ninth and the tenth round.
                 var rounds = new ArrayList<>(List.of(design));
                 rounds.addAll(others.getOrDefault(key, List.of()));
                 rounds.addAll(more.getOrDefault(key, List.of()));
@@ -2591,6 +2623,7 @@ public final class VariantArt {
                 rounds.addAll(sixth.getOrDefault(key, List.of()));
                 rounds.addAll(seventh.getOrDefault(key, List.of()));
                 rounds.addAll(eighth.getOrDefault(key, List.of()));
+                rounds.addAll(ninth.getOrDefault(key, List.of()));
                 rounds.addAll(newest.getOrDefault(key, List.of()));
                 var chosen = KEPT.getOrDefault(key, "");
                 var kept = new ArrayList<Look>();
