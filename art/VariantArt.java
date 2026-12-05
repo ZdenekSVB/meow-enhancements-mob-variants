@@ -1058,7 +1058,7 @@ public final class VariantArt {
 
     /** What was chosen on the chooser page so far, by its letters: A designs(), B C approaches(), D E F secondRound(), G H I thirdRound(), J K L fourthRound(), M N O fifthRound(), P Q R sixthRound(), S T U seventhRound(), V W Y eighthRound(), then ninthRound() and tenthRound() (letters follow on in each place). X is never a letter: it means none of these. */
     private static final Map<String, String> KEPT = Map.ofEntries(
-        Map.entry("creeper/desert", "BC"), Map.entry("creeper/badlands", "AC"), Map.entry("creeper/snowy", "CG"), Map.entry("creeper/jungle", "H"),
+        Map.entry("creeper/desert", "BC"), Map.entry("creeper/badlands", "AC"), Map.entry("creeper/snowy", "CG"), Map.entry("creeper/jungle", "HJ"),
         Map.entry("creeper/swamp", "AG"), Map.entry("creeper/cave", "CI"),
         Map.entry("zombie/snowy", "CVW"), Map.entry("zombie/jungle", "UW"), Map.entry("zombie/swamp", "AJ"), Map.entry("zombie/cave", "AI"), Map.entry("zombie/mummy", "ADE"),
         Map.entry("skeleton/desert", "IL"), Map.entry("skeleton/badlands", "AB"), Map.entry("skeleton/jungle", "FG"), Map.entry("skeleton/cave", "AJ"),
