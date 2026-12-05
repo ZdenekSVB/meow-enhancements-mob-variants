@@ -4,6 +4,7 @@
   "version": "${version}",
   "name": "Meow Enhancements — Mob Variants",
   "description": "Mobs look different depending on where they come from: desert creepers, frozen zombies, mossy skeletons and more. Add your own with a data pack.",
+  "icon": "assets/meow_variants/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": ["dev.meow.variants.MeowVariants"],
