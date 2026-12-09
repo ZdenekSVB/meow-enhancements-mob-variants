@@ -37,6 +37,7 @@ public final class MeowVariants implements ModInitializer {
     @Override
     public void onInitialize() {
         PlaceConditions.register();
+        VariantCreativeTab.init();
         DynamicRegistries.registerSynced(VARIANTS, MobVariant.CODEC, MobVariant.NETWORK_CODEC);
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (entity instanceof Mob mob) VariantPicker.assign(mob, level);

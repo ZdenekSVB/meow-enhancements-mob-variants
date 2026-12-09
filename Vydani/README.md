@@ -1,6 +1,6 @@
 # Vydání Mob Variants
 
-První verze `0.1.0+26.3` (alpha, 51 vzhledů) nahraná na Modrinth 5. prosince 2026, ID verze `q9eUb3Lw`.
+První verze `0.1.0+26.3` (alpha, 51 vzhledů) nahraná na Modrinth 5. prosince 2026, ID verze `q9eUb3Lw`. Verze `0.1.1+26.3` (kreativní záložka s vajíčky) 9. prosince 2026, ID `JkvbYuN6`.
 
 ## Projekt na Modrinthu
 

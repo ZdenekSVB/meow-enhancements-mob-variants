@@ -29,6 +29,7 @@ Všechny mody ve složce `Meow Enhancements` musí jít nainstalovat a hrát spo
 - Mládě bez `baby_asset_id` zůstává vanilla (mláďata mají vlastní rozložení textury).
 - Když klient texturu nemá, vykreslí se vanilla vzhled (žádná fialovo-černá).
 - Zkoušení ve hře: `/meow_variants set <cíl> <varianta>`, `reset <cíl>`, `reroll <cíl>`.
+- Kreativní záložka „Meow – Vzhledy mobů“ (`VariantCreativeTab`): vajíčko pro každý vzhled z registru (i z datapacků), vzhled se uloží do `fabric:attachments` v `entity_data`, takže ho picker nepřepíše. Názvy v lang: `meow_variants.look.<mob>.<místo>.<vzhled>`, místa `meow_variants.place.<místo>`; nový vzhled potřebuje i řádky v `cs_cz` a `en_us`.
 
 ## Textury a návrhy vzhledu
 

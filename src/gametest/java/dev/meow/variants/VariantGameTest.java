@@ -54,6 +54,27 @@ public final class VariantGameTest {
     }
 
     @GameTest
+    public void creativeEggsHatchTheirLook(GameTestHelper test) {
+        var level = test.getLevel();
+        var look = MeowVariants.id("skeleton/badlands/psanec");
+        var egg = VariantCreativeTab.egg(EntityTypes.SKELETON, look).orElseThrow();
+        // Plains have no skeleton look of their own, so the look can only come from the egg.
+        var pos = test.absolutePos(new BlockPos(1, 40, 1));
+        var original = level.getBiome(pos);
+        try {
+            biome(test, pos, Biomes.PLAINS);
+            var mob = EntityTypes.SKELETON.spawn(level, egg, null, pos, net.minecraft.world.entity.EntitySpawnReason.SPAWN_ITEM_USE, false, false);
+            test.assertTrue(mob != null, "the egg spawned nothing");
+            Identifier worn = mob.getAttached(MeowVariants.VARIANT);
+            mob.discard();
+            test.assertValueEqual(worn, look, "look from the egg");
+        } finally {
+            FillBiomeCommand.fill(level, pos.offset(-7, -7, -7), pos.offset(7, 7, 7), original);
+        }
+        test.succeed();
+    }
+
+    @GameTest
     public void aPlaceMixesItsLooks(GameTestHelper test) {
         var pos = test.absolutePos(new BlockPos(1, 40, 1));
         var level = test.getLevel();
