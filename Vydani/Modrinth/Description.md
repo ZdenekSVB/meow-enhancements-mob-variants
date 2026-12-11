@@ -11,13 +11,21 @@ A place can have more than one look, so two creepers from the same jungle do not
 
 Creepers, zombies, skeletons, spiders and endermen are covered: 51 looks across 25 places, from sandstone creepers and ice-crusted zombies to crystal skeletons, poison-dart-frog spiders and endermen with wither-skeleton bones in the Nether. Zombies in a desert pyramid rise as mummies. Vanilla variants such as the husk, the stray or the bogged stay as they are.
 
+## More than a look
+
+- **In 3D:** cactus arms, crystals, icicles, branches and hats stick out as real rounded shapes on top of the vanilla model. Flowers, branches and wrappings sway, crystals pulse.
+- **Glow in the dark:** amethyst, glowing lichen and a miner's lamp light up in caves.
+- **Abilities that fit the look:** the cactus creeper leaves cacti behind, the sandstone one buries you in sand, the ice zombie freezes what it hits, the pharaoh calls two mummies, the outlaw skeleton shoots faster, the sand spider hides in the sand, the tomb guardian enderman blinds whoever stares at it. Effects are noticeable (level II for 5–8 seconds) but not unfair.
+- **Loot:** creepers drop a little of what they are made of; only the rock tower drops gold.
+- **Sounds:** each look sounds like its material when hurt, when it dies, when it walks and now and then on its own.
+
 ## Add your own with a data pack
 
-Every variant is one small JSON file with a texture and the conditions for it, in the same format vanilla uses for wolf and cow variants. A data pack or another mod can add looks for any mob, including mobs from other mods.
+Every variant is one small JSON file with a texture and the conditions for it, in the same format vanilla uses for wolf and cow variants. It can also name abilities, a loot table and sounds. A data pack or another mod can add looks for any mob, including mobs from other mods.
 
 ## Compatibility
 
-The mod swaps the texture and draws small parts that stick out (hat brims, branches, icicles) on top of the vanilla model. Models and animations stay vanilla, so it works next to mods that change mob behaviour or draw things on mobs. If you remove the mod, every mob returns to its vanilla look.
+The mod swaps the texture and draws the parts that stick out on top of the vanilla model; abilities and sounds run through Fabric events. Models and animations stay vanilla, so it works next to mods that change mob behaviour or draw things on mobs. If you remove the mod, every mob returns to its vanilla look.
 
 Operators can try looks with `/meow_variants set`, `reset` and `reroll`.
 
