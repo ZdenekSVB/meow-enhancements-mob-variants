@@ -9,5 +9,15 @@
         "biomes": "#meow_variants:snowy"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:icicle_burst"
+  ],
+  "loot_table": "meow_variants:entities/variant/creeper/snowy/rampouchovy",
+  "sounds": {
+    "hurt": "minecraft:block.glass.hit",
+    "death": "minecraft:block.glass.break",
+    "step": "minecraft:block.glass.step",
+    "ambient": "minecraft:block.amethyst_cluster.fall"
+  }
 }

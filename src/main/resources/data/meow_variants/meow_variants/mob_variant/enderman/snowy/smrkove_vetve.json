@@ -9,5 +9,11 @@
         "biomes": "#meow_variants:snowy"
       }
     }
-  ]
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.azalea.hit",
+    "death": "minecraft:block.wood.break",
+    "step": "minecraft:block.azalea.step",
+    "ambient": "minecraft:block.azalea_leaves.fall"
+  }
 }

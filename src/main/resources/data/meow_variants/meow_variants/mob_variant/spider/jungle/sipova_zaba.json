@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:jungle"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:frog_leap"
+  ],
+  "sounds": {
+    "hurt": "minecraft:entity.frog.hurt",
+    "death": "minecraft:entity.frog.death",
+    "step": "minecraft:entity.frog.step",
+    "ambient": "minecraft:entity.frog.ambient"
+  }
 }

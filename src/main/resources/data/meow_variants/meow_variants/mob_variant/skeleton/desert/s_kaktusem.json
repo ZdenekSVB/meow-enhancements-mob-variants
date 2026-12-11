@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:desert"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:thorns"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.sweet_berry_bush.break",
+    "death": "minecraft:block.bone_block.break",
+    "step": "minecraft:block.bone_block.step",
+    "ambient": "minecraft:block.dry_grass.ambient"
+  }
 }

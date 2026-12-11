@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:badlands"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:quick_draw"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.chain.hit",
+    "death": "minecraft:block.bone_block.break",
+    "step": "minecraft:block.chain.step",
+    "ambient": "minecraft:block.chain.fall"
+  }
 }

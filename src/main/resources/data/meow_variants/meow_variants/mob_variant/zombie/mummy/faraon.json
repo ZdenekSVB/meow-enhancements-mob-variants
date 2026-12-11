@@ -10,5 +10,14 @@
         "structures": "minecraft:desert_pyramid"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:call_guards"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.gilded_blackstone.hit",
+    "death": "minecraft:entity.husk.death",
+    "step": "minecraft:block.wool.step",
+    "ambient": "minecraft:entity.husk.ambient"
+  }
 }

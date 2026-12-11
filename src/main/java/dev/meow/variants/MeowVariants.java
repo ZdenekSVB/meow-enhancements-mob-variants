@@ -42,6 +42,8 @@ public final class MeowVariants implements ModInitializer {
         ServerEntityEvents.ENTITY_LOAD.register((entity, level) -> {
             if (entity instanceof Mob mob) VariantPicker.assign(mob, level);
         });
+        // After the picker, so a mob loading for the first time already wears its look.
+        VariantEffects.register();
         CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) ->
             VariantCommand.register(dispatcher, context));
     }

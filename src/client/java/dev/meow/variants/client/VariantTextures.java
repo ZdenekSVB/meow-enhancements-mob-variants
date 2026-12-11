@@ -14,8 +14,11 @@ public final class VariantTextures {
     /** Texture replacing the mob's own one for this frame; absent means the ordinary look. */
     public static final RenderStateDataKey<Identifier> TEXTURE = RenderStateDataKey.create();
 
+    /** The pixels of the look that glow in the dark ({@code <texture>_glow.png}); absent when none do. */
+    public static final RenderStateDataKey<Identifier> GLOW = RenderStateDataKey.create();
+
     /** Asset id to its texture file, empty when no resource pack has it. Cleared on resource reload. */
-    private static final Map<Identifier, Optional<Identifier>> FILES = new ConcurrentHashMap<>();
+    private static final Map<Identifier, Optional<Identifier>> FILES = new ConcurrentHashMap<>(), GLOWS = new ConcurrentHashMap<>();
 
     private VariantTextures() {
     }
@@ -23,6 +26,12 @@ public final class VariantTextures {
     public static Identifier of(LivingEntity entity, boolean baby) {
         var asset = asset(entity, baby);
         return asset == null ? null : FILES.computeIfAbsent(asset, VariantTextures::file).orElse(null);
+    }
+
+    /** The glowing pixels of the grown-up look, or null when it has none. */
+    public static Identifier glow(LivingEntity entity) {
+        var asset = asset(entity, false);
+        return asset == null ? null : GLOWS.computeIfAbsent(asset, id -> file(id.withSuffix("_glow"))).orElse(null);
     }
 
     /** The asset id of the variant the mob wears, or null when it wears none. */
@@ -39,6 +48,7 @@ public final class VariantTextures {
 
     static void forgetFiles() {
         FILES.clear();
+        GLOWS.clear();
     }
 
     private static Optional<Identifier> file(Identifier asset) {

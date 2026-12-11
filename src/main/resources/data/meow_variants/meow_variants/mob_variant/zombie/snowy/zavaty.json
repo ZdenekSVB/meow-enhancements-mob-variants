@@ -10,5 +10,14 @@
         "biomes": "#meow_variants:snowy"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:snowballs"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.snow.hit",
+    "death": "minecraft:block.snow.break",
+    "step": "minecraft:block.snow.step",
+    "ambient": "minecraft:block.powder_snow.fall"
+  }
 }

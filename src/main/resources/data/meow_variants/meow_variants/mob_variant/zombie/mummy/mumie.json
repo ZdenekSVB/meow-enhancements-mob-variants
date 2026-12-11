@@ -10,5 +10,14 @@
         "structures": "minecraft:desert_pyramid"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:hunger_hit"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.wool.hit",
+    "death": "minecraft:entity.husk.death",
+    "step": "minecraft:block.wool.step",
+    "ambient": "minecraft:entity.husk.ambient"
+  }
 }

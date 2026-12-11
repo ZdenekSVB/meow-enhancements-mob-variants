@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:desert"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:strong_bite"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.wool.hit",
+    "death": "minecraft:block.wool.break",
+    "step": "minecraft:block.wool.step",
+    "ambient": "minecraft:block.dry_grass.ambient"
+  }
 }

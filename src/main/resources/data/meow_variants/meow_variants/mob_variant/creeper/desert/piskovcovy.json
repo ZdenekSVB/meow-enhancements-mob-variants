@@ -9,5 +9,15 @@
         "biomes": "#meow_variants:desert"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:sand_slide"
+  ],
+  "loot_table": "meow_variants:entities/variant/creeper/desert/piskovcovy",
+  "sounds": {
+    "hurt": "minecraft:block.sand.hit",
+    "death": "minecraft:block.sand.break",
+    "step": "minecraft:block.sand.step",
+    "ambient": "minecraft:block.sand.idle"
+  }
 }

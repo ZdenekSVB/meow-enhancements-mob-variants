@@ -10,5 +10,14 @@
         "biomes": "#meow_variants:jungle"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:shade_healing"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.fungus.hit",
+    "death": "minecraft:block.fungus.break",
+    "step": "minecraft:block.fungus.step",
+    "ambient": "minecraft:block.fungus.fall"
+  }
 }

@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:jungle"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:strong_poison"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.azalea_leaves.hit",
+    "death": "minecraft:block.azalea_leaves.break",
+    "step": "minecraft:block.azalea_leaves.step",
+    "ambient": "minecraft:block.azalea_leaves.fall"
+  }
 }

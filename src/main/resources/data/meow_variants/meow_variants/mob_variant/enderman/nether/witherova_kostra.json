@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:nether"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:wither_hit"
+  ],
+  "sounds": {
+    "hurt": "minecraft:entity.wither_skeleton.hurt",
+    "death": "minecraft:entity.wither_skeleton.death",
+    "step": "minecraft:entity.wither_skeleton.step",
+    "ambient": "minecraft:entity.wither_skeleton.ambient"
+  }
 }

@@ -5,6 +5,6 @@
   "name": "Meow Mob Variants Game Tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["dev.meow.variants.VariantGameTest"]
+    "fabric-gametest": ["dev.meow.variants.VariantGameTest", "dev.meow.variants.VariantAbilityGameTest"]
   }
 }

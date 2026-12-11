@@ -10,5 +10,14 @@
         "biomes": "#meow_variants:jungle"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:climber"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.vine.hit",
+    "death": "minecraft:block.vine.break",
+    "step": "minecraft:block.vine.step",
+    "ambient": "minecraft:block.azalea_leaves.fall"
+  }
 }

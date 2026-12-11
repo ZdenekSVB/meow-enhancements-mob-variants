@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:jungle"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:war_cry"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.bamboo_wood.hit",
+    "death": "minecraft:block.bamboo_wood.break",
+    "step": "minecraft:block.bone_block.step",
+    "ambient": "minecraft:block.bamboo_wood.fall"
+  }
 }

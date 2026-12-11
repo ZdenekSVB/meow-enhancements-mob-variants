@@ -10,5 +10,14 @@
         "biomes": "#meow_variants:swamp"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:reed_hiding"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.wet_grass.hit",
+    "death": "minecraft:block.wet_grass.break",
+    "step": "minecraft:block.wet_grass.step",
+    "ambient": "minecraft:block.big_dripleaf.tilt_down"
+  }
 }

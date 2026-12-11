@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mob Variants – 3D vzhledy, schopnosti a zvuky</title>
+<meta name="claude:search" content="Klikací výběr pro Minecraft mod Mob Variants: všech 51 vzhledů mobů ve 3D (otáčení myší, noc, chůze, před a po), u každého místa tři návrhy schopností a k tomu volba zvuků; dole se skládá kód k odeslání.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eee4,#151a14);--panel:light-dark(#ffffff,#1f261d);--ink:light-dark(#1b2418,#e6eddf);--soft:light-dark(#5a6655,#a3b19a);--line:light-dark(#cfd8c7,#334030);--acc:#3f8f3a;--acc2:light-dark(#2d6b29,#7fd36f);--warn:light-dark(#9a5a00,#f0b35a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:130px}
+header,main{max-width:1320px;margin:0 auto;padding:0 16px}
+h1{font:700 clamp(28px,4.4vw,44px)/1.05 'Pixelify Sans',system-ui,sans-serif;margin:22px 0 6px}
+h2{font:700 22px/1.1 'Pixelify Sans',system-ui,sans-serif;margin:22px 0 6px}
+h3{font:700 17px/1.2 Inter,sans-serif;margin:14px 0 6px}
+.sub{color:var(--soft);margin:0 0 12px;max-width:75ch}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:900px){.layout{grid-template-columns:1fr}}
+.left{position:sticky;top:10px}
+@media(max-width:900px){.left{position:static}}
+.view{background:#7c8a72;border-radius:10px;overflow:hidden;position:relative;aspect-ratio:1/0.95;transition:background .4s}
+.view.night{background:#0d111b}
+.view canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+.view b{position:absolute;left:12px;top:10px;color:#fff;font:700 19px 'Pixelify Sans',sans-serif;text-shadow:0 1px 2px #0009}
+.view i{position:absolute;left:12px;top:36px;color:#fffd;font-size:14px;font-style:normal;text-shadow:0 1px 2px #0009}
+.view .was{position:absolute;right:12px;top:10px;background:#000a;color:#fff;font-size:13px;padding:3px 9px;border-radius:12px;display:none}
+.view.before .was{display:block}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.t{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:22px;background:var(--panel);border:2px solid var(--line);font-size:15px}
+.t[aria-pressed=true]{border-color:var(--acc);background:light-dark(#e3f1df,#24361f)}
+.t:focus-visible,button.o:focus-visible,.look:focus-visible,.tab:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.tab{all:unset;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 14px;border-radius:8px;background:var(--panel);border:2px solid var(--line);font-weight:600}
+.tab[aria-selected=true]{border-color:var(--acc);background:light-dark(#e3f1df,#24361f)}
+.tab small{font-weight:400;color:var(--soft)}
+.place{background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.place.cur{border-color:var(--acc)}
+.place header{all:unset;display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap}
+.place header strong{font-size:17px}
+.place header span{font-size:13px;color:var(--soft)}
+.row{padding:8px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}.row .look{margin:0 0 6px}
+.place header span.done{color:var(--acc2);font-weight:600}
+.looks{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.look{all:unset;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;padding:0 12px;border-radius:20px;border:2px solid var(--line);font-size:15px}
+.look[aria-pressed=true]{border-color:var(--acc);background:light-dark(#e3f1df,#24361f);font-weight:600}
+.look .fx{margin-left:6px;font-size:12px;color:var(--soft)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:8px}
+button.o{all:unset;cursor:pointer;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:9px 11px;display:block}
+button.o[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:light-dark(#eef7eb,#1d2c1a)}
+button.o strong{display:block;font-size:15px}
+button.o span{display:block;color:var(--soft);font-size:13.5px;margin-top:2px;line-height:1.4}
+.sound{font-size:14px;color:var(--soft);margin:6px 0 0}
+.sound b{color:var(--ink)}
+.legend{font-size:14px;color:var(--soft);margin:8px 0 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:2px solid var(--line);padding:10px 16px}
+.bar div{max-width:1320px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar code{flex:1 1 300px;font:14px/1.4 ui-monospace,Consolas,monospace;background:var(--bg);padding:8px 12px;border-radius:8px;overflow-wrap:anywhere;max-height:84px;overflow:auto}
+.bar button{all:unset;cursor:pointer;background:var(--acc);color:#fff;font-weight:600;padding:0 20px;min-height:44px;display:inline-flex;align-items:center;border-radius:8px}
+.bar .count{font-size:14px;color:var(--soft)}
+@media(prefers-reduced-motion:reduce){.view{transition:none}}
+</style>
+</head>
+<body>
+<header>
+<h1>3D vzhledy, schopnosti a zvuky</h1>
+<p class="sub">Vybrané: <b>3D A</b> (vymodelované kusy), <b>skin L1</b> (světlo a stín), <b>svítí ve tmě</b>, <b>živé části</b>, <b>vlastní zvuky</b>, <b>schopnosti</b> (znatelné: 5–8 s, úroveň II). Projdi všech 51 vzhledů a u každého vyber jednu ze tří schopností podle toho, z čeho je. Moba otáčej myší.</p>
+</header>
+<main>
+<div class="layout">
+  <section class="left" aria-label="Náhled">
+    <div class="view" id="view"><canvas></canvas><b id="vt"></b><i id="vp"></i><span class="was">před předělávkou</span></div>
+    <div class="toggles">
+      <button class="t" id="spin" aria-pressed="true">Otáčet</button>
+      <button class="t" id="walk" aria-pressed="true">Chůze</button>
+      <button class="t" id="night" aria-pressed="false">Noc / tma</button>
+      <button class="t" id="before" aria-pressed="false">Před předělávkou</button>
+    </div>
+    <p class="sound" id="sound"></p>
+    <p class="legend">✦ svítí ve tmě · ∿ kývá se · ◉ pulzuje. Ve hře se navíc stínuje světlem z okolí.</p>
+  </section>
+  <section aria-label="Vzhledy a schopnosti">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div id="places"></div>
+    <h2>Zvuky</h2>
+    <p class="sub">Platí pro všechny vzhledy. Co který vzhled zní, je napsané pod náhledem.</p>
+    <div class="opts" id="sounds"></div>
+  </section>
+</div>
+</main>
+<div class="bar"><div><code id="code"></code><span class="count" id="count"></span><button id="copy">Kopírovat</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const DATA = /*DATA*/{};
+const MOBS = [['creeper', 'Creeper'], ['zombie', 'Zombie'], ['skeleton', 'Kostlivec'], ['spider', 'Pavouk'], ['enderman', 'Enderman']];
+const PLACES = {desert:'poušť', badlands:'badlands', snowy:'sníh', jungle:'džungle', swamp:'bažina', cave:'jeskyně', mummy:'pyramida', warped:'warped les', nether:'Nether'};
+
+// Three abilities for every look, each from what the look is made of.
+const ABILITY = {
+  'creeper/desert/piskovcovy': [['Písečný výbuch', 'Výbuch zvíří písek: Slepota 6 s všem v okruhu.'], ['Sesuv písku', 'Kráter se zasype pískem, kdo stál blízko, uvízne: Pomalost II 6 s.'], ['Pískovcová kůže', 'Snese o 30 % víc (Odolnost I trvale).']],
+  'creeper/desert/obri_kaktus': [['Trny', 'Kdo ho udeří zblízka, sám dostane 2 ♥.'], ['Bodlinatý výbuch', 'Výbuch rozhodí bodliny: o 2 ♥ víc zranění v okruhu 5 bloků.'], ['Kaktusový porost', 'Kde vybuchne, vyrostou kaktusy.']],
+  'creeper/badlands/vrstveny': [['Otřes', 'Výbuch zatřese zemí: Nevolnost 7 s a Pomalost II 5 s.'], ['Barevný prach', 'Výbuch nechá oblak terakotového prachu: Slepota 5 s.'], ['Vrstvy kamene', 'Snese o 30 % víc (Odolnost I trvale).']],
+  'creeper/badlands/skalni_vez': [['Padající kamení', 'Výbuch shodí kameny: o 2 ♥ víc zranění v okruhu.'], ['Kamenná kůže', 'Šípy mu ubližují o polovinu míň.'], ['Zlatá žíla', 'Po zabití padá zlato (2–5 nuggetů, občas ingot).']],
+  'creeper/snowy/rampouchovy': [['Rampouchy', 'Výbuch vystřelí rampouchy: o 2 ♥ víc zranění a Pomalost II 5 s.'], ['Mrazivý výbuch', 'Pomalost II 8 s a mrznutí jako v prachovém sněhu.'], ['Odrazí šípy', 'Polovina šípů se od ledu odrazí.']],
+  'creeper/snowy/balvan_pod_snehem': [['Lavina', 'Výbuch zasype okolí sněhem: Pomalost II 6 s.'], ['Tichý', 'Syčí potichu a kroky ve sněhu nejsou slyšet.'], ['Balvan', 'Nedá se odhodit a snese o 30 % víc.']],
+  'creeper/jungle/z_kmene': [['Kořeny', 'Výbuch vyžene kořeny ze země: Pomalost II 6 s.'], ['Šplhá', 'Leze po stromech a stěnách jako pavouk.'], ['Dřevěná kůže', 'Snese o 30 % víc, ale oheň mu ubližuje dvakrát víc.']],
+  'creeper/jungle/z_bambusu': [['Třísky', 'Výbuch rozhodí bambusové třísky: o 2 ♥ víc zranění v okruhu.'], ['Lehký', 'Je o 30 % rychlejší.'], ['Pruží', 'Přeskočí i dva bloky vysokou překážku.']],
+  'creeper/swamp/bahenni': [['Bahenní výbuch', 'Výbuch rozstříkne bláto: Pomalost II 8 s.'], ['Bahnitá jáma', 'Kráter se zaplní blátem místo díry.'], ['Plavec', 'Ve vodě je rychlý a neutopí se.']],
+  'creeper/swamp/kura_mangrovu': [['Zapletení', 'Výbuch vymrští kořeny mangrovu: Pomalost II 6 s.'], ['Plavec', 'Ve vodě je rychlý a neutopí se.'], ['Tvrdá kůra', 'Snese o 30 % víc (Odolnost I trvale).']],
+  'creeper/cave/ametystovy': [['Krystalový výbuch', 'Tma (Darkness) 6 s všem v okruhu.'], ['Střepy', 'Výbuch vystřelí střepy: o 2 ♥ víc zranění v okruhu.'], ['Odrazí šípy', 'Polovina šípů se od krystalů odrazí.']],
+  'creeper/cave/krapnikovy': [['Krápníky ze stropu', 'Výbuch utrhne krápníky ze stropu, padají na hráče.'], ['Kamenná kůže', 'Snese o 30 % víc (Odolnost I trvale).'], ['Louže', 'Výbuch nechá kluzkou louži: Pomalost II 5 s.']],
+  'zombie/snowy/ledovec': [['Mrazivá rána', 'Úder dá Pomalost II na 6 s.'], ['Zmrazení', 'Úder přidá mrznutí jako v prachovém sněhu (7 s).'], ['Ledová kůže', 'Šípy mu ubližují o polovinu míň, oheň dvakrát víc.']],
+  'zombie/snowy/zavaty': [['Sněhové koule', 'Občas hodí sněhovou kouli: odhodí tě a dá Pomalost II na 5 s.'], ['Zmrazení', 'Úder přidá mrznutí (7 s).'], ['Tichý ve sněhu', 'Kroky nejsou slyšet a ve sněhu je rychlejší.']],
+  'zombie/snowy/v_ledove_kruste': [['Krusta', 'Prvních 6 ♥ zranění zachytí led, pak s praskotem odpadne.'], ['Ledové střepy', 'Kdo ho udeří zblízka, dostane 1 ♥ a Pomalost I na 5 s.'], ['Mrazivá rána', 'Úder dá Pomalost II na 6 s.']],
+  'zombie/jungle/omotany_lianami': [['Liány', 'Úder tě zamotá: Pomalost II 5 s.'], ['Přitáhne', 'Liánou tě přitáhne k sobě až z 6 bloků.'], ['Šplhá', 'Leze po stěnách a stromech.']],
+  'zombie/jungle/s_chorosi': [['Jedovaté choroše', 'Úder dá Jed I na 6 s.'], ['Výtrusy', 'Po smrti vypustí oblak: Nevolnost 7 s.'], ['Hojí se ve stínu', 'Mimo slunce se pomalu léčí (Regenerace I).']],
+  'zombie/swamp/bahenni': [['Bláto', 'Úder dá Pomalost II na 6 s.'], ['Bažinná nemoc', 'Úder dá Slabost II na 6 s.'], ['Z bažiny', 'Ve vodě je rychlý a dýchá pod vodou.']],
+  'zombie/swamp/rakosim_zarostly': [['Úkryt v rákosí', 'Ve vodě a rákosí je neviditelný, dokud nejsi blíž než 6 bloků.'], ['Z bažiny', 'Ve vodě je rychlý a dýchá pod vodou.'], ['Pijavice', 'Každým úderem se vyléčí o 1 ♥.']],
+  'zombie/cave/hornik': [['Únava', 'Úder dá Únavu (Mining Fatigue) II na 8 s.'], ['Kope tunely', 'Když se k tobě nedostane, prokope se hlínou a kamenem.'], ['Krumpáč', 'Úder je o 2 ♥ silnější.']],
+  'zombie/cave/krapnikovy': [['Tvrdá hlava', 'Snese o 30 % víc (Odolnost I trvale).'], ['Úder zespodu', 'Úder tě vyhodí do vzduchu.'], ['Kámen', 'Nedá se odhodit.']],
+  'zombie/mummy/mumie': [['Kletba hladu', 'Úder dá Hlad II na 8 s.'], ['Obvazy', 'Úder tě ováže: Pomalost II 5 s.'], ['Prach', 'Po smrti se rozpadne v prach: Slepota 5 s.']],
+  'zombie/mummy/faraon': [['Kletba faraona', 'Úder dá Slabost II a Pomalost I na 6 s.'], ['Stráž', 'Při prvním zásahu přivolá 2 mumie.'], ['Poklad', 'Po zabití padá zlato.']],
+  'zombie/mummy/rozmotana': [['Volné obvazy', 'Obvazem tě přitáhne až z 5 bloků.'], ['Kletba hladu', 'Úder dá Hlad II na 8 s.'], ['Rychlá', 'Nic ji nesvazuje: o 30 % rychlejší.']],
+  'skeleton/desert/zvetraly': [['Vyprahlé šípy', 'Zásah šípem dá Hlad II na 7 s.'], ['Rozpadá se', 'Po smrti se rozpadne v písek: Slepota 4 s.'], ['Nehoří', 'Na slunci nehoří.']],
+  'skeleton/desert/s_kaktusem': [['Trny', 'Kdo ho udeří zblízka, sám dostane 2 ♥.'], ['Bodlinaté šípy', 'Zásah šípem zraní o 2 ♥ víc.'], ['Kaktusový štít', 'Šípy mu ubližují o polovinu míň.']],
+  'skeleton/badlands/psanec': [['Pistolník', 'Střílí o polovinu rychleji.'], ['Laso', 'Zásah šípem dá Pomalost II na 6 s.'], ['Silná rána', 'Šíp tě odhodí dál (jako Úder II).']],
+  'skeleton/badlands/jilovy': [['Hliněné šípy', 'Zásah šípem dá Pomalost II na 6 s.'], ['Hlína do očí', 'Zásah šípem dá Slepotu na 5 s.'], ['Jílová kůže', 'Snese o 30 % víc (Odolnost I trvale).']],
+  'skeleton/jungle/malovany': [['Otrávené šípy', 'Zásah šípem dá Jed I na 6 s.'], ['Válečný pokřik', 'Po prvním zásahu dostanou mobové v okolí Sílu I na 8 s.'], ['Tichý lovec', 'Kroky nejsou slyšet, šípy letí rychleji a dál.']],
+  'skeleton/jungle/omsely': [['Šípy s mechem', 'Zásah šípem dá Pomalost II na 5 s.'], ['Maskování', 'V džungli je neviditelný, dokud nejsi blíž než 8 bloků.'], ['Hojí se', 'Na trávě a mechu se pomalu léčí (Regenerace I).']],
+  'skeleton/cave/krystalovy': [['Krystalové šípy', 'Zásah šípem dá Tmu (Darkness) na 6 s.'], ['Oslnění', 'Zásah šípem dá Slepotu na 5 s.'], ['Odrazí šípy', 'Polovina tvých šípů se od krystalů odrazí.']],
+  'skeleton/cave/se_sviticim_lisejnikem': [['Označení', 'Zásah tě rozsvítí (Glowing) na 8 s, mobové tě vidí přes zdi.'], ['Výtrusy', 'Zásah šípem dá Nevolnost na 6 s.'], ['Hojí se ve tmě', 'Pod zemí se pomalu léčí (Regenerace I).']],
+  'spider/desert/piskovy': [['Zahrabaný', 'Na písku stojí neviditelný, dokud nejsi blíž než 6 bloků.'], ['Písek do očí', 'Kousnutí dá Slepotu na 5 s.'], ['Skokan', 'Skáče dvakrát dál a výš.']],
+  'spider/desert/poustni_sklipkan': [['Jed pouště', 'Kousnutí dá Jed I na 5 s.'], ['Žahavé chlupy', 'Kdo ho udeří zblízka, dostane Nevolnost na 5 s.'], ['Silné kousnutí', 'Kousnutí je o 2 ♥ silnější.']],
+  'spider/desert/oblazkovy': [['Kamenný krunýř', 'Šípy mu ubližují o polovinu míň.'], ['Jako kámen', 'Když stojí, je neviditelný, dokud nejsi blíž než 6 bloků.'], ['Těžký', 'Nedá se odhodit.']],
+  'spider/snowy/ledovy': [['Mrazivé kousnutí', 'Kousnutí dá Pomalost II na 6 s.'], ['Ledová pavučina', 'Občas po tobě vystřelí pavučinu, ta za 5 s zmizí.'], ['Klouzavý', 'Na ledu a sněhu je o 40 % rychlejší.']],
+  'spider/snowy/zasnezeny': [['Zmrazení', 'Kousnutí přidá mrznutí jako v prachovém sněhu (7 s).'], ['Sněhový úkryt', 'Ve sněhu je neviditelný, dokud nejsi blíž než 6 bloků.'], ['Klouzavý', 'Na ledu a sněhu je o 40 % rychlejší.']],
+  'spider/jungle/jedovaty': [['Silný jed', 'Kousnutí dá Jed II na 5 s.'], ['Jedovatý oblak', 'Po smrti vypustí oblak: Jed I 6 s.'], ['Rychlý šplhač', 'Leze po stěnách o polovinu rychleji.']],
+  'spider/jungle/sipova_zaba': [['Žabí skoky', 'Velké skoky na kořist, i přes 3 bloky.'], ['Jedovatá kůže', 'Kdo ho udeří zblízka, dostane Jed I na 5 s.'], ['Jazyk', 'Jazykem tě přitáhne až z 5 bloků.']],
+  'spider/swamp/bahenni': [['Bahno', 'Kousnutí dá Pomalost II na 6 s.'], ['Bahenní úkryt', 'V blátě a vodě je neviditelný, dokud nejsi blíž než 6 bloků.'], ['Plavec', 'Ve vodě je rychlý.']],
+  'spider/swamp/lekninovy': [['Chodí po vodě', 'Běhá po hladině jako po zemi.'], ['Jako leknín', 'Na hladině je neviditelný, dokud nejsi blíž než 6 bloků.'], ['Pijavice', 'Kousnutím se vyléčí o tolik, kolik ti ubere.']],
+  'spider/cave/ametystovy': [['Tma', 'Kousnutí dá Tmu (Darkness) na 5 s.'], ['Krystalový krunýř', 'Šípy mu ubližují o polovinu míň.'], ['Střepy', 'Kdo ho udeří zblízka, sám dostane 2 ♥.']],
+  'spider/cave/svitici': [['Označení', 'Kousnutí tě rozsvítí (Glowing) na 8 s.'], ['Oslnění', 'Kousnutí dá Slepotu na 5 s.'], ['Záblesk', 'Po smrti oslní: Slepota 4 s v okruhu.']],
+  'enderman/warped/houbovy': [['Výtrusy', 'Úder dá Nevolnost na 7 s.'], ['Nebojí se vody', 'Déšť ani voda mu neubližuje.'], ['Hojí se', 'Ve warped lese se pomalu léčí (Regenerace I).']],
+  'enderman/warped/s_vyhonky': [['Výhonky', 'Úder tě omotá: Pomalost II 6 s.'], ['Přenese tě', 'Úder tě občas teleportuje o pár bloků (jako chorus).'], ['Přitáhne', 'Výhonkem tě přitáhne až z 6 bloků.']],
+  'enderman/nether/witherova_kostra': [['Wither', 'Úder dá Wither I na 6 s.'], ['Kostěný', 'Šípy mu ubližují o polovinu míň.'], ['Ohnivý úder', 'Úder zapálí na 5 s.']],
+  'enderman/nether/obrostly_wartem': [['Hojí se', 'V Netheru se pomalu léčí (Regenerace I).'], ['Wartové výtrusy', 'Úder dá Nevolnost na 7 s.'], ['Úroda', 'Po zabití padá nether wart.']],
+  'enderman/snowy/smrkove_vetve': [['Jehličí', 'Kdo ho udeří zblízka, sám dostane 2 ♥.'], ['Větve', 'Úder tě odhodí dvakrát dál.'], ['Pryskyřice', 'Úder tě přilepí: Pomalost II 6 s.']],
+  'enderman/snowy/jinovatka': [['Mráz', 'Úder dá Pomalost II na 6 s.'], ['Zmrazení', 'Úder přidá mrznutí jako v prachovém sněhu (7 s).'], ['Ledová stopa', 'Kam se teleportuje, tam zmrzne voda a okolí dostane Pomalost I.']],
+  'enderman/desert/mumifikovany': [['Kletba hladu', 'Úder dá Hlad II na 8 s.'], ['Obvazy', 'Úder tě ováže: Pomalost II 5 s.'], ['Prach', 'Po smrti se rozpadne v prach: Slepota 5 s.']],
+  'enderman/desert/strazce_hrobky': [['Pohled strážce', 'Když se mu podíváš do očí, dostaneš Slepotu na 4 s.'], ['Kletba faraona', 'Úder dá Slabost II na 6 s.'], ['Neuteče', 'Po zásahu se teleportuje za tebe, ne pryč.']]};
+
+const SOUND = {
+  'creeper/desert/piskovcovy': 'drolí se, při zásahu sype písek', 'creeper/desert/obri_kaktus': 'kaktus vrže a praská, při zásahu šustí',
+  'creeper/badlands/vrstveny': 'tupé klepání terakoty', 'creeper/badlands/skalni_vez': 'kámen skřípe a drolí se',
+  'creeper/snowy/rampouchovy': 'rampouchy cinkají, při zásahu praskne led', 'creeper/snowy/balvan_pod_snehem': 'křupání sněhu a kamene',
+  'creeper/jungle/z_kmene': 'vrzání kmene', 'creeper/jungle/z_bambusu': 'bambus dutě klape',
+  'creeper/swamp/bahenni': 'čvachtá bláto', 'creeper/swamp/kura_mangrovu': 'vlhké vrzání kořenů',
+  'creeper/cave/ametystovy': 'ametyst zvoní a cinká', 'creeper/cave/krapnikovy': 'kapání a ťukání krápníku',
+  'zombie/snowy/ledovec': 'led praská a skřípe', 'zombie/snowy/zavaty': 'křupe sníh při každém kroku', 'zombie/snowy/v_ledove_kruste': 'při zásahu odpadávají kusy ledu',
+  'zombie/jungle/omotany_lianami': 'šustí liány a listí', 'zombie/jungle/s_chorosi': 'tlumené houbové plesknutí',
+  'zombie/swamp/bahenni': 'čvachtání a bublání bláta', 'zombie/swamp/rakosim_zarostly': 'šustí rákosí, cáká voda',
+  'zombie/cave/hornik': 'cinkání nářadí, kroky po kameni', 'zombie/cave/krapnikovy': 'kapání vody',
+  'zombie/mummy/mumie': 'suché šustění obvazů, chraptivý hlas', 'zombie/mummy/faraon': 'zacinká zlato, chraptivý hlas', 'zombie/mummy/rozmotana': 'volné obvazy šustí a vlají',
+  'skeleton/desert/zvetraly': 'suché kosti chřestí, sype se písek', 'skeleton/desert/s_kaktusem': 'kaktus šustí',
+  'skeleton/badlands/psanec': 'cinkání ostruh při chůzi', 'skeleton/badlands/jilovy': 'tupé klepání kosti o hlínu',
+  'skeleton/jungle/malovany': 'dřevěné chrastítko', 'skeleton/jungle/omsely': 'tlumené kroky po mechu',
+  'skeleton/cave/krystalovy': 'zvoní ametyst', 'skeleton/cave/se_sviticim_lisejnikem': 'tiché šustění lišejníku',
+  'spider/desert/piskovy': 'šustí a sype se písek', 'spider/desert/poustni_sklipkan': 'tlumené ťapání a syčení', 'spider/desert/oblazkovy': 'cvakání kamínků',
+  'spider/snowy/ledovy': 'cinkání a praskání ledu', 'spider/snowy/zasnezeny': 'křupání sněhu',
+  'spider/jungle/jedovaty': 'syčení a šustění listí', 'spider/jungle/sipova_zaba': 'kvákání žáby místo syčení',
+  'spider/swamp/bahenni': 'čvachtání bláta', 'spider/swamp/lekninovy': 'cákání vody',
+  'spider/cave/ametystovy': 'cinkání ametystu při chůzi', 'spider/cave/svitici': 'tichý třpyt',
+  'enderman/warped/houbovy': 'měkké plesknutí warped hub', 'enderman/warped/s_vyhonky': 'šustění warped lián',
+  'enderman/nether/witherova_kostra': 'chřestění kostí wither kostlivce', 'enderman/nether/obrostly_wartem': 'vlhké praskání wartu',
+  'enderman/snowy/smrkove_vetve': 'praskání větví', 'enderman/snowy/jinovatka': 'tiché křupání ledu',
+  'enderman/desert/mumifikovany': 'suché šustění obvazů', 'enderman/desert/strazce_hrobky': 'zvonění zlata a šustění písku'};
+const SOUNDS = [
+  ['A', 'Jemně', 'Vlastní zvuk jen při zásahu a smrti. Hlas moba zůstává vanilla.'],
+  ['B', 'Víc', 'Jako A a k tomu kroky podle materiálu a občas zvuk sám od sebe (cinkne, křupne).'],
+  ['C', 'Celý hlas', 'Jako B a navíc vlastní hlas místo vanilla: mob zní jako svůj materiál.']];
+
+const KEY = 'meow-variants-schopnosti-vzhledy';
+let st = {pick:{}, sound:null, mob:'creeper', look:null};
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const view = {spin:true, walk:true, night:false, before:false};
+const looksOf = (mob, place) => Object.keys(DATA).filter(id => id.startsWith(mob + '/' + place + '/'));
+const placesOf = mob => [...new Set(Object.keys(DATA).filter(id => id.startsWith(mob + '/')).map(id => id.split('/')[1]))].sort((a, b) => Object.keys(PLACES).indexOf(a) - Object.keys(PLACES).indexOf(b));
+if (!st.look || !DATA[st.look]) st.look = Object.keys(DATA)[0];
+
+function marks(id) {
+  const d = DATA[id], m = new Set();
+  for (const pieces of Object.values(d.extras.bones || {})) for (const p of pieces) { if (p.motion === 'sway') m.add('∿'); if (p.motion === 'pulse') m.add('◉'); if (p.boxes.some(b => b[7])) m.add('✦'); }
+  if (d.glow) m.add('✦');
+  return [...m].join('');
+}
+function renderLists() {
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = MOBS.map(([k, n]) => {
+    const ids = Object.keys(DATA).filter(id => id.startsWith(k + '/')), done = ids.filter(id => st.pick[id]).length;
+    return `<button class="tab" role="tab" data-mob="${k}" aria-selected="${st.mob === k}">${n} <small>${done}/${ids.length}</small></button>`;
+  }).join('');
+  const cur = st.look.split('/').slice(0, 2).join('/');
+  document.getElementById('places').innerHTML = placesOf(st.mob).map(place => {
+    const key = st.mob + '/' + place, ids = looksOf(st.mob, place), done = ids.filter(id => st.pick[id]).length;
+    const rows = ids.map(id => {
+      const opts = ABILITY[id].map(([t, d], i) => { const k = 'ABC'[i];
+        return `<button class="o" data-pick="${id}" data-k="${k}" aria-pressed="${st.pick[id] === k}"><strong>${k} · ${t}</strong><span>${d}</span></button>`; }).join('');
+      return `<div class="row${st.look === id ? ' cur' : ''}"><button class="look" data-look="${id}" aria-pressed="${st.look === id}">${DATA[id].title}<span class="fx">${marks(id)}</span></button><div class="opts">${opts}</div></div>`;
+    }).join('');
+    return `<div class="place${cur === key ? ' cur' : ''}"><header><strong>${PLACES[place]}</strong><span class="${done === ids.length ? 'done' : ''}">${done}/${ids.length} vybráno</span></header>${rows}</div>`;
+  }).join('');
+  document.getElementById('sounds').innerHTML = SOUNDS.map(([k, t, d]) => `<button class="o" data-sound="${k}" aria-pressed="${st.sound === k}"><strong>${k} · ${t}</strong><span>${d}</span></button>`).join('');
+  const all = Object.keys(DATA), done = all.filter(id => st.pick[id]).length;
+  document.getElementById('count').textContent = `${done}/${all.length} vzhledů` + (st.sound ? '' : ', zvuky ?');
+  document.getElementById('code').textContent = code();
+  const d = DATA[st.look];
+  document.getElementById('vt').textContent = `${MOBS.find(m => m[0] === d.mob)[1]} · ${d.title}`;
+  document.getElementById('vp').textContent = PLACES[d.place];
+  document.getElementById('sound').innerHTML = `<b>Zvuk:</b> ${SOUND[st.look] || ''}`;
+}
+function code() {
+  const parts = MOBS.map(([k]) => k + ': ' + placesOf(k).flatMap(p => looksOf(k, p).map(id => DATA[id].title + ' ' + (st.pick[id] || '?'))).join(', '));
+  return 'schopnosti – ' + parts.join('; ') + '; zvuky ' + (st.sound || '?');
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+document.addEventListener('click', e => {
+  const tab = e.target.closest('.tab'), look = e.target.closest('.look'), opt = e.target.closest('button.o');
+  if (tab) { st.mob = tab.dataset.mob; st.look = looksOf(st.mob, placesOf(st.mob)[0])[0]; }
+  else if (look) st.look = look.dataset.look;
+  else if (opt && opt.dataset.pick) { const id = opt.dataset.pick; st.pick[id] = st.pick[id] === opt.dataset.k ? undefined : opt.dataset.k; st.look = id; }
+  else if (opt && opt.dataset.sound) st.sound = st.sound === opt.dataset.sound ? null : opt.dataset.sound;
+  else return;
+  save(); renderLists(); viewer && viewer.build();
+});
+
+// ---- Vanilla models (model space: y down, front at -z), as in the game ----
+const H = (n, p, b, uv, more) => Object.assign({n, p, b, uv}, more || {});
+const HUMAN = (tex, arm, leg, armBox, legBox, hat, extra) => ({tex, parts:[
+  H('head', [0, 0, 0], [-4, -8, -4, 8, 8, 8], [0, 0], {kids:[{b:[-4, -8, -4, 8, 8, 8], uv:hat, grow:0.5}]}),
+  H('body', [0, 0, 0], [-4, 0, -2, 8, 12, 4], [16, 16]),
+  H('right_arm', [-5, 2, 0], armBox(true), [40, 16], {swing:-1, ...(extra && extra.arm)}),
+  H('left_arm', [5, 2, 0], armBox(false), [40, 16], {mirror:true, swing:1, ...(extra && extra.arm)}),
+  H('right_leg', [-leg, 12, 0], legBox, [0, 16], {swing:1}),
+  H('left_leg', [leg, 12, 0], legBox, [0, 16], {mirror:true, swing:-1})]});
+const MODELS = {
+  creeper: {tex:[64, 32], parts:[
+    H('head', [0, 6, 0], [-4, -8, -4, 8, 8, 8], [0, 0]),
+    H('body', [0, 6, 0], [-4, 0, -2, 8, 12, 4], [16, 16]),
+    H('right_hind_leg', [-2, 18, 4], [-2, 0, -2, 4, 6, 4], [0, 16], {swing:1}),
+    H('left_hind_leg', [2, 18, 4], [-2, 0, -2, 4, 6, 4], [0, 16], {swing:-1}),
+    H('right_front_leg', [-2, 18, -4], [-2, 0, -2, 4, 6, 4], [0, 16], {swing:-1}),
+    H('left_front_leg', [2, 18, -4], [-2, 0, -2, 4, 6, 4], [0, 16], {swing:1})]},
+  zombie: HUMAN([64, 64], 0, 1.9, r => r ? [-3, -2, -2, 4, 12, 4] : [-1, -2, -2, 4, 12, 4], [-2, 0, -2, 4, 12, 4], [32, 0], {arm:{rx:-1.45}}),
+  skeleton: HUMAN([64, 32], 0, 2, () => [-1, -2, -1, 2, 12, 2], [-1, 0, -1, 2, 12, 2], [32, 0]),
+  spider: {tex:[64, 32], parts:[
+    H('head', [0, 15, -3], [-4, -4, -8, 8, 8, 8], [32, 4]),
+    H('body0', [0, 15, 0], [-3, -3, -3, 6, 6, 6], [0, 0]),
+    H('body1', [0, 15, 9], [-5, -4, -6, 10, 8, 12], [0, 12]),
+    ...[[2, Math.PI / 4, Math.PI / 4], [1, Math.PI / 8, 0.58119464], [0, -Math.PI / 8, 0.58119464], [-1, -Math.PI / 4, Math.PI / 4]].flatMap(([z, y, zr], i) => [
+      H('right_leg' + i, [-4, 15, z], [-15, -1, -1, 16, 2, 2], [18, 0], {ry:y, rz:-zr, leg:i % 2 ? 1 : -1}),
+      H('left_leg' + i, [4, 15, z], [-1, -1, -1, 16, 2, 2], [18, 0], {ry:-y, rz:zr, mirror:true, leg:i % 2 ? -1 : 1})])]},
+  enderman: {tex:[64, 32], parts:[
+    H('head', [0, -13, 0], [-4, -8, -4, 8, 8, 8], [0, 0], {kids:[{b:[-4, -8, -4, 8, 8, 8], uv:[0, 16], grow:-0.5}]}),
+    H('body', [0, -14, 0], [-4, 0, -2, 8, 12, 4], [32, 16]),
+    H('right_arm', [-5, -12, 0], [-1, -2, -1, 2, 30, 2], [56, 0], {swing:-0.5}),
+    H('left_arm', [5, -12, 0], [-1, -2, -1, 2, 30, 2], [56, 0], {mirror:true, swing:0.5}),
+    H('right_leg', [-2, -5, 0], [-1, 0, -1, 2, 30, 2], [56, 0], {swing:0.5}),
+    H('left_leg', [2, -5, 0], [-1, 0, -1, 2, 30, 2], [56, 0], {mirror:true, swing:-0.5})]}};
+const FRAME = {creeper:[14, 84], zombie:[17, 92], skeleton:[17, 92], spider:[10, 74], enderman:[22, 135]};
+
+// ---- One textured box, with the game's box UV layout ----
+function boxGeometry(b, uv, tex, grow, mirror) {
+  const [x, y, z, w, h, d] = b, [u, v] = uv, [tw, th] = tex;
+  const x0 = x - grow, y0 = y - grow, z0 = z - grow, x1 = x + w + grow, y1 = y + h + grow, z1 = z + d + grow;
+  const pos = [], uvs = [], idx = [];
+  const quad = (pts, tc) => { const n = pos.length / 3;
+    for (let i = 0; i < 4; i++) { let [px, py, pz] = pts[i]; if (mirror) px = x0 + x1 - px; pos.push(px, py, pz); uvs.push(tc[i][0] / tw, 1 - tc[i][1] / th); }
+    if (mirror) idx.push(n, n + 2, n + 1, n, n + 3, n + 2); else idx.push(n, n + 1, n + 2, n, n + 2, n + 3); };
+  quad([[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0]], [[u + d, v + d], [u + d + w, v + d], [u + d + w, v + d + h], [u + d, v + d + h]]);
+  quad([[x1, y0, z1], [x0, y0, z1], [x0, y1, z1], [x1, y1, z1]], [[u + 2 * d + w, v + d], [u + 2 * d + 2 * w, v + d], [u + 2 * d + 2 * w, v + d + h], [u + 2 * d + w, v + d + h]]);
+  quad([[x0, y0, z1], [x0, y0, z0], [x0, y1, z0], [x0, y1, z1]], [[u, v + d], [u + d, v + d], [u + d, v + d + h], [u, v + d + h]]);
+  quad([[x1, y0, z0], [x1, y0, z1], [x1, y1, z1], [x1, y1, z0]], [[u + d + w, v + d], [u + 2 * d + w, v + d], [u + 2 * d + w, v + d + h], [u + d + w, v + d + h]]);
+  quad([[x0, y0, z1], [x1, y0, z1], [x1, y0, z0], [x0, y0, z0]], [[u + d, v], [u + d + w, v], [u + d + w, v + d], [u + d, v + d]]);
+  quad([[x0, y1, z0], [x1, y1, z0], [x1, y1, z1], [x0, y1, z1]], [[u + d + w, v], [u + 2 * w + d, v], [u + 2 * w + d, v + d], [u + d + w, v + d]]);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  geo.setIndex(idx); geo.computeVertexNormals();
+  return geo;
+}
+const images = {};
+function image(src) {
+  if (!src) return Promise.resolve(null);
+  if (!images[src]) images[src] = new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = src; });
+  return images[src];
+}
+function texture(img) {
+  const t = new THREE.Texture(img); t.needsUpdate = true;
+  t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false;
+  return t;
+}
+
+let viewer = null;
+function Viewer(el) {
+  const canvas = el.querySelector('canvas');
+  const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+  renderer.setPixelRatio(Math.min(2, devicePixelRatio));
+  const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(32, 1, 1, 500);
+  const sun = new THREE.DirectionalLight(0xffffff, 0.75), amb = new THREE.AmbientLight(0xffffff, 0.55);
+  sun.position.set(30, 50, 40); scene.add(sun, amb);
+  const turn = new THREE.Group(); scene.add(turn);
+  let yaw = 0.6, pitch = 0.16, drag = null, root = null, limbs = [], moving = [], glowMats = [], token = 0, mob = 'creeper';
+  canvas.addEventListener('pointerdown', e => { drag = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); });
+  canvas.addEventListener('pointermove', e => { if (!drag) return; yaw += (e.clientX - drag[0]) * 0.01; pitch = Math.max(-0.6, Math.min(1.1, pitch + (e.clientY - drag[1]) * 0.006)); drag = [e.clientX, e.clientY]; });
+  canvas.addEventListener('pointerup', () => drag = null);
+
+  function pieces(group, list, old) {
+    for (const piece of list) {
+      const boxes = old ? [piece] : piece.boxes, holder = new THREE.Group();
+      const [px, py, pz] = old ? [0, 0, 0] : piece.pivot;
+      holder.position.set(px, py, pz);
+      const inner = new THREE.Group(); inner.position.set(-px, -py, -pz); holder.add(inner);
+      for (const [x, y, z, w, h, d, rgb, glow] of boxes) {
+        const mat = glow ? new THREE.MeshBasicMaterial({color: rgb}) : new THREE.MeshLambertMaterial({color: rgb});
+        const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        m.position.set(x + w / 2, y + h / 2, z + d / 2); inner.add(m);
+        if (glow) glowMats.push(mat);
+      }
+      group.add(holder);
+      if (!old && piece.motion !== 'none') moving.push([holder, piece.motion, Math.random() * 6]);
+    }
+  }
+  this.build = async function () {
+    const id = st.look, d = DATA[id], mine = ++token;
+    const old = view.before && d.old, src = old ? d.old : d;
+    const [img, glowImg] = await Promise.all([image(src.png), old ? null : image(d.glow)]);
+    if (mine !== token || !img) return;
+    if (root) turn.remove(root);
+    limbs = []; moving = []; glowMats = []; mob = d.mob;
+    el.classList.toggle('before', !!old);
+    const model = MODELS[d.mob];
+    root = new THREE.Group(); root.scale.set(1, -1, -1); root.position.y = 24; turn.add(root);
+    const mat = new THREE.MeshLambertMaterial({map: texture(img), alphaTest: 0.1, side: THREE.DoubleSide});
+    const glow = glowImg ? new THREE.MeshBasicMaterial({map: texture(glowImg), transparent: true, alphaTest: 0.1, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -1, side: THREE.DoubleSide}) : null;
+    const bones = (src.extras && src.extras.bones) || {};
+    for (const p of model.parts) {
+      const g = new THREE.Group(); g.position.set(...p.p); g.rotation.order = 'ZYX';
+      g.rotation.set(p.rx || 0, p.ry || 0, p.rz || 0); root.add(g);
+      g.add(new THREE.Mesh(boxGeometry(p.b, p.uv, model.tex, 0, p.mirror), mat));
+      if (glow) g.add(new THREE.Mesh(boxGeometry(p.b, p.uv, model.tex, 0.01, p.mirror), glow));
+      for (const k of p.kids || []) g.add(new THREE.Mesh(boxGeometry(k.b, k.uv, model.tex, k.grow, p.mirror), mat));
+      if (bones[p.n]) pieces(g, bones[p.n], !!old);
+      if (p.swing || p.leg) limbs.push([g, p]);
+    }
+  };
+  this.frame = function (t) {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    if (canvas.width !== Math.floor(w * renderer.getPixelRatio()) || canvas.height !== Math.floor(h * renderer.getPixelRatio())) { renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+    if (view.spin && !drag) yaw += 0.005;
+    turn.rotation.y = yaw;
+    const [cy, dist] = FRAME[mob];
+    camera.position.set(0, cy + Math.sin(pitch) * dist, Math.cos(pitch) * dist); camera.lookAt(0, cy, 0);
+    const s = view.walk ? Math.sin(t * 0.006) : 0;
+    for (const [g, p] of limbs) {
+      if (p.swing) g.rotation.x = (p.rx || 0) + s * 0.6 * p.swing;
+      if (p.leg) g.rotation.y = p.ry + s * 0.25 * p.leg;
+    }
+    for (const [g, kind, phase] of moving) {
+      if (kind === 'sway') { g.rotation.z = Math.sin(t * 0.0025 + phase) * 0.07; g.rotation.x = Math.sin(t * 0.0019 + phase) * 0.05; }
+      else { const k = 1 + Math.sin(t * 0.004 + phase) * 0.05; g.scale.set(k, k, k); }
+    }
+    sun.intensity = view.night ? 0.06 : 0.75; amb.intensity = view.night ? 0.12 : 0.55;
+    renderer.render(scene, camera);
+  };
+}
+for (const id of ['spin', 'walk', 'night', 'before']) document.getElementById(id).addEventListener('click', e => {
+  view[id] = !view[id]; e.currentTarget.setAttribute('aria-pressed', view[id]);
+  document.getElementById('view').classList.toggle('night', view.night);
+  if (id === 'before' && viewer) viewer.build();
+});
+document.getElementById('copy').addEventListener('click', async e => {
+  try { await navigator.clipboard.writeText(code()); e.target.textContent = 'Zkopírováno'; } catch (err) { e.target.textContent = 'Označ a zkopíruj'; }
+  setTimeout(() => e.target.textContent = 'Kopírovat', 1600);
+});
+renderLists();
+if (window.THREE) {
+  viewer = new Viewer(document.getElementById('view'));
+  viewer.build();
+  const loop = t => { viewer.frame(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>

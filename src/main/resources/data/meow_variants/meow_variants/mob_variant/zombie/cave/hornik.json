@@ -23,5 +23,14 @@
         ]
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:tunneller"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.chain.hit",
+    "death": "minecraft:block.lantern.break",
+    "step": "minecraft:block.stone.step",
+    "ambient": "minecraft:block.chain.step"
+  }
 }

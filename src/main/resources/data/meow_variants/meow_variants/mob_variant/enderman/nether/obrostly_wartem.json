@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:nether"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:nausea_hit"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.wart_block.hit",
+    "death": "minecraft:block.wart_block.break",
+    "step": "minecraft:block.wart_block.step",
+    "ambient": "minecraft:block.nether_wart.break"
+  }
 }

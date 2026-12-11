@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:desert"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:sun_proof"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.bone_block.hit",
+    "death": "minecraft:block.sand.break",
+    "step": "minecraft:block.bone_block.step",
+    "ambient": "minecraft:block.sand.idle"
+  }
 }

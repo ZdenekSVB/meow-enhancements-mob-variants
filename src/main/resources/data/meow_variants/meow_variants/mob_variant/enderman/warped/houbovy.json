@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:warped"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:warped_healing"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.fungus.hit",
+    "death": "minecraft:block.fungus.break",
+    "step": "minecraft:block.nylium.step",
+    "ambient": "minecraft:block.shroomlight.fall"
+  }
 }

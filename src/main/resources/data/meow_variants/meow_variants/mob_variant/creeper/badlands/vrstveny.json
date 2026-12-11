@@ -9,5 +9,15 @@
         "biomes": "#meow_variants:badlands"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:dust_cloud"
+  ],
+  "loot_table": "meow_variants:entities/variant/creeper/badlands/vrstveny",
+  "sounds": {
+    "hurt": "minecraft:block.stone.hit",
+    "death": "minecraft:block.stone.break",
+    "step": "minecraft:block.stone.step",
+    "ambient": "minecraft:block.gravel.fall"
+  }
 }

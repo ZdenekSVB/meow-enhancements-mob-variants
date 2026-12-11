@@ -22,5 +22,11 @@
         ]
       }
     }
-  ]
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.amethyst_block.hit",
+    "death": "minecraft:block.amethyst_block.break",
+    "step": "minecraft:block.amethyst_cluster.step",
+    "ambient": "minecraft:block.amethyst_block.chime"
+  }
 }

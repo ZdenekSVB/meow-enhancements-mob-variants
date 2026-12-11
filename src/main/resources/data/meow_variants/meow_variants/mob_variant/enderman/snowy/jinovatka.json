@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:snowy"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:frost_trail"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.powder_snow.hit",
+    "death": "minecraft:block.glass.break",
+    "step": "minecraft:block.powder_snow.step",
+    "ambient": "minecraft:block.powder_snow.fall"
+  }
 }

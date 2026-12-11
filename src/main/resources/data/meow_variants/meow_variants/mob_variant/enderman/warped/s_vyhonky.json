@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:warped"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:vine_pull"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.weeping_vines.hit",
+    "death": "minecraft:block.weeping_vines.break",
+    "step": "minecraft:block.nylium.step",
+    "ambient": "minecraft:block.weeping_vines.fall"
+  }
 }

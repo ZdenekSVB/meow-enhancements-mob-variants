@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:badlands"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:blinding_hit"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.mud_bricks.hit",
+    "death": "minecraft:block.mud_bricks.break",
+    "step": "minecraft:block.mud_bricks.step",
+    "ambient": "minecraft:block.gravel.fall"
+  }
 }

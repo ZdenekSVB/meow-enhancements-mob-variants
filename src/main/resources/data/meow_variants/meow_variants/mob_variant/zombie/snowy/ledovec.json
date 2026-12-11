@@ -10,5 +10,14 @@
         "biomes": "#meow_variants:snowy"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:freezing_hit"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.glass.hit",
+    "death": "minecraft:block.glass.break",
+    "step": "minecraft:block.glass.step",
+    "ambient": "minecraft:block.amethyst_cluster.fall"
+  }
 }

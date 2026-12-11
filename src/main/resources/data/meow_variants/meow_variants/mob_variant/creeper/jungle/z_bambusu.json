@@ -9,5 +9,15 @@
         "biomes": "#meow_variants:jungle"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:springy"
+  ],
+  "loot_table": "meow_variants:entities/variant/creeper/jungle/z_bambusu",
+  "sounds": {
+    "hurt": "minecraft:block.bamboo.hit",
+    "death": "minecraft:block.bamboo.break",
+    "step": "minecraft:block.bamboo.step",
+    "ambient": "minecraft:block.bamboo_wood.fall"
+  }
 }

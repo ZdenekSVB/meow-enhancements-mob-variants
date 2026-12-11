@@ -9,5 +9,15 @@
         "biomes": "#meow_variants:swamp"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:swimmer"
+  ],
+  "loot_table": "meow_variants:entities/variant/creeper/swamp/bahenni",
+  "sounds": {
+    "hurt": "minecraft:block.mud.hit",
+    "death": "minecraft:block.mud.break",
+    "step": "minecraft:block.mud.step",
+    "ambient": "minecraft:block.mud.fall"
+  }
 }

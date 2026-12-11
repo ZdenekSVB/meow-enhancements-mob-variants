@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:desert"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:knockback_proof"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.gravel.hit",
+    "death": "minecraft:block.gravel.break",
+    "step": "minecraft:block.gravel.step",
+    "ambient": "minecraft:block.gravel.fall"
+  }
 }

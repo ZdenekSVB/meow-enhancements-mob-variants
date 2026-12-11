@@ -9,5 +9,15 @@
         "biomes": "#meow_variants:swamp"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:root_snare"
+  ],
+  "loot_table": "meow_variants:entities/variant/creeper/swamp/kura_mangrovu",
+  "sounds": {
+    "hurt": "minecraft:block.mangrove_roots.hit",
+    "death": "minecraft:block.mangrove_roots.break",
+    "step": "minecraft:block.mangrove_roots.step",
+    "ambient": "minecraft:block.muddy_mangrove_roots.step"
+  }
 }

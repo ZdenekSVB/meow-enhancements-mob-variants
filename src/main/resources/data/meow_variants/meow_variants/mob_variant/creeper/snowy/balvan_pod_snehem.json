@@ -9,5 +9,15 @@
         "biomes": "#meow_variants:snowy"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:avalanche"
+  ],
+  "loot_table": "meow_variants:entities/variant/creeper/snowy/balvan_pod_snehem",
+  "sounds": {
+    "hurt": "minecraft:block.snow.hit",
+    "death": "minecraft:block.snow.break",
+    "step": "minecraft:block.snow.step",
+    "ambient": "minecraft:block.powder_snow.fall"
+  }
 }

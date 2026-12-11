@@ -26,6 +26,7 @@ abstract class VariantTextureMixin<S extends LivingEntityRenderState> {
         state.setData(VariantTextures.TEXTURE, VariantTextures.of(entity, state.isBaby));
         // Extras are drawn for the grown-up model only: babies are shaped differently.
         state.setData(VariantExtras.EXTRAS, state.isBaby ? null : VariantExtras.of(entity));
+        state.setData(VariantTextures.GLOW, state.isBaby ? null : VariantTextures.glow(entity));
     }
 
     @ModifyExpressionValue(method = "getRenderType", at = @At(value = "INVOKE",

@@ -9,5 +9,15 @@
         "biomes": "#meow_variants:desert"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:cactus_bloom"
+  ],
+  "loot_table": "meow_variants:entities/variant/creeper/desert/obri_kaktus",
+  "sounds": {
+    "hurt": "minecraft:block.sweet_berry_bush.break",
+    "death": "minecraft:block.cactus_flower.break",
+    "step": "minecraft:block.wool.step",
+    "ambient": "minecraft:block.dry_grass.ambient"
+  }
 }

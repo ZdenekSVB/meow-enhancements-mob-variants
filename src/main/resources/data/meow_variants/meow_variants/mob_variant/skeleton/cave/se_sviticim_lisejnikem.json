@@ -22,5 +22,14 @@
         ]
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:marking_hit"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.moss_carpet.hit",
+    "death": "minecraft:block.moss_carpet.break",
+    "step": "minecraft:block.moss_carpet.step",
+    "ambient": "minecraft:block.spore_blossom.fall"
+  }
 }

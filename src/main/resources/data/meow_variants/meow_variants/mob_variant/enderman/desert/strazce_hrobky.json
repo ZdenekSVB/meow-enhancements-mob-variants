@@ -9,5 +9,14 @@
         "biomes": "#meow_variants:desert"
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:guardian_stare"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.gilded_blackstone.hit",
+    "death": "minecraft:block.sand.break",
+    "step": "minecraft:block.sand.step",
+    "ambient": "minecraft:block.sand.idle"
+  }
 }

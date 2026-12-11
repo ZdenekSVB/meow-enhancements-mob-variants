@@ -23,5 +23,14 @@
         ]
       }
     }
-  ]
+  ],
+  "abilities": [
+    "meow_variants:uppercut"
+  ],
+  "sounds": {
+    "hurt": "minecraft:block.pointed_dripstone.hit",
+    "death": "minecraft:block.dripstone_block.break",
+    "step": "minecraft:block.dripstone_block.step",
+    "ambient": "minecraft:block.pointed_dripstone.drip_water"
+  }
 }

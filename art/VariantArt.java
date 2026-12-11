@@ -372,13 +372,15 @@ public final class VariantArt {
     // ---- Designs ---------------------------------------------------------------------------------------------
 
     /** A piece that sticks out of the vanilla model. Position is relative to the front face of the named part. */
-    record Extra(String part, int x, int y, Map<Character, Integer> palette, String... rows) {
+    record Extra(String part, int x, int y, Map<Character, Integer> palette, String[] rows, String motion, boolean flat) {
     }
 
     static final class Design {
         final String mob, name, title, place;
         final List<Op> colours = new ArrayList<>(), details = new ArrayList<>();
         final List<Extra> extras = new ArrayList<>();
+        /** Colours of the texture and the extras that glow in the dark. */
+        final java.util.Set<Integer> glow = new java.util.HashSet<>();
 
         Design(String mob, String name, String title, String place) {
             this.mob = mob;
@@ -400,7 +402,36 @@ public final class VariantArt {
         }
 
         Design extra(String part, int x, int y, Map<Character, Integer> palette, String... rows) {
-            extras.add(new Extra(part, x, y, palette, rows));
+            extras.add(new Extra(part, x, y, palette, rows, "none", false));
+            return this;
+        }
+
+        /** These colours glow in the dark, on the texture and on the extras. */
+        Design glowing(int... colours) {
+            for (int colour : colours) glow.add(colour & 0xFFFFFF);
+            return this;
+        }
+
+        /** The last extra sways a little (plants, cloth, branches). */
+        Design sway() {
+            return motion("sway");
+        }
+
+        /** The last extra pulses (crystals, glowing growths). */
+        Design pulse() {
+            return motion("pulse");
+        }
+
+        /** The last extra lies flat on its part, one pixel thick (a lily pad). */
+        Design flat() {
+            var last = extras.removeLast();
+            extras.add(new Extra(last.part(), last.x(), last.y(), last.palette(), last.rows(), last.motion(), true));
+            return this;
+        }
+
+        private Design motion(String kind) {
+            var last = extras.removeLast();
+            extras.add(new Extra(last.part(), last.x(), last.y(), last.palette(), last.rows(), kind, last.flat()));
             return this;
         }
     }
@@ -534,9 +565,9 @@ public final class VariantArt {
             .extra("head", 1, -2, cactus, ".gGGg.", "gGgGGg")
             .extra("head", -1, 1, cactus, "s", ".", ".", ".", "s")
             .extra("head", 8, 3, cactus, "s", ".", ".", "s")
-            .extra("head", 2, -4, pal('p', 0xF06FA8, 'P', 0xD9488A, 'y', 0xF6DA4A), ".pP.", "pPyP")
-            .extra("body", 9, -5, pal('p', 0xF2D21E, 'P', 0xE89A1E), "pP", "Pp")
-            .extra("body", -4, -1, pal('p', 0xE0443C, 'P', 0xB42A2A, 'y', 0xF6DA4A), "pyP", ".P.");
+            .extra("head", 2, -4, pal('p', 0xF06FA8, 'P', 0xD9488A, 'y', 0xF6DA4A), ".pP.", "pPyP").sway()
+            .extra("body", 9, -5, pal('p', 0xF2D21E, 'P', 0xE89A1E), "pP", "Pp").sway()
+            .extra("body", -4, -1, pal('p', 0xE0443C, 'P', 0xB42A2A, 'y', 0xF6DA4A), "pyP", ".P.").sway();
     }
 
     private static Design creeperBadlandsVrstveny() {
@@ -594,8 +625,8 @@ public final class VariantArt {
             .colour(ramp(Zone.ALL, 0x1A120A, 0x3E2E1C, 0x5E4A30, 0x7E6646, 0x9C845E))
             .detail(material("jungle_log", 0.9f, Cover.ALL, whole), material("moss_block", 0.8f, Cover.blobs(0.22f, 2.2f, 2031), whole),
                 keepDark(0.3f, 0x0E0A06, face))
-            .extra("head", 1, -1, moss, "l.Lv.l")
-            .extra("body", 8, 4, moss, "l", "L");
+            .extra("head", 1, -1, moss, "l.Lv.l").sway()
+            .extra("body", 8, 4, moss, "l", "L").sway();
     }
 
     private static Design creeperJungleZBambusu() {
@@ -606,8 +637,8 @@ public final class VariantArt {
         return look("creeper", "jungle", "z bambusu")
             .colour(ramp(Zone.ALL, 0x1A1C0C, 0x3E4420, 0x606A32, 0x828C48, 0xA2AA66))
             .detail(material("bamboo_block", 0.85f, Cover.ALL, whole), rings(5, 1, 0x2A2E14, 0.5f, body), keepDark(0.3f, 0x0E100A, face))
-            .extra("head", 2, -3, shoot, ".l..", "lL.l", ".Ll.")
-            .extra("body", 8, 3, shoot, "b", "l");
+            .extra("head", 2, -3, shoot, ".l..", "lL.l", ".Ll.").sway()
+            .extra("body", 8, 3, shoot, "b", "l").sway();
     }
 
     private static Design creeperSwampBahenni() {
@@ -618,7 +649,7 @@ public final class VariantArt {
             .detail(rise(0x3A2A1A, 5, 16, body), rise(0x3A2A1A, 7, 17, legs), drip(0x4F8A3A, 1, 18, head),
                 patches(0x4F8A3A, 0.14f, 2.4f, 0.6f, 19, body), keepDark(0.3f, 0x0C120A, face))
             .extra("head", 0, -1, pal('P', 0x3A9A3C, 'p', 0x226E2A), ".pPPPPPp")
-            .extra("head", 3, -3, pal('w', 0xF6ECF2, 'W', 0xE8A8C8, 'y', 0xF6DA4A), ".w.", "WyW");
+            .extra("head", 3, -3, pal('w', 0xF6ECF2, 'W', 0xE8A8C8, 'y', 0xF6DA4A), ".w.", "WyW").sway();
     }
 
     private static Design creeperSwampKuraMangrovu() {
@@ -635,11 +666,12 @@ public final class VariantArt {
         Rect[] head = HEAD.sides(), body = CREEPER_BODY.sides(), legs = CREEPER_LEG.sides();
         Rect face = HEAD.front(), chest = CREEPER_BODY.front(), spine = CREEPER_BODY.back();
         return look("creeper", "cave", "ametystový")
+            .glowing(0xC89CF4, 0x8A5CD0)
             .colour(ramp(Zone.ALL, 0x0C0816, 0x2E2440, 0x4E4068, 0x76659A, 0xA898CC))
             .detail(paint(chest, 0, 2, AMETHYST, "...a....", "...aA...", "..aA....", "..A.....", "..Aa..a.", ".....aA.", ".....A.."), keepDark(0.3f, 0x0C0816, face))
-            .extra("head", 0, -4, AMETHYST, "..a..A..", ".aA.aAd.", "aAdaAAda", "AAdAAdAA")
-            .extra("body", 8, 0, AMETHYST, "a..", "Aa.", "AdA", "Ad.")
-            .extra("body", -2, 5, AMETHYST, ".a", "aA", "dA");
+            .extra("head", 0, -4, AMETHYST, "..a..A..", ".aA.aAd.", "aAdaAAda", "AAdAAdAA").pulse()
+            .extra("body", 8, 0, AMETHYST, "a..", "Aa.", "AdA", "Ad.").pulse()
+            .extra("body", -2, 5, AMETHYST, ".a", "aA", "dA").pulse();
     }
 
     private static Design creeperCaveKrapnikovy() {
@@ -664,8 +696,7 @@ public final class VariantArt {
             .extra("head", 0, -3, ICE, ".i...I..", "iI.i.Iw.", "IiIwiIIi")
             .extra("arm", -1, -3, ICE, ".iw.", "iIIi", "IiiI")
             .extra("body", 7, -4, ICE, "...i.", "..iIw", ".iIIi", "iIiiI")
-            .extra("arm", -1, 11, ICE, "iIiIi", "i.I.i", "..i..")
-            .extra("leg", -1, 9, ICE, "IiiIwIIiiI", "iIIiIiiIIi", "IiIiIIiIwI");
+            .extra("arm", -1, 11, ICE, "iIiIi", "i.I.i", "..i..");
     }
 
     private static Design zombieSnowyZavaty() {
@@ -709,10 +740,10 @@ public final class VariantArt {
             .colour(ramp(ZOMBIE_BODY, 0x2A2616, 0x4E4628, 0x746A3E, 0x9A8E5A))
             .detail(wraps(0x3E5A26, 0.85f, join(head, body, arms, legs)), paint(face, 0, 3, pal('g', 0x4E7B36, 'G', 0x3E692D, 'd', 0x141414), ".gGgggG.", ".ddgGdd."),
                 specks(0x7AA83A, 0.05f, 0.9f, 1841))
-            .extra("arm", 0, 12, GREEN, "v...", "l..v", "v..l", "...v")
-            .extra("body", 8, 12, GREEN, ".l.v", ".v..", ".l..")
-            .extra("head", 8, 2, GREEN, "l", "v", "L")
-            .extra("head", 2, -2, GREEN, "l..L", "Ll.l");
+            .extra("arm", 0, 12, GREEN, "v...", "l..v", "v..l", "...v").sway()
+            .extra("body", 8, 12, GREEN, ".l.v", ".v..", ".l..").sway()
+            .extra("head", 8, 2, GREEN, "l", "v", "L").sway()
+            .extra("head", 2, -2, GREEN, "l..L", "Ll.l").sway();
     }
 
     private static Design zombieJungleSChorosi() {
@@ -754,15 +785,16 @@ public final class VariantArt {
             .colour(ramp(ZOMBIE_SKIN, 0x1E2E22, 0x385040, 0x56765E, 0x78987E), ramp(ZOMBIE_SHIRT, 0x2A2618, 0x443E2A, 0x605840, 0x7E7458),
                 ramp(ZOMBIE_TROUSERS, 0x221C14, 0x383022, 0x504634, 0x6A5E48))
             .detail(material("mud", 0.9f, Cover.climbing(6, 1291), legs), specks(0x7A9A4A, 0.1f, 0.8f, 1292, join(body, arms)))
-            .extra("arm", 0, -9, REED, ".c..", ".C..", ".C.c", ".r.C", ".r.r", "rR.r", "r.rR", "R.r.", "r.R.")
-            .extra("body", 8, -7, REED, "..c.", "..C.", "..r.", "r.r.", "R.rr", "r.R.", "rR.r")
-            .extra("head", 2, -3, REED, "r..r", "R.rR", "rRr.");
+            .extra("arm", 0, -9, REED, ".c..", ".C..", ".C.c", ".r.C", ".r.r", "rR.r", "r.rR", "R.r.", "r.R.").sway()
+            .extra("body", 8, -7, REED, "..c.", "..C.", "..r.", "r.r.", "R.rr", "r.R.", "rR.r").sway()
+            .extra("head", 2, -3, REED, "r..r", "R.rR", "rRr.").sway();
     }
 
     private static Design zombieCaveHornik() {
         Rect[] hat = HAT.sides(), arms = ZOMBIE_ARM.sides(), legs = ZOMBIE_LEG.sides(), body = BODY.sides();
         Rect face = HEAD.front(), chest = BODY.front(), arm = ZOMBIE_ARM.front();
         return look("zombie", "cave", "horník")
+            .glowing(0xFFF6C0, 0xFFE27A)
             .colour(ramp(ZOMBIE_SKIN, 0x2E362E, 0x5C6A5C, 0x8A9A8A, 0xB6C4B4),
                 ramp(ZOMBIE_SHIRT, 0x2A3038, 0x475260, 0x667486, 0x8896A8),
                 ramp(ZOMBIE_TROUSERS, 0x1E2026, 0x33363E, 0x4A4E58, 0x646874))
@@ -795,7 +827,7 @@ public final class VariantArt {
             .detail(wraps(0x6E6044, 0.75f, join(HEAD.sides(), body, arms, legs)),
                 paint(face, 0, 3, pal('g', 0x4E7B36, 'G', 0x3E692D, 'd', 0x141414), ".gGgggG.", ".ddgGdd."),
                 specks(0xC8B078, 0.04f, 0.6f, 71, legs))
-            .extra("arm", 0, 12, pal('w', 0xE0D6B4, 'W', 0xBCAE8A), "w", "W", "w");
+            .extra("arm", 0, 12, pal('w', 0xE0D6B4, 'W', 0xBCAE8A), "w", "W", "w").sway();
     }
 
     private static Design zombieMummyFaraon() {
@@ -823,9 +855,9 @@ public final class VariantArt {
         return look("zombie", "mummy", "rozmotaná")
             .colour(bandages)
             .detail(wrapped, eyes, patches(0x4E7B36, 0.28f, 2.6f, 0.95f, 471, join(arms, legs, body)))
-            .extra("arm", -1, 12, cloth, "wW..", ".w..", ".W..", "w...")
-            .extra("body", 9, 12, cloth, ".w", ".W", "w.", "w.")
-            .extra("head", 8, 5, cloth, "w", "W", "w", "w");
+            .extra("arm", -1, 12, cloth, "wW..", ".w..", ".W..", "w...").sway()
+            .extra("body", 9, 12, cloth, ".w", ".W", "w.", "w.").sway()
+            .extra("head", 8, 5, cloth, "w", "W", "w", "w").sway();
     }
 
     private static Design skeletonDesertZvetraly() {
@@ -890,13 +922,14 @@ public final class VariantArt {
         Rect face = HEAD.front(), ribs = BODY.front();
         var amethyst = pal('a', 0xC89CF4, 'A', 0x8A5CD0, 'd', 0x5E3A9A);
         return look("skeleton", "cave", "krystalový")
+            .glowing(0x8A4CE0, 0xC89CF4, 0x8A5CD0)
             .colour(ramp(Zone.ALL, 0x0C0C10, 0x34343C, 0x5A5A66, 0x868694, 0xB6B6C4))
             .detail(specks(0xE8E8F4, 0.04f, 0.8f, 111),
                 paint(face, 0, 4, pal('e', 0x8A4CE0, 'E', 0xC89CF4), ".eE..Ee."),
                 paint(face, 0, 0, amethyst, "aA......", "A......."),
                 paint(ribs, 5, 2, amethyst, ".a", "aA", ".A"))
-            .extra("head", 0, -3, amethyst, ".a..", "aA.a", "AdaA")
-            .extra("body", 6, -1, amethyst, ".a.", "aAd");
+            .extra("head", 0, -3, amethyst, ".a..", "aA.a", "AdaA").pulse()
+            .extra("body", 6, -1, amethyst, ".a.", "aAd").pulse();
     }
 
     private static Design skeletonCaveSeSviticimLisejnikem() {
@@ -904,11 +937,12 @@ public final class VariantArt {
         Rect face = HEAD.front(), chest = BODY.front();
         var lichen = pal('g', 0x7AB8A0, 'G', 0xB0E0C8);
         return look("skeleton", "cave", "se svítícím lišejníkem")
+            .glowing(0x7AB8A0, 0xB0E0C8, 0xC0F0DC)
             .colour(ramp(Zone.ALL, 0x1A1C1A, 0x4A504A, 0x70786E, 0x949C90, 0xB6BEB2))
             .detail(patches(0x7AB8A0, 0.22f, 2.2f, 0.85f, 1341), specks(0xC0F0DC, 0.05f, 1f, 1342), keepDark(0.33f, 0x0E100E, face))
-            .extra("arm", 0, 12, lichen, "g.", "gG", ".g")
-            .extra("head", -1, 2, lichen, "g", "G")
-            .extra("body", 8, 12, lichen, ".g", "Gg", "g.");
+            .extra("arm", 0, 12, lichen, "g.", "gG", ".g").pulse()
+            .extra("head", -1, 2, lichen, "g", "G").pulse()
+            .extra("body", 8, 12, lichen, ".g", "Gg", "g.").pulse();
     }
 
     private static Design spiderDesertPiskovy() {
@@ -980,22 +1014,24 @@ public final class VariantArt {
         return look("spider", "swamp", "leknínový")
             .colour(ramp(SPIDER_BODY, 0x0E120A, 0x2E3620, 0x4C5632, 0x747C4C, 0xA6AA7A))
             .extra("abdomen", -1, 0, pal('P', 0x3A9A3C, 'p', 0x226E2A, 'l', 0x5ABE5A), "...pPPPPp...", ".pPPPPPPPPp.", "pPPlPPPPPPPp", "pPPPPPPPPlPp", "pPPPPPPPPPPp", "pPlPPPPPPPPp",
-                "pPPPPPPPPPPp", "pPPPPP.PPPPp", ".pPPP..PPPp.", "..pPp..pPp..")
-            .extra("abdomen", 3, 2, pal('w', 0xF6ECF2, 'W', 0xE8A8C8, 'y', 0xF6DA4A), ".wW.", "wyyW", "WyyW", ".Ww.");
+                "pPPPPPPPPPPp", "pPPPPP.PPPPp", ".pPPP..PPPp.", "..pPp..pPp..").flat()
+            .extra("abdomen", 3, 2, pal('w', 0xF6ECF2, 'W', 0xE8A8C8, 'y', 0xF6DA4A), ".wW.", "wyyW", "WyyW", ".Ww.").sway();
     }
 
     private static Design spiderCaveAmetystovy() {
         Rect[] legs = {SPIDER_LEG.front(), SPIDER_LEG.back(), SPIDER_LEG.top(), new Rect(36, 0, 16, 2)};
         return look("spider", "cave", "ametystový")
+            .glowing(0xC89CF4, 0x8A5CD0)
             .colour(ramp(SPIDER_BODY, 0x0C0816, 0x2E2440, 0x4E4068, 0x76659A, 0xA898CC))
             .detail(rings(5, 1, 0xC89CF4, 0.9f, legs))
-            .extra("abdomen", 1, 1, AMETHYST, "..a...A.", ".aA..aAd", "aAd..AdA", ".A.a..A.", "..aAa...", ".aAdAa..", "..AdA.a.", "...A.aAd", ".....AdA");
+            .extra("abdomen", 1, 1, AMETHYST, "..a...A.", ".aA..aAd", "aAd..AdA", ".A.a..A.", "..aAa...", ".aAdAa..", "..AdA.a.", "...A.aAd", ".....AdA").pulse();
     }
 
     private static Design spiderCaveSvitici() {
         Rect[] legs = {SPIDER_LEG.front(), SPIDER_LEG.back(), SPIDER_LEG.top(), new Rect(36, 0, 16, 2)};
         Rect back = SPIDER_ABDOMEN.top(), head = SPIDER_HEAD.top();
         return look("spider", "cave", "svítící")
+            .glowing(0xB8FFF0, 0x6AF0DC)
             .colour(ramp(SPIDER_BODY, 0x021418, 0x06343A, 0x0E5A60, 0x1A8A8A, 0x3EC8BE))
             .detail(specks(0xB8FFF0, 0.08f, 1f, 651), paint(back, 2, 2, pal('c', 0xB8FFF0, 'C', 0x6AF0DC), "c....C", "......", "..cC..", "..Cc..", "......", "C....c", "......", "..c..."),
                 rings(5, 1, 0x6AF0DC, 0.9f, legs));
@@ -1006,13 +1042,14 @@ public final class VariantArt {
         Rect chest = ENDER_BODY.front(), limb = ENDER_LIMB.front();
         var teal = pal('t', 0x1FA898, 'T', 0x45E6CC);
         return look("enderman", "warped", "houbový")
+            .glowing(0x45E6CC, 0x1FA898, 0x14B49C)
             .colour(ramp(ENDERMAN_BODY, 0x000404, 0x0E2E2C))
             .detail(paint(chest, 0, 0, teal, "........", ".t......", ".t...t..", ".Tt..t..", "..t.tT..", "..t.t...", "..tTt...", "...t....", "...t..t.", "...tt.T.", "....ttt.", ".....t.."),
                 paint(ENDER_BODY.back(), 0, 1, teal, "....t...", "....tT..", ".t...t..", ".tt..t..", "..Tttt..", "...t....", "...t...."),
                 paint(limb, 0, 4, teal, "t.", "t.", "T.", ".t", ".t", ".t", "..", "..", "t.", "tT", ".t", ".t", "..", "..", ".T", ".t", "t.", "t."),
                 specks(0x45E6CC, 0.03f, 0.85f, 141, join(limbs, head)))
-            .extra("head", 4, -3, pal('t', 0x14B49C, 'T', 0x0E8474, 'o', 0xF28A2A, 's', 0xD8E4D8), "tot.", "TtTt", ".s..")
-            .extra("head", 0, -2, pal('t', 0x14B49C, 'T', 0x0E8474), "t.T", "T.t");
+            .extra("head", 4, -3, pal('t', 0x14B49C, 'T', 0x0E8474, 'o', 0xF28A2A, 's', 0xD8E4D8), "tot.", "TtTt", ".s..").pulse()
+            .extra("head", 0, -2, pal('t', 0x14B49C, 'T', 0x0E8474), "t.T", "T.t").pulse();
     }
 
     private static Design endermanWarpedSVyhonky() {
@@ -1022,8 +1059,8 @@ public final class VariantArt {
         return look("enderman", "warped", "s výhonky")
             .colour(ramp(ENDERMAN_BODY, 0x000404, 0x0E2E2C))
             .detail(specks(0x45E6CC, 0.03f, 0.85f, 701), paint(limb, 0, 0, twist, "t.", ".t", ".t", "t.", "t.", ".T", ".t", "t.", "T.", ".t", ".t", "t."))
-            .extra("arm", -2, -12, twist, ".t..", ".T..", "t...", "t.l.", ".t..", ".T..", "..t.", "..T.", ".t..", "lt..", ".T..", ".t..")
-            .extra("body", 8, -10, twist, "..t.", "..T.", ".t..", ".t.l", "..t.", "..T.", ".t..", ".T..", "..tl", "..t.");
+            .extra("arm", -2, -12, twist, ".t..", ".T..", "t...", "t.l.", ".t..", ".T..", "..t.", "..T.", ".t..", "lt..", ".T..", ".t..").sway()
+            .extra("body", 8, -10, twist, "..t.", "..T.", ".t..", ".t.l", "..t.", "..T.", ".t..", ".T..", "..tl", "..t.").sway();
     }
 
     private static Design endermanNetherWitherovaKostra() {
@@ -1054,9 +1091,9 @@ public final class VariantArt {
         return look("enderman", "snowy", "smrkové větve")
             .colour(ramp(ENDERMAN_BODY, 0x04060A, 0x161E22))
             .detail(material("snow", 0.95f, Cover.settled(1, 1651), join(head, body)), fill(0xFFFFFF, 0xE4EEF4, 1652, HEAD.top()), specks(0x2E4A3A, 0.05f, 0.8f, 1653))
-            .extra("arm", -3, -10, SPRUCE, "..w.", "..n.", ".wN.", ".nNn", "w.t.", "nNt.", ".Nt.", "..tw", "..tn", ".nt.", "..t.")
-            .extra("body", 8, -9, SPRUCE, ".w..", ".n..", ".Nw.", "nNn.", ".t.w", ".tNn", ".tN.", "wt..", "nt..", ".t..")
-            .extra("head", 2, -3, SPRUCE, ".w..", "nNn.", ".t.n");
+            .extra("arm", -3, -10, SPRUCE, "..w.", "..n.", ".wN.", ".nNn", "w.t.", "nNt.", ".Nt.", "..tw", "..tn", ".nt.", "..t.").sway()
+            .extra("body", 8, -9, SPRUCE, ".w..", ".n..", ".Nw.", "nNn.", ".t.w", ".tNn", ".tN.", "wt..", "nt..", ".t..").sway()
+            .extra("head", 2, -3, SPRUCE, ".w..", "nNn.", ".t.n").sway();
     }
 
     private static Design endermanSnowyJinovatka() {
@@ -1083,9 +1120,9 @@ public final class VariantArt {
             .colour(ramp(ENDERMAN_BODY, 0x8E8060, 0xD8CCA8))
             .detail(wraps(0x5A4E36, 0.8f, whole), paint(chest, 0, 4, pal('k', 0x0A0A0C), "..kkk...", ".kk....."), paint(limb, 0, 9, pal('k', 0x0A0A0C), "kk", ".k"),
                 paint(limb, 0, 20, pal('k', 0x0A0A0C), "k.", "kk"), paint(face, 0, 3, pal('k', 0x0A0A0C), "kkkkkkkk"), paint(face, 0, 5, pal('k', 0x0A0A0C), "kkkkkkkk"))
-            .extra("arm", -1, 14, linen, "l", "L", "l", "l")
-            .extra("body", 10, 22, linen, "l", "l", "L")
-            .extra("arm", 0, 30, linen, "l.", "L.", "l.");
+            .extra("arm", -1, 14, linen, "l", "L", "l", "l").sway()
+            .extra("body", 10, 22, linen, "l", "l", "L").sway()
+            .extra("arm", 0, 30, linen, "l.", "L.", "l.").sway();
     }
 
     private static Design endermanDesertStrazceHrobky() {
@@ -1098,9 +1135,9 @@ public final class VariantArt {
                 band(0, 3, 0xB8963A, 0x8A6E24, 1672, HEAD.left(), HEAD.right(), HEAD.back()),
                 paint(chest, 0, 0, nemes, "gGgggGgg", "nGnggnGn", ".gGggGg.", "...gg..."), band(11, 1, 0xB8963A, 0x8A6E24, 1673, body),
                 band(8, 1, 0xB8963A, 0x8A6E24, 1674, limbs), band(27, 1, 0xB8963A, 0x8A6E24, 1675, limbs))
-            .extra("head", -1, 0, nemes, "g", "n", "g", "n", "g", "n", "g", "G", "g")
-            .extra("head", 8, 0, nemes, "g", "n", "g", "n", "g", "n", "g", "G", "g")
-            .extra("head", 3, -2, nemes, "gG", "Gg");
+            .extra("head", -1, 0, nemes, "g", "n", "g", "n", "g", "n", "g", "G", "g").sway()
+            .extra("head", 8, 0, nemes, "g", "n", "g", "n", "g", "n", "g", "G", "g").sway()
+            .extra("head", 3, -2, nemes, "gG", "Gg").sway();
     }
 
     /** The place names shown on the overview page, by mob and place. */
@@ -1218,18 +1255,28 @@ public final class VariantArt {
 
     /**
      * The extras of a look as small boxes pinned to vanilla model parts, written next to its texture for the
-     * game to draw: {"bones": {"head": [[x, y, z, w, h, d, rgb], ...]}}, in the part's own space, in pixels.
-     * A pixel on the doll outside every part sticks out of the nearest one, as thick as that part (at most 4);
-     * one lying over a part sits on its face, one pixel deep. A solid row running across a part and past both
-     * of its sides (a hat brim) goes all the way round it.
+     * game to draw, in the part's own space and in pixels:
+     * {"bones": {"head": [{"motion": "sway", "pivot": [x, y, z], "boxes": [[x, y, z, w, h, d, rgb, glow], ...]}]}}.
+     * Each extra is one piece. A pixel lying over a part sits on its face, one pixel deep. A pixel outside every
+     * part sticks out of the nearest one as a rounded solid: across its narrow side the piece gets a round
+     * cross-section (a three pixel wide cactus arm is about three deep in the middle and two at the edges), and
+     * its colours wrap round it, so its sides show the same ribs and stripes as its front instead of one colour
+     * stretched backwards. A flat thing lying on top of a part (a lily pad, a cap) becomes a disc. A solid row
+     * across a part and past both of its sides (a hat brim) goes all the way round it.
      */
     static String extrasJson(Mob mob, Design design) {
-        var boxes = new LinkedHashMap<String, List<float[]>>();
+        var pieces = new ArrayList<Object[]>();
+        var tops = new java.util.HashMap<String, Float>();
         for (var extra : design.extras) {
             var anchor = anchor(mob, extra.part());
-            for (int j = 0; j < extra.rows().length; j++) {
-                var row = extra.rows()[j];
-                int py = anchor.y() + extra.y() + j, left = anchor.x() + extra.x();
+            int left = anchor.x() + extra.x(), top = anchor.y() + extra.y();
+            var rows = extra.rows();
+            int height = 0;
+            for (var row : rows) if (solid(row, true) >= 0) height++;
+            var byBone = new LinkedHashMap<Bone, List<float[]>>();
+            for (int j = 0; j < rows.length; j++) {
+                var row = rows[j];
+                int py = top + j;
                 Bone plate = null;
                 int over = 0, first = solid(row, true), last = solid(row, false);
                 if (first >= 0 && row.substring(first, last + 1).chars().noneMatch(c -> c == '.' || c == 'x'))
@@ -1240,56 +1287,150 @@ public final class VariantArt {
                         }
                 for (int i = 0; i < row.length(); i++) {
                     char key = row.charAt(i);
-                    if (key == '.' || key == 'x') continue;
+                    if (empty(key)) continue;
                     int px = left + i, rgb = extra.palette().get(key);
                     var bone = plate != null ? plate : owner(mob, px, py, extra.part());
-                    var list = boxes.computeIfAbsent(bone.model(), ignored -> new ArrayList<>());
+                    var list = byBone.computeIfAbsent(bone, ignored -> new ArrayList<>());
                     float x = bone.bx() + px - bone.x();
-                    if (bone.top()) {
-                        list.add(new float[] {x, bone.by() - 1, bone.bz() + bone.h() - 1 - (py - bone.y()), 1, 1, 1, rgb});
+                    if (plate != null) {
+                        list.add(new float[] {x, bone.by() + py - bone.y(), bone.bz() - over, 1, 1, bone.depth() + 2 * over, rgb});
                         continue;
                     }
-                    float y = bone.by() + py - bone.y(), z, d;
-                    if (plate != null) {
-                        z = bone.bz() - over;
-                        d = bone.depth() + 2 * over;
-                    } else if (bone.contains(px, py)) {
-                        z = bone.bz() - 1;
-                        d = 1;
-                    } else {
-                        d = Math.min(bone.depth(), 4);
-                        z = bone.bz() + (bone.depth() - d) / 2;
+                    if (bone.top()) {
+                        // Seen from above: grows up from the top, as high as it is round, over what lies there already.
+                        int[] across = run(rows, i, j, true), along = run(rows, i, j, false), cut = across[0] <= along[0] ? across : along;
+                        double r = cut[0] / 2.0, off = (cut == across ? i : j) - cut[1] + 0.5 - r;
+                        int layers = extra.flat() ? 1 : (int) Math.max(1, Math.min(4, Math.round(2 * Math.sqrt(Math.max(0, r * r - off * off)))));
+                        float z = bone.bz() + bone.h() - 1 - (py - bone.y());
+                        var spot = bone.model() + x + "," + z;
+                        float base = tops.getOrDefault(spot, bone.by());
+                        for (int k = 0; k < layers; k++)
+                            list.add(new float[] {x, base - 1 - k, z, 1, 1, 1, k == layers - 1 ? rgb : darker(rgb)});
+                        tops.put(spot, base - layers);
+                        continue;
                     }
-                    list.add(new float[] {x, y, z, 1, 1, d, rgb});
+                    if (bone.contains(px, py)) {
+                        list.add(new float[] {x, bone.by() + py - bone.y(), bone.bz() - 1, 1, 1, 1, rgb});
+                        continue;
+                    }
+                    // Sticking out: a round cross-section across the narrow side of the piece.
+                    int[] across = run(rows, i, j, true), along = run(rows, i, j, false);
+                    boolean disc = px >= bone.x() && px < bone.x() + bone.w() && height <= 2 && across[0] >= 3;
+                    int[] cut = disc || across[0] <= along[0] ? across : along;
+                    int[] colours = new int[cut[0]];
+                    for (int k = 0; k < cut[0]; k++) {
+                        int ci = cut == across ? cut[1] + k : i, cj = cut == across ? j : cut[1] + k;
+                        colours[k] = extra.palette().get(rows[cj].charAt(ci));
+                    }
+                    double r = cut[0] / 2.0, off = (cut == across ? i : j) - cut[1] + 0.5 - r;
+                    float max = disc ? bone.depth() + 2 : Math.min(6, Math.max(2, bone.depth()));
+                    float depth = (float) Math.min(max, Math.max(1, 2 * Math.sqrt(Math.max(0, r * r - off * off))));
+                    if (cut[0] == 1) depth = 1;
+                    int layers = Math.max(1, Math.round(depth));
+                    float step = depth / layers, centre = bone.bz() + bone.depth() / 2f;
+                    for (int k = 0; k < layers; k++) {
+                        float z = centre - depth / 2 + k * step, mid = z + step / 2 - centre;
+                        int colour = layers == 1 ? rgb : wrap(colours, off, mid);
+                        list.add(new float[] {x, bone.by() + py - bone.y(), z, 1, 1, step, colour});
+                    }
                 }
             }
+            for (var entry : byBone.entrySet())
+                pieces.add(new Object[] {entry.getKey(), extra.motion(), merge(entry.getValue())});
         }
         var json = new StringBuilder("{\"bones\":{");
+        var byModel = new LinkedHashMap<String, List<Object[]>>();
+        for (var piece : pieces) byModel.computeIfAbsent(((Bone) piece[0]).model(), ignored -> new ArrayList<>()).add(piece);
         boolean firstBone = true;
-        for (var entry : boxes.entrySet()) {
+        for (var entry : byModel.entrySet()) {
             json.append(firstBone ? "" : ",").append(quote(entry.getKey())).append(":[");
             firstBone = false;
-            boolean firstBox = true;
-            for (var box : merge(entry.getValue())) {
-                json.append(firstBox ? "" : ",").append('[');
-                firstBox = false;
-                for (int k = 0; k < 6; k++) json.append(k == 0 ? "" : ",").append(number(box[k]));
-                json.append(',').append((int) box[6]).append(']');
+            boolean firstPiece = true;
+            for (var piece : entry.getValue()) {
+                var bone = (Bone) piece[0];
+                @SuppressWarnings("unchecked") var boxes = (List<float[]>) piece[2];
+                var pivot = pivot(bone, boxes);
+                json.append(firstPiece ? "" : ",").append("{\"motion\":").append(quote((String) piece[1]))
+                    .append(",\"pivot\":[").append(number(pivot[0])).append(',').append(number(pivot[1])).append(',').append(number(pivot[2]))
+                    .append("],\"boxes\":[");
+                firstPiece = false;
+                boolean firstBox = true;
+                for (var box : boxes) {
+                    json.append(firstBox ? "" : ",").append('[');
+                    firstBox = false;
+                    for (int k = 0; k < 6; k++) json.append(k == 0 ? "" : ",").append(number(box[k]));
+                    int colour = (int) box[6];
+                    json.append(',').append(colour).append(',').append(design.glow.contains(colour) ? 1 : 0).append(']');
+                }
+                json.append("]}");
             }
             json.append(']');
         }
         return json.append("}}").toString();
     }
 
+    private static int darker(int rgb) {
+        return (int) ((rgb >> 16 & 255) * 0.8f) << 16 | (int) ((rgb >> 8 & 255) * 0.8f) << 8 | (int) ((rgb & 255) * 0.8f);
+    }
+
+    private static boolean empty(char key) {
+        return key == '.' || key == 'x';
+    }
+
+    /** The solid run through a pixel of the extra, across (along its row) or along (down its column): {length, first index}. */
+    private static int[] run(String[] rows, int i, int j, boolean across) {
+        int from = across ? i : j, to = from;
+        while (from > 0 && !empty(across ? rows[j].charAt(from - 1) : at(rows, i, from - 1))) from--;
+        while (!empty(across ? at(rows[j], to + 1) : at(rows, i, to + 1))) to++;
+        return new int[] {to - from + 1, from};
+    }
+
+    private static char at(String row, int i) {
+        return i >= 0 && i < row.length() ? row.charAt(i) : '.';
+    }
+
+    private static char at(String[] rows, int i, int j) {
+        return j >= 0 && j < rows.length ? at(rows[j], i) : '.';
+    }
+
+    /**
+     * The colour of one slice of a round piece: the pattern across it wraps round it four times, once on
+     * each side, so a stripe in the middle of the front shows in the middle of each side too.
+     */
+    private static int wrap(int[] colours, double off, double depth) {
+        double angle = Math.atan2(off, -depth) + Math.PI / 4;
+        double turn = angle / (Math.PI / 2);
+        double frac = turn - Math.floor(turn);
+        return colours[Math.min(colours.length - 1, (int) (frac * colours.length))];
+    }
+
+    /** The point a moving piece turns round: where it is nearest its part. */
+    private static float[] pivot(Bone bone, List<float[]> boxes) {
+        float x0 = bone.bx(), x1 = bone.bx() + bone.w(), y0 = bone.top() ? bone.by() : bone.by(), y1 = bone.top() ? bone.by() + 8 : bone.by() + bone.h();
+        float z0 = bone.bz(), z1 = bone.bz() + (bone.top() ? bone.h() : bone.depth());
+        float[] best = null;
+        double distance = Double.MAX_VALUE;
+        for (var box : boxes) {
+            float cx = box[0] + box[3] / 2, cy = box[1] + box[4] / 2, cz = box[2] + box[5] / 2;
+            float nx = Math.clamp(cx, x0, x1), ny = Math.clamp(cy, y0, y1), nz = Math.clamp(cz, z0, z1);
+            double d = Math.hypot(Math.hypot(cx - nx, cy - ny), cz - nz);
+            if (d < distance) {
+                distance = d;
+                best = new float[] {nx, ny, nz};
+            }
+        }
+        return best == null ? new float[] {0, 0, 0} : best;
+    }
+
     /** Joins neighbouring boxes of one colour along a row into one longer box. */
     private static List<float[]> merge(List<float[]> boxes) {
         var sorted = new ArrayList<>(boxes);
-        sorted.sort(java.util.Comparator.<float[]>comparingDouble(b -> b[1]).thenComparingDouble(b -> b[2]).thenComparingDouble(b -> b[5])
-            .thenComparingDouble(b -> b[6]).thenComparingDouble(b -> b[0]));
+        sorted.sort(java.util.Comparator.<float[]>comparingDouble(b -> b[1]).thenComparingDouble(b -> b[2]).thenComparingDouble(b -> b[4])
+            .thenComparingDouble(b -> b[5]).thenComparingDouble(b -> b[6]).thenComparingDouble(b -> b[0]));
         var merged = new ArrayList<float[]>();
         for (var box : sorted) {
             var last = merged.isEmpty() ? null : merged.getLast();
-            if (last != null && last[1] == box[1] && last[2] == box[2] && last[5] == box[5] && last[6] == box[6] && last[0] + last[3] == box[0])
+            if (last != null && last[1] == box[1] && last[2] == box[2] && last[4] == box[4] && last[5] == box[5] && last[6] == box[6] && last[0] + last[3] == box[0])
                 last[3] += box[3];
             else if (last == null || !java.util.Arrays.equals(last, box))
                 merged.add(box.clone());
@@ -1298,7 +1439,65 @@ public final class VariantArt {
     }
 
     private static String number(float value) {
-        return value == Math.rint(value) ? String.valueOf((int) value) : String.valueOf(value);
+        if (value == Math.rint(value)) return String.valueOf((int) value);
+        return String.valueOf(Math.round(value * 1000) / 1000f);
+    }
+
+    /**
+     * Light from above baked into the adult texture: the top of every part a little lighter, each side
+     * fading from light at its top to shade at its bottom, the underside darker.
+     */
+    private static void lightAndShade(BufferedImage image, List<Box> boxes) {
+        for (var box : boxes) {
+            shadeRect(image, box.top(), 1.12f, 1.12f);
+            shadeRect(image, new Rect(box.u() + box.d() + box.w(), box.v(), box.w(), box.d()), 0.8f, 0.8f);
+            for (var side : box.sides()) shadeRect(image, side, 1.1f, 0.84f);
+        }
+    }
+
+    private static void shadeRect(BufferedImage image, Rect rect, float top, float bottom) {
+        for (int y = 0; y < rect.h(); y++) {
+            float f = rect.h() <= 1 ? top : top + (bottom - top) * y / (rect.h() - 1);
+            for (int x = 0; x < rect.w(); x++) {
+                int px = rect.u() + x, py = rect.v() + y;
+                if (px >= image.getWidth() || py >= image.getHeight()) continue;
+                int argb = image.getRGB(px, py);
+                if (argb >>> 24 == 0) continue;
+                int r = Math.min(255, Math.round((argb >> 16 & 255) * f)), g = Math.min(255, Math.round((argb >> 8 & 255) * f)), b = Math.min(255, Math.round((argb & 255) * f));
+                image.setRGB(px, py, argb & 0xFF000000 | r << 16 | g << 8 | b);
+            }
+        }
+    }
+
+    /** The parts of each mob's texture, for {@link #lightAndShade}. */
+    private static final Map<String, List<Box>> SHADED = Map.of(
+        "creeper", List.of(HEAD, CREEPER_BODY, CREEPER_LEG),
+        "zombie", List.of(HEAD, HAT, BODY, ZOMBIE_ARM, ZOMBIE_LEG),
+        "skeleton", List.of(HEAD, HAT, BODY, BONE_ARM, BONE_LEG),
+        "spider", List.of(SPIDER_HEAD, SPIDER_NECK, SPIDER_ABDOMEN, SPIDER_LEG),
+        "enderman", List.of(HEAD, ENDER_BODY, ENDER_LIMB));
+
+    /** Near one of the glowing colours: details are often laid on half see-through, so they are not exact. */
+    private static boolean glows(int argb, java.util.Set<Integer> glow) {
+        for (int colour : glow) {
+            int dr = (argb >> 16 & 255) - (colour >> 16 & 255), dg = (argb >> 8 & 255) - (colour >> 8 & 255), db = (argb & 255) - (colour & 255);
+            if (dr * dr + dg * dg + db * db < 40 * 40) return true;
+        }
+        return false;
+    }
+
+    /** Only the pixels of the texture that glow in the dark, or null when none do. */
+    private static BufferedImage glowMask(BufferedImage plain, BufferedImage shaded, java.util.Set<Integer> glow) {
+        if (glow.isEmpty()) return null;
+        var mask = new BufferedImage(plain.getWidth(), plain.getHeight(), BufferedImage.TYPE_INT_ARGB);
+        boolean any = false;
+        for (int y = 0; y < plain.getHeight(); y++)
+            for (int x = 0; x < plain.getWidth(); x++)
+                if (plain.getRGB(x, y) >>> 24 != 0 && glows(plain.getRGB(x, y), glow)) {
+                    mask.setRGB(x, y, shaded.getRGB(x, y));
+                    any = true;
+                }
+        return any ? mask : null;
     }
 
     private static int solid(String row, boolean fromStart) {
@@ -1365,7 +1564,16 @@ public final class VariantArt {
                 var mob = MOBS.get(design.mob);
                 var path = TEXTURES + design.mob + "/" + design.name;
                 var handDrawn = new File(overrides, path + ".png");
-                var image = handDrawn.isFile() ? copy(ImageIO.read(handDrawn)) : write(render(jar, mob.base(), design, true), new File(output, path + ".png"));
+                BufferedImage image;
+                if (handDrawn.isFile()) image = copy(ImageIO.read(handDrawn));
+                else {
+                    var plain = render(jar, mob.base(), design, true);
+                    image = copy(plain);
+                    lightAndShade(image, SHADED.get(design.mob));
+                    write(image, new File(output, path + ".png"));
+                    var glow = glowMask(plain, image, design.glow);
+                    if (glow != null) write(glow, new File(output, path + "_glow.png"));
+                }
                 if (mob.baby() != null && !new File(overrides, path + "_baby.png").isFile())
                     write(render(jar, mob.baby(), design, false), new File(output, path + "_baby.png"));
                 if (!design.extras.isEmpty()) {
