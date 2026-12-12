@@ -29,6 +29,6 @@ The mod swaps the texture and draws the parts that stick out on top of the vanil
 
 Operators can try looks with `/meow_variants set`, `reset` and `reroll`.
 
-**Minecraft Java 26.3 · Fabric · Requires Fabric API on client and server.**
+**Minecraft Java 26.4 · Fabric · Requires Fabric API on client and server.**
 
 The creator chose the looks and the direction of the mod. Generative AI produced most of the code, the textures and the text, including this page.

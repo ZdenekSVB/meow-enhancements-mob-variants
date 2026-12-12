@@ -10,7 +10,7 @@ Společná pravidla celé série jsou v repu standardu: `../Meow Enhancements - 
 
 Všechny mody ve složce `Meow Enhancements` musí jít nainstalovat a hrát spolu v jedné instanci.
 
-- **Stejné verze** jako ostatní mody: Minecraft `26.3`, Fabric Loader `0.20.1`, Fabric API `0.166.2+26.3`, Java 25, Loom `1.19.4`, Gradle wrapper `9.8.2`. Když se zvedá verze, zvedá se ve všech modech najednou.
+- **Stejné verze** jako ostatní mody: Minecraft `26.4`, Fabric Loader `0.20.1`, Fabric API `0.169.3+26.4`, Java 25, Loom `1.20.2`, Gradle wrapper `9.9.4`. Když se zvedá verze, zvedá se ve všech modech najednou.
 - **Vlastní jmenný prostor**: mod id `meow_variants`, balíček `dev.meow.variants`, všechny registry, data, textury, lang klíče, mixiny a podmínky spawnu pod `meow_variants`. Nikdy nepřepisovat vanilla soubory (`assets/minecraft/...`, `data/minecraft/...`).
 - **Žádný mod nevyžaduje jiný Meow mod.** Spolupráce jen volitelně (`suggests` ve `fabric.mod.json`, kontrola `FabricLoader.isModLoaded`).
 - **Koně patří Animal Genetics** (`meow_genetics`). Když je nainstalovaný, `VariantPicker` koním (`AbstractHorse`) variantu nepřiřadí. Varianty pro koně sem nepřidávat.

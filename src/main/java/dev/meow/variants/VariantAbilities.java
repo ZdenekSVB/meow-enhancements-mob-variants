@@ -504,7 +504,7 @@ public final class VariantAbilities {
                 if (distance < 3 || distance > 6 || !mob.hasLineOfSight(target)) return;
                 target.push(pull.x / distance * 0.8, 0.3, pull.z / distance * 0.8);
                 target.needsSync = true;
-                mob.playSound(net.minecraft.sounds.SoundEvents.WEEPING_VINES_BREAK, 1, 0.7F);
+                net.minecraft.sounds.SoundEvents.WEEPING_VINES.breakSound().ifPresent(sound -> mob.playSound(sound.value(), 1, 0.7F));
             }
 
             @Override

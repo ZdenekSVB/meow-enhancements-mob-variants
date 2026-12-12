@@ -23,9 +23,9 @@ final class VariantCommand {
 
     static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context) {
         dispatcher.register(Commands.literal(MeowVariants.MOD_ID)
-            .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+            .requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS))
             .then(Commands.literal("set").then(Commands.argument("targets", EntityArgument.entities())
-                .then(Commands.argument("variant", ResourceArgument.resource(context, MeowVariants.VARIANTS))
+                .then(Commands.argument("variant", ResourceArgument.resource(MeowVariants.VARIANTS))
                     .executes(command -> {
                         var variant = ResourceArgument.getResource(command, "variant", MeowVariants.VARIANTS);
                         return apply(command, mob -> {
