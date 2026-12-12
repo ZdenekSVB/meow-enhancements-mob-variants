@@ -16,7 +16,7 @@ Creepers, zombies, skeletons, spiders and endermen are covered: 51 looks across 
 - **In 3D:** cactus arms, crystals, icicles, branches and hats stick out as real rounded shapes on top of the vanilla model. Flowers, branches and wrappings sway, crystals pulse.
 - **Glow in the dark:** amethyst, glowing lichen and a miner's lamp light up in caves.
 - **Abilities that fit the look:** the cactus creeper leaves cacti behind, the sandstone one buries you in sand, the ice zombie freezes what it hits, the pharaoh calls two mummies, the outlaw skeleton shoots faster, the sand spider hides in the sand, the tomb guardian enderman blinds whoever stares at it. Effects are noticeable (level II for 5–8 seconds) but not unfair.
-- **Loot:** creepers drop a little of what they are made of; only the rock tower drops gold.
+- **Loot:** every look drops a little of what it is made of on top of the usual drops: ice from the frozen zombie, amethyst from the crystal skeleton, vines from the sprouting enderman. The rock tower creeper and the pharaoh drop gold, the outlaw skeleton now and then a saddle.
 - **Sounds:** each look sounds like its material when hurt, when it dies, when it walks and now and then on its own.
 
 ## Add your own with a data pack

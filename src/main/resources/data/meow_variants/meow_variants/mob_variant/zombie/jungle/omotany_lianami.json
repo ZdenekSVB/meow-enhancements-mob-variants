@@ -14,6 +14,7 @@
   "abilities": [
     "meow_variants:climber"
   ],
+  "loot_table": "meow_variants:entities/variant/zombie/jungle/omotany_lianami",
   "sounds": {
     "hurt": "minecraft:block.vine.hit",
     "death": "minecraft:block.vine.break",

@@ -14,6 +14,7 @@
   "abilities": [
     "meow_variants:swimmer"
   ],
+  "loot_table": "meow_variants:entities/variant/zombie/swamp/bahenni",
   "sounds": {
     "hurt": "minecraft:block.mud.hit",
     "death": "minecraft:block.mud.break",

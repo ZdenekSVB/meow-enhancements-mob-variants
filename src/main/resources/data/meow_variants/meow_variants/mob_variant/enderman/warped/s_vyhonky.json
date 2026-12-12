@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:vine_pull"
   ],
+  "loot_table": "meow_variants:entities/variant/enderman/warped/s_vyhonky",
   "sounds": {
     "hurt": "minecraft:block.weeping_vines.hit",
     "death": "minecraft:block.weeping_vines.break",

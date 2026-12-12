@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:wither_hit"
   ],
+  "loot_table": "meow_variants:entities/variant/enderman/nether/witherova_kostra",
   "sounds": {
     "hurt": "minecraft:entity.wither_skeleton.hurt",
     "death": "minecraft:entity.wither_skeleton.death",

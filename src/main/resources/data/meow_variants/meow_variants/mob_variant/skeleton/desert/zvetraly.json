@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:sun_proof"
   ],
+  "loot_table": "meow_variants:entities/variant/skeleton/desert/zvetraly",
   "sounds": {
     "hurt": "minecraft:block.bone_block.hit",
     "death": "minecraft:block.sand.break",

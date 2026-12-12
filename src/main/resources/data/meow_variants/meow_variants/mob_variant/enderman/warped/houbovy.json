@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:warped_healing"
   ],
+  "loot_table": "meow_variants:entities/variant/enderman/warped/houbovy",
   "sounds": {
     "hurt": "minecraft:block.fungus.hit",
     "death": "minecraft:block.fungus.break",

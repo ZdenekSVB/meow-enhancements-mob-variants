@@ -26,6 +26,7 @@
   "abilities": [
     "meow_variants:marking_hit"
   ],
+  "loot_table": "meow_variants:entities/variant/spider/cave/svitici",
   "sounds": {
     "hurt": "minecraft:block.amethyst_cluster.hit",
     "death": "minecraft:block.amethyst_cluster.break",

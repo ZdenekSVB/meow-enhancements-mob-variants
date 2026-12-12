@@ -14,6 +14,7 @@
   "abilities": [
     "meow_variants:shade_healing"
   ],
+  "loot_table": "meow_variants:entities/variant/zombie/jungle/s_chorosi",
   "sounds": {
     "hurt": "minecraft:block.fungus.hit",
     "death": "minecraft:block.fungus.break",

@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:strong_bite"
   ],
+  "loot_table": "meow_variants:entities/variant/spider/desert/poustni_sklipkan",
   "sounds": {
     "hurt": "minecraft:block.wool.hit",
     "death": "minecraft:block.wool.break",

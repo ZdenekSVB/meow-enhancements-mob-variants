@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:frost_trail"
   ],
+  "loot_table": "meow_variants:entities/variant/enderman/snowy/jinovatka",
   "sounds": {
     "hurt": "minecraft:block.powder_snow.hit",
     "death": "minecraft:block.glass.break",

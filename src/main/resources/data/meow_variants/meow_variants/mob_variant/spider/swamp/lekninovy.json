@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:water_walker"
   ],
+  "loot_table": "meow_variants:entities/variant/spider/swamp/lekninovy",
   "sounds": {
     "hurt": "minecraft:block.wet_grass.hit",
     "death": "minecraft:block.wet_grass.break",

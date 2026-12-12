@@ -26,6 +26,7 @@
   "abilities": [
     "meow_variants:marking_hit"
   ],
+  "loot_table": "meow_variants:entities/variant/skeleton/cave/se_sviticim_lisejnikem",
   "sounds": {
     "hurt": "minecraft:block.moss_carpet.hit",
     "death": "minecraft:block.moss_carpet.break",

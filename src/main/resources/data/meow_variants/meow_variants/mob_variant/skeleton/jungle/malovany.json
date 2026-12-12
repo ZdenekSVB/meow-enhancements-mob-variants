@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:war_cry"
   ],
+  "loot_table": "meow_variants:entities/variant/skeleton/jungle/malovany",
   "sounds": {
     "hurt": "minecraft:block.bamboo_wood.hit",
     "death": "minecraft:block.bamboo_wood.break",

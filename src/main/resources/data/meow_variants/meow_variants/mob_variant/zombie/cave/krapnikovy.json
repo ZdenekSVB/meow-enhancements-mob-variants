@@ -27,6 +27,7 @@
   "abilities": [
     "meow_variants:uppercut"
   ],
+  "loot_table": "meow_variants:entities/variant/zombie/cave/krapnikovy",
   "sounds": {
     "hurt": "minecraft:block.pointed_dripstone.hit",
     "death": "minecraft:block.dripstone_block.break",

@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:mud_hiding"
   ],
+  "loot_table": "meow_variants:entities/variant/spider/swamp/bahenni",
   "sounds": {
     "hurt": "minecraft:block.mud.hit",
     "death": "minecraft:block.mud.break",

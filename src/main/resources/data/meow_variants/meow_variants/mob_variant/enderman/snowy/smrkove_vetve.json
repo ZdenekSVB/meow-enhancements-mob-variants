@@ -10,6 +10,7 @@
       }
     }
   ],
+  "loot_table": "meow_variants:entities/variant/enderman/snowy/smrkove_vetve",
   "sounds": {
     "hurt": "minecraft:block.azalea.hit",
     "death": "minecraft:block.wood.break",

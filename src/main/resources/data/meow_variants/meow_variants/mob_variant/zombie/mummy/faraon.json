@@ -14,6 +14,7 @@
   "abilities": [
     "meow_variants:call_guards"
   ],
+  "loot_table": "meow_variants:entities/variant/zombie/mummy/faraon",
   "sounds": {
     "hurt": "minecraft:block.gilded_blackstone.hit",
     "death": "minecraft:entity.husk.death",

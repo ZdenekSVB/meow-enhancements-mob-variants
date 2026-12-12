@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:knockback_proof"
   ],
+  "loot_table": "meow_variants:entities/variant/spider/desert/oblazkovy",
   "sounds": {
     "hurt": "minecraft:block.gravel.hit",
     "death": "minecraft:block.gravel.break",

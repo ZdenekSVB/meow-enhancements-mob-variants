@@ -44,6 +44,26 @@ public final class VariantAbilityGameTest {
         test.succeed();
     }
 
+    @GameTest
+    public void everyLookDropsSomethingOfItsOwn(GameTestHelper test) {
+        var loot = test.getLevel().getServer().reloadableRegistries();
+        for (var variant : test.getLevel().registryAccess().lookupOrThrow(MeowVariants.VARIANTS).listElements().toList()) {
+            var table = variant.value().lootTable();
+            test.assertTrue(table.isPresent(), variant.key().identifier() + " has no loot of its own");
+            test.assertTrue(loot.getLootTable(table.get()) != net.minecraft.world.level.storage.loot.LootTable.EMPTY, table.get().identifier() + " is missing");
+        }
+        var zombie = wearing(test, EntityTypes.ZOMBIE, "zombie/snowy/zavaty", new BlockPos(2, 2, 2));
+        zombie.kill(test.getLevel());
+        test.assertTrue(items(test, zombie.position(), Items.SNOWBALL), "the snowed-in zombie dropped no snowballs");
+        var skeleton = wearing(test, EntityTypes.SKELETON, "skeleton/cave/krystalovy", new BlockPos(5, 2, 2));
+        skeleton.kill(test.getLevel());
+        test.assertTrue(items(test, skeleton.position(), Items.AMETHYST_SHARD), "the crystal skeleton dropped no amethyst");
+        var enderman = wearing(test, EntityTypes.ENDERMAN, "enderman/warped/s_vyhonky", new BlockPos(2, 2, 5));
+        enderman.kill(test.getLevel());
+        test.assertTrue(items(test, enderman.position(), Items.TWISTING_VINES), "the sprouting enderman dropped no vines");
+        test.succeed();
+    }
+
     @GameTest(maxTicks = 120)
     public void explodingCreeperLeavesItsDust(GameTestHelper test) {
         var creeper = wearing(test, EntityTypes.CREEPER, "creeper/badlands/vrstveny", new BlockPos(4, 2, 4));

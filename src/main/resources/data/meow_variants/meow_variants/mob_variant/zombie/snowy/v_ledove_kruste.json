@@ -14,6 +14,7 @@
   "abilities": [
     "meow_variants:slowing_hit"
   ],
+  "loot_table": "meow_variants:entities/variant/zombie/snowy/v_ledove_kruste",
   "sounds": {
     "hurt": "minecraft:block.glass.hit",
     "death": "minecraft:block.glass.break",

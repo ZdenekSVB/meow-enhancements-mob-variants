@@ -14,6 +14,7 @@
   "abilities": [
     "meow_variants:reed_hiding"
   ],
+  "loot_table": "meow_variants:entities/variant/zombie/swamp/rakosim_zarostly",
   "sounds": {
     "hurt": "minecraft:block.wet_grass.hit",
     "death": "minecraft:block.wet_grass.break",

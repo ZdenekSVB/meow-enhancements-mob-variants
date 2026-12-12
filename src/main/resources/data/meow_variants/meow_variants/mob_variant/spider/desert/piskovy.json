@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:sand_hiding"
   ],
+  "loot_table": "meow_variants:entities/variant/spider/desert/piskovy",
   "sounds": {
     "hurt": "minecraft:block.sand.hit",
     "death": "minecraft:block.sand.break",

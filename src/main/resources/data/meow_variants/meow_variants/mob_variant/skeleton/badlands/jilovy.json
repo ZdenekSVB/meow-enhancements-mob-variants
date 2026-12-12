@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:blinding_hit"
   ],
+  "loot_table": "meow_variants:entities/variant/skeleton/badlands/jilovy",
   "sounds": {
     "hurt": "minecraft:block.mud_bricks.hit",
     "death": "minecraft:block.mud_bricks.break",

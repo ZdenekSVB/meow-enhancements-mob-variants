@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:ice_skater"
   ],
+  "loot_table": "meow_variants:entities/variant/spider/snowy/ledovy",
   "sounds": {
     "hurt": "minecraft:block.glass.hit",
     "death": "minecraft:block.glass.break",

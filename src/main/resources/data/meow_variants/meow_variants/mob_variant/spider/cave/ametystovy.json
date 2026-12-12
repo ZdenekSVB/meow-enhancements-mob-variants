@@ -23,6 +23,7 @@
       }
     }
   ],
+  "loot_table": "meow_variants:entities/variant/spider/cave/ametystovy",
   "sounds": {
     "hurt": "minecraft:block.amethyst_block.hit",
     "death": "minecraft:block.amethyst_block.break",

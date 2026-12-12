@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:freezing_hit"
   ],
+  "loot_table": "meow_variants:entities/variant/spider/snowy/zasnezeny",
   "sounds": {
     "hurt": "minecraft:block.snow.hit",
     "death": "minecraft:block.snow.break",

@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:nausea_hit"
   ],
+  "loot_table": "meow_variants:entities/variant/enderman/nether/obrostly_wartem",
   "sounds": {
     "hurt": "minecraft:block.wart_block.hit",
     "death": "minecraft:block.wart_block.break",

@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:strong_poison"
   ],
+  "loot_table": "meow_variants:entities/variant/spider/jungle/jedovaty",
   "sounds": {
     "hurt": "minecraft:block.azalea_leaves.hit",
     "death": "minecraft:block.azalea_leaves.break",

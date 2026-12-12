@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:frog_leap"
   ],
+  "loot_table": "meow_variants:entities/variant/spider/jungle/sipova_zaba",
   "sounds": {
     "hurt": "minecraft:entity.frog.hurt",
     "death": "minecraft:entity.frog.death",

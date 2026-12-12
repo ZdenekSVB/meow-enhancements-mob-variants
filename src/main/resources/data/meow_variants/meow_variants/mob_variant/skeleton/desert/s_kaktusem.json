@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:thorns"
   ],
+  "loot_table": "meow_variants:entities/variant/skeleton/desert/s_kaktusem",
   "sounds": {
     "hurt": "minecraft:block.sweet_berry_bush.break",
     "death": "minecraft:block.bone_block.break",

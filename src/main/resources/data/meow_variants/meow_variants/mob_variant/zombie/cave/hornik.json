@@ -27,6 +27,7 @@
   "abilities": [
     "meow_variants:tunneller"
   ],
+  "loot_table": "meow_variants:entities/variant/zombie/cave/hornik",
   "sounds": {
     "hurt": "minecraft:block.chain.hit",
     "death": "minecraft:block.lantern.break",

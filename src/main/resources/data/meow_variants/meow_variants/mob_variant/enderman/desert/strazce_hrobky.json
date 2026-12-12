@@ -13,6 +13,7 @@
   "abilities": [
     "meow_variants:guardian_stare"
   ],
+  "loot_table": "meow_variants:entities/variant/enderman/desert/strazce_hrobky",
   "sounds": {
     "hurt": "minecraft:block.gilded_blackstone.hit",
     "death": "minecraft:block.sand.break",
