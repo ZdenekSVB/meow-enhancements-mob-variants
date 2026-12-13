@@ -34,6 +34,7 @@ Works with:
 - **LambDynamicLights**: glowing looks (the miner's lamp, crystals, glowing lichen) light up their surroundings.
 - **Entity Model Features** and **Fresh Animations**: looks are drawn on their animated models; the settings can use the vanilla model for mobs with a look, or keep their look instead.
 - **Serene Seasons**: in winter, mobs under the open sky can come in their snowy looks outside snowy biomes too.
+- **Friends and Foes**: its crab, penguin and rascal get a look by their place (sand and a sea pickle on a beach crab, a pebble in a stony-shore penguin's bill, a lantern on a mineshaft rascal's bag…). Their own skin stays.
 - **Biomes O' Plenty** and other biome mods that use the common biome tags: their deserts, swamps, snowy lands, jungles and wastelands get the matching looks.
 - **Spawn Animations**: mobs climbing out of the ground already wear their look.
 - **Sodium** and **Iris** shaders, **Xaero's Minimap** and **JourneyMap** (each look has its own radar icon).

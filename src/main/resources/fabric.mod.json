@@ -52,6 +52,7 @@
     "journeymap": "*",
     "entity_model_features": "*",
     "sereneseasons": "*",
-    "biomesoplenty": "*"
+    "biomesoplenty": "*",
+    "friendsandfoes": "*"
   }
 }

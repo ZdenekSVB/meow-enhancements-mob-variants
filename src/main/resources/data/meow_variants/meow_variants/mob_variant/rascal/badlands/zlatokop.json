@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "friendsandfoes"
+      ]
+    }
+  ],
+  "entity": "friendsandfoes:rascal",
+  "asset_id": "meow_variants:entity/rascal/badlands/zlatokop",
+  "spawn_conditions": [
+    {
+      "priority": 2,
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": "#minecraft:is_badlands"
+      }
+    }
+  ],
+  "loot_table": "meow_variants:entities/variant/rascal/badlands/zlatokop"
+}

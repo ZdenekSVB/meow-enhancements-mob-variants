@@ -20,6 +20,9 @@ import org.lwjgl.sdl.SDLVideo;
  * that drop it. Screenshots go to build/run/clientGameTest/screenshots.
  */
 public final class JeiClientTest implements FabricClientGameTest {
+    /** The bundled looks: 51, and 6 more for Friends and Foes mobs when it is installed (-PwithMods). */
+    private static final int LOOKS = net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("friendsandfoes") ? 57 : 51;
+
     static volatile IJeiRuntime runtime;
 
     @Override
@@ -38,13 +41,13 @@ public final class JeiClientTest implements FabricClientGameTest {
             context.runOnClient(client -> {
                 var jei = runtime;
                 long looks = jei.getRecipeManager().createRecipeLookup(LookCategory.TYPE).get().count();
-                if (looks != 51) throw new AssertionError("JEI shows " + looks + " looks, expected 51");
+                if (looks != LOOKS) throw new AssertionError("JEI shows " + looks + " looks, expected " + LOOKS);
 
                 long eggs = jei.getIngredientManager().getAllItemStacks().stream()
                     .filter(stack -> stack.has(DataComponents.ENTITY_DATA)
                         && stack.get(DataComponents.ENTITY_DATA).getUnsafe().getCompoundOrEmpty("fabric:attachments").contains(MeowVariants.VARIANT.identifier().toString()))
                     .count();
-                if (eggs < 51) throw new AssertionError("JEI lists " + eggs + " look eggs, expected 51");
+                if (eggs < LOOKS) throw new AssertionError("JEI lists " + eggs + " look eggs, expected " + LOOKS);
 
                 var focus = jei.getJeiHelpers().getFocusFactory().createFocus(RecipeIngredientRole.OUTPUT, VanillaTypes.ITEM_STACK, new ItemStack(Items.AMETHYST_SHARD));
                 var droppers = jei.getRecipeManager().createRecipeLookup(LookCategory.TYPE).limitFocus(java.util.List.of(focus)).get()

@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "friendsandfoes"
+      ]
+    }
+  ],
+  "entity": "friendsandfoes:penguin",
+  "asset_id": "meow_variants:entity/penguin/stony_shore/s_oblazkem",
+  "spawn_conditions": [
+    {
+      "priority": 1,
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": "minecraft:stony_shore"
+      }
+    }
+  ],
+  "loot_table": "meow_variants:entities/variant/penguin/stony_shore/s_oblazkem"
+}

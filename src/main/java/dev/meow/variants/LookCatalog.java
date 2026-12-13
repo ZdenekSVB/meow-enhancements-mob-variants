@@ -57,7 +57,7 @@ public final class LookCatalog {
                 for (var file : files.filter(path -> path.toString().endsWith(".json")).sorted().toList()) {
                     var relative = folder.relativize(file).toString().replace('\\', '/');
                     var id = MeowVariants.id(relative.substring(0, relative.length() - ".json".length()));
-                    read(file).ifPresent(json -> result.add(look(id, json.getAsJsonObject(), mod.getRootPaths())));
+                    read(file).map(json -> look(id, json.getAsJsonObject(), mod.getRootPaths())).filter(LookCatalog::present).ifPresent(result::add);
                 }
             } catch (IOException | RuntimeException exception) {
                 MeowVariants.LOGGER.warn("Could not read the bundled looks for recipe viewers", exception);
@@ -65,6 +65,12 @@ public final class LookCatalog {
         }
         result.sort(Comparator.comparing(look -> look.id().toString()));
         return List.copyOf(result);
+    }
+
+    /** Looks for mobs of another mod (Friends and Foes) count only when that mod is installed, as the game loads them. */
+    private static boolean present(Look look) {
+        var namespace = look.entity().getNamespace();
+        return namespace.equals("minecraft") || FabricLoader.getInstance().isModLoaded(namespace);
     }
 
     private static Look look(Identifier id, JsonObject json, List<Path> roots) {

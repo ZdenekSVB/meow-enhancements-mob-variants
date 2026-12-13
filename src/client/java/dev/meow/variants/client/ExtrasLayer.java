@@ -46,12 +46,11 @@ final class ExtrasLayer<S extends LivingEntityRenderState, M extends EntityModel
         for (var piece : pieces) {
             int first = item;
             item += piece.items().size();
-            if (!root.hasChild(piece.bone())) continue;
-            var bone = root.getChild(piece.bone());
-            if (!bone.visible) continue;
+            var path = bones(root, piece.bone());
+            if (path == null) continue;
             poseStack.pushPose();
             root.translateAndRotate(poseStack);
-            bone.translateAndRotate(poseStack);
+            for (var bone : path) bone.translateAndRotate(poseStack);
             if (piece.turned()) turn(poseStack, piece);
             if (piece.motion() != VariantExtras.Motion.NONE) move(poseStack, piece, time);
             for (var boxes : piece.boxes())
@@ -70,6 +69,22 @@ final class ExtrasLayer<S extends LivingEntityRenderState, M extends EntityModel
             poseStack.popPose();
         }
         if (items != null) hands(poseStack, collector, lightCoords, state, pieces, items);
+    }
+
+    /**
+     * The parts from the root down to the bone ({@code head}, or {@code main/body} for models of other mods that nest
+     * their parts), or null when the model has no such part or one of them is hidden.
+     */
+    private static java.util.List<net.minecraft.client.model.geom.ModelPart> bones(net.minecraft.client.model.geom.ModelPart root, String bone) {
+        var path = new java.util.ArrayList<net.minecraft.client.model.geom.ModelPart>(2);
+        var part = root;
+        for (var name : bone.split("/")) {
+            if (!part.hasChild(name)) return null;
+            part = part.getChild(name);
+            if (!part.visible) return null;
+            path.add(part);
+        }
+        return path;
     }
 
     /** Items held like a sword, the way vanilla draws them, in a hand that holds nothing else. */

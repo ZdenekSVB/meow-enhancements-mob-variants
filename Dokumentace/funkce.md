@@ -6,7 +6,7 @@ Testy: serverové v `src/gametest/java/dev/meow/variants/*GameTest.java` (`./gra
 
 ## 1 · Funkce bez dalších modů
 
-- **Vzhled podle místa.** Mob (creeper, zombie, kostlivec, pavouk, enderman) dostane při prvním vstupu do světa vzhled podle biomu (poušť, badlands, sníh, džungle, bažina, warped les, Nether) nebo místa (jeskyně hluboko pod zemí, pouštní pyramida). 51 vzhledů, 2 na místo; mezi stejně silnými se losuje. Vybírá se jednou, mob si vzhled nechá. Mládě bez vlastní textury zůstane vanilla. Koně vynechá, když je Animal Genetics. — `VariantPicker`, `MobVariant`; `VariantGameTest.biomeDecidesTheLook`, `aPlaceMixesItsLooks`, `deepUnderRoofBeatsBiome`, `mummiesOnlyInThePyramid`, `mobsWithoutVariantsStayUntouched`.
+- **Vzhled podle místa.** Mob (creeper, zombie, kostlivec, pavouk, enderman) dostane při prvním vstupu do světa vzhled podle biomu (poušť, badlands, sníh, džungle, bažina, warped les, Nether) nebo místa (jeskyně hluboko pod zemí, pouštní pyramida). 51 vzhledů (s Friends and Foes 57), 2 na místo; mezi stejně silnými se losuje. Vybírá se jednou, mob si vzhled nechá. Mládě bez vlastní textury zůstane vanilla. Koně vynechá, když je Animal Genetics. — `VariantPicker`, `MobVariant`; `VariantGameTest.biomeDecidesTheLook`, `aPlaceMixesItsLooks`, `deepUnderRoofBeatsBiome`, `mummiesOnlyInThePyramid`, `mobsWithoutVariantsStayUntouched`.
 - **Vzhledy z datapacku.** Vzhled = JSON v `data/<ns>/meow_variants/mob_variant/`, podmínky jako vanilla varianty vlka + `meow_variants:height`, `sky`, `all_of`, `not`, `winter`. Jde přidat i pro moby jiných modů. — `PlaceConditions`; `VariantGameTest.shippedVariantsLoad`, `heightAndSkyConditions`, `winterNeedsSereneSeasons`.
 - **3D části.** Vyčnívající kusy (kaktusy, krystaly, krempy, větve) na vanilla modelu; některé se kývou nebo pulzují, svítící části svítí ve tmě. Model zůstává vanilla. — `ExtrasLayer`, `VariantExtras`; `CompatClientTest`.
 - **Sady výbavy (od 0.5.0).** Horník nosí jednu z 5 sad (krumpáč nebo lopata v ruce či na zádech, lucerna, batoh s pochodní, pytel uhlí, krempa, záplata na koleni), podle UUID, na všech klientech stejně. Nástroje jsou skutečné předměty, v ruce jen když je prázdná; nic nepadá. — `VariantExtras.kit`, `art/VariantKits.java`; `KitClientTest`.
@@ -35,7 +35,7 @@ Testy: serverové v `src/gametest/java/dev/meow/variants/*GameTest.java` (`./gra
 | Ecologics | zatím neověřeno: 2.8.0 padá vedle Farmer's Delight, v instanci je vypnutý | – | – | – | – |
 | Complementary + Iris v celé testovací instanci | padá ve stínovém průchodu Sodium („Missing uniform SkySampler“), mimo kód tohoto modu; s menší sadou modů funguje | – | – | `CompatClientTest` shadery jen bez `-PwithMods` | zjištěno 0.5.1 |
 | Xaero's World Map v celé testovací instanci | při zavření a otevření dalšího světa v testu se server zasekl v `xaero.map.MapProcessor.changeWorld` (hlídač ModernFix, 8 min), ne pokaždé; v testu s `-PwithMods` se vyřazuje `-PskipMods=xaeroworldmap-*.jar` | – | – | – | zjištěno 0.5.1 |
-| Friends and Foes (`friendsandfoes`) | jejich mobové zatím vzhledy nemají; návrhy čekají na výběr | – | – | – | – |
+| Friends and Foes (`friendsandfoes`) | krab, tučňák a rascal dostanou vzhled podle místa: jejich kůže zůstane, přidají se 3D kusy z vanilla bloků a předměty (krab písečný na pláži / bahenní v mangrovech, tučňák zasněžený na sněžné pláži / s oblázkem na kamenitém břehu, rascal havíř v dole / zlatokop v badlands). Každý padá kousek svého. Ostatní mobové FaF žijí jen na jednom místě, zůstávají beze změny | data s `fabric:load_conditions` (`all_mods_loaded`), bez FaF se nenačtou; kosti jejich modelů (`main/body`) | `art/VariantKits.java` (`friendsAndFoes`), `LookCatalog.present` | `ModpackClientTest`; bez FaF `shippedVariantsLoad` (51) | 0.6.0 |
 
 ## 3 · S ostatními Meow mody
 
@@ -45,4 +45,4 @@ Testy: serverové v `src/gametest/java/dev/meow/variants/*GameTest.java` (`./gra
 
 ## 4 · Možná později
 
-[Vydani/kompatibilita-plan.md](../Vydani/kompatibilita-plan.md) (EMI, REI, Just Enough Resources, EMI Loot), sady pro další vzhledy (nové návrhy přes výběrovou stránku), vzhledy pro moby Friends and Foes.
+[Vydani/kompatibilita-plan.md](../Vydani/kompatibilita-plan.md) (EMI, REI, Just Enough Resources, EMI Loot), sady pro další vzhledy (nové návrhy přes výběrovou stránku).

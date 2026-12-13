@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "friendsandfoes"
+      ]
+    }
+  ],
+  "entity": "friendsandfoes:crab",
+  "asset_id": "meow_variants:entity/crab/beach/pisecny",
+  "spawn_conditions": [
+    {
+      "priority": 1,
+      "condition": {
+        "type": "minecraft:biome",
+        "biomes": "minecraft:beach"
+      }
+    }
+  ],
+  "loot_table": "meow_variants:entities/variant/crab/beach/pisecny"
+}
