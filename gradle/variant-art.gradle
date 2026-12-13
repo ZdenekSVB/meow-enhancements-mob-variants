@@ -36,20 +36,19 @@ tasks.named('processClientResources') {
     from(makeVariantArt)
 }
 
-// Design round "more shape" (branch navrh-struktura): miners' pieces painted with the game's block textures,
-// photographed by NavrhyClientTest with ./gradlew runClientGameTest -Pnavrhy
-def navrhy = layout.buildDirectory.dir('generated/navrhy')
-def makeNavrhy = tasks.register('generateNavrhy', Exec) {
+// Kits: a look's mobs each wear one of several sets of 3D pieces (art/VariantKits.java), painted from block textures.
+def variantKits = layout.buildDirectory.dir('generated/variant-kits')
+def makeVariantKits = tasks.register('generateVariantKits', Exec) {
     dependsOn makeVariantArt
-    inputs.file('art/StrukturaNavrhy.java')
-    outputs.dir(navrhy)
+    inputs.file('art/VariantKits.java')
+    inputs.dir(variantArt)
+    outputs.dir(variantKits)
     doFirst {
-        delete navrhy
-        commandLine launcher.get().executablePath.asFile, 'art/StrukturaNavrhy.java', vanillaClientJar(),
-            variantArt.get().file('assets/meow_variants/textures/entity/zombie/cave/hornik.png').asFile, navrhy.get().asFile
+        delete variantKits
+        commandLine launcher.get().executablePath.asFile, 'art/VariantKits.java', vanillaClientJar(),
+            variantArt.get().asFile, variantKits.get().asFile
     }
 }
-tasks.named('processGametestResources') {
-    from(makeNavrhy)
+tasks.named('processClientResources') {
+    from(makeVariantKits)
 }
-if (project.hasProperty('navrhy')) tasks.named('runClientGameTest') { jvmArgs '-Dmeow.navrhy=true' }

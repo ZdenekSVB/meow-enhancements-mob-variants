@@ -11,8 +11,8 @@ import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.geom.ModelPart;
@@ -36,6 +36,9 @@ import net.minecraft.world.item.ItemStack;
  * painted like a vanilla model part from the look's own sheet {@code textures/<asset path>_extras.png}, whose size
  * the file gives as {@code "texture": [w, h]}. A piece sways or pulses round its pivot; glowing boxes are drawn at
  * full light.
+ *
+ * <p>A look can have kits instead ({@code extras/<asset path>/kit_<n>.json}, see art/VariantKits.java): each of its
+ * mobs wears one of them, picked by UUID; a kit replaces the look's own pieces.
  */
 public final class VariantExtras {
     /** The pieces to draw on the mob this frame; absent when its look has none. */
@@ -43,9 +46,6 @@ public final class VariantExtras {
 
     /** Plain white, tinted with each box's colour. */
     static final Identifier TEXTURE = MeowVariants.id("textures/entity/extras_white.png");
-
-    /** For tests and design shots only: the asset whose pieces a mob gets instead of its own look's, or null. */
-    public static volatile Function<LivingEntity, Identifier> override;
 
     public enum Motion { NONE, SWAY, PULSE }
 
@@ -74,16 +74,39 @@ public final class VariantExtras {
     /** Asset id to its pieces, empty when the look has none. Cleared on resource reload. */
     private static final Map<Identifier, List<Piece>> LOADED = new ConcurrentHashMap<>();
 
+    /** Asset id to its kits, empty when its mobs all look alike. Cleared on resource reload. */
+    private static final Map<Identifier, List<Identifier>> KITS = new ConcurrentHashMap<>();
+
     private VariantExtras() {
     }
 
     public static List<Piece> of(LivingEntity entity) {
-        var swap = override;
-        var swapped = swap == null ? null : swap.apply(entity);
-        var asset = swapped != null ? swapped : VariantTextures.asset(entity, false);
+        var asset = kit(VariantTextures.asset(entity, false), entity.getUUID());
         if (asset == null) return null;
         var pieces = LOADED.computeIfAbsent(asset, VariantExtras::load);
         return pieces.isEmpty() ? null : pieces;
+    }
+
+    /**
+     * The kit this mob wears when its look has kits ({@code extras/<asset path>/kit_0.json}, {@code kit_1}, ...), else
+     * the look itself. Picked by UUID, so a mob keeps its kit and every client sees the same one.
+     */
+    public static Identifier kit(Identifier asset, UUID id) {
+        if (asset == null) return null;
+        var kits = KITS.computeIfAbsent(asset, VariantExtras::kits);
+        if (kits.isEmpty()) return asset;
+        return kits.get(Math.floorMod(id.getLeastSignificantBits() ^ id.getMostSignificantBits() >>> 7, kits.size()));
+    }
+
+    private static List<Identifier> kits(Identifier asset) {
+        var resources = Minecraft.getInstance().getResourceManager();
+        var kits = new ArrayList<Identifier>();
+        for (int n = 0; ; n++) {
+            var kit = asset.withSuffix("/kit_" + n);
+            if (resources.getResource(kit.withPath(path -> "extras/" + path + ".json")).isEmpty()) break;
+            kits.add(kit);
+        }
+        return List.copyOf(kits);
     }
 
     /** Render states for the items the pieces hold, or null when they hold none. */
@@ -104,6 +127,7 @@ public final class VariantExtras {
 
     static void forget() {
         LOADED.clear();
+        KITS.clear();
     }
 
     private static List<Piece> load(Identifier asset) {

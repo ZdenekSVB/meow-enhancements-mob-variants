@@ -9,14 +9,15 @@ import java.util.zip.ZipFile;
 import javax.imageio.ImageIO;
 
 /**
- * Design round "more shape, every one different" (zombie miner): writes the 3D pieces of five miners for each way
- * of building them, as extras the mod reads ({@code extras/entity/navrh/<way>/<n>.json} and a painted sheet next to
- * it). The pieces are painted with the game's own block textures, taken from the client JAR at build time, so the
- * repository holds no Mojang pixels. The client test {@code NavrhyClientTest} lines the miners up and photographs them.
+ * Kits: looks whose mobs are not all alike. Each mob of the look wears one of several kits (picked by its UUID, the
+ * same on every client), a set of 3D pieces and real items on the vanilla body (choice STAVBA A, 2026-12-13). Written
+ * as {@code extras/entity/<look>/kit_<n>.json} with a sheet {@code textures/entity/<look>/kit_<n>_extras.png} painted
+ * with the game's own block textures taken from the client JAR at build time, so the repository holds no Mojang
+ * pixels. A kit replaces the look's own extras.
  *
- * <p>Usage: java art/StrukturaNavrhy.java <minecraft client jar> <miner texture png> <output resources folder>
+ * <p>Usage: java art/VariantKits.java <minecraft client jar> <generated variant art folder> <output resources folder>
  */
-public final class StrukturaNavrhy {
+public final class VariantKits {
     static ZipFile jar;
     static BufferedImage skin;
 
@@ -102,25 +103,14 @@ public final class StrukturaNavrhy {
     }
 
     // ---- What the pieces are made of ----
-    static Src STONE, COBBLE, DEEP, COBBLED_DEEP, COAL_ORE, IRON_ORE, COPPER_ORE, DEEP_IRON, DEEP_COAL, LICHEN,
-        BAG, BAG_DARK, SACK, SPRUCE, OAK_LOG, CHAIN, LANTERN, LANTERN_CAP, TORCH, FLAME, HELMET, RAIL, RAW_IRON, RAW_COPPER, COAL_BLOCK, TUFF;
+    static Src COAL_ORE, BAG, BAG_DARK, SACK, SPRUCE, CHAIN, LANTERN, LANTERN_CAP, TORCH, FLAME, HELMET;
 
     static void materials() throws Exception {
-        STONE = block("stone", 2, 3);
-        COBBLE = block("cobblestone", 1, 1);
-        DEEP = block("deepslate", 4, 2);
-        COBBLED_DEEP = block("cobbled_deepslate", 3, 4);
         COAL_ORE = block("coal_ore", 3, 3);
-        IRON_ORE = block("iron_ore", 3, 3);
-        COPPER_ORE = block("copper_ore", 4, 2);
-        DEEP_IRON = block("deepslate_iron_ore", 3, 3);
-        DEEP_COAL = block("deepslate_coal_ore", 3, 3);
-        LICHEN = block("glow_lichen", 0, 0);
         BAG = block("brown_wool", 0, 0);
         BAG_DARK = block("gray_wool", 0, 0);
         SACK = block("black_wool", 0, 0);
         SPRUCE = block("spruce_planks", 0, 0);
-        OAK_LOG = block("oak_log", 0, 0);
         var chain = tex("block/iron_chain");
         CHAIN = new Src(chain, 6, 0, 6, 0);
         var lantern = tex("block/lantern");
@@ -131,11 +121,6 @@ public final class StrukturaNavrhy {
         FLAME = new Src(torch, 7, 6, 7, 6);
         // The yellow hard hat already painted on the miner's hat layer.
         HELMET = new Src(skin, 41, 8, 41, 1);
-        RAIL = block("rail", 0, 0);
-        RAW_IRON = block("raw_iron_block", 5, 5);
-        RAW_COPPER = block("raw_copper_block", 5, 5);
-        COAL_BLOCK = block("coal_block", 5, 5);
-        TUFF = block("tuff", 2, 2);
     }
 
     // ---- Kit pieces (each fits the vanilla zombie without passing through it) ----
@@ -173,11 +158,6 @@ public final class StrukturaNavrhy {
         return new Piece(leg).box(-2, 4, -3, 4, 3, 1, SPRUCE);
     }
 
-    // ---- Rock and ore growing out of the miner ----
-    static Piece rock(String bone, int x, int y, int z, int w, int h, int d, Src src) {
-        return new Piece(bone).box(x, y, z, w, h, d, src);
-    }
-
     static List<Piece> kit(int n) {
         return switch (n) {
             case 0 -> List.of(brim(), holds("minecraft:iron_pickaxe"), lantern(false));
@@ -188,71 +168,16 @@ public final class StrukturaNavrhy {
         };
     }
 
-    // Raised zombie arms: local +y runs to the hand, local -z is the top of the arm, x the outer side.
-    static Piece shoulderRock(boolean right, int w, int h, Src src) {
-        int x = right ? -3 : 3 - w;
-        return new Piece(right ? "right_arm" : "left_arm").box(x, -2, -2 - h, w, 4, h, src);
-    }
-
-    static Piece oreBits(String bone, Src ore, int... xyz) {
-        var p = new Piece(bone);
-        for (int i = 0; i + 2 < xyz.length; i += 3) p.box(xyz[i], xyz[i + 1], xyz[i + 2], 1, 1, 1, ore);
-        return p;
-    }
-
-    static List<Piece> overgrown(int n) {
-        var out = new ArrayList<Piece>();
-        // Stone grows on a miner the longer he stays down: 0 a crust on one shoulder ... 4 half the body in rock.
-        // Stepped blocks that change his outline; on raised arms local -z is up.
-        out.add(new Piece("right_arm").box(-3, -2, -5, 3, 4, 3, COBBLED_DEEP).box(-2, -1, -7, 2, 2, 2, n % 2 == 0 ? DEEP_COAL : DEEP_IRON));
-        if (n >= 1) out.add(new Piece("head").box(4, -4, -3, 3, 4, 5, COBBLED_DEEP).box(7, -3, -2, 1, 2, 3, TUFF));
-        if (n >= 2) out.add(new Piece("left_arm").box(0, -2, -6, 3, 4, 4, TUFF).box(1, -1, -8, 2, 2, 2, DEEP_IRON));
-        if (n == 2) out.add(new Piece("body").box(-3, 1, 2, 5, 5, 3, COBBLED_DEEP).box(-2, 2, 5, 3, 3, 1, DEEP_COAL));
-        if (n >= 3) out.add(new Piece("body").box(-4, 3, 2, 8, 5, 3, DEEP).box(-2, 0, 2, 5, 4, 5, COBBLED_DEEP)
-            .box(0, 1, 7, 2, 2, 1, DEEP_IRON).plate(-4, 5, 5, 2, 3, 0, LICHEN, 0.05f, true));
-        if (n >= 3) out.add(new Piece("head").plate(7, -4, -3, 0, 4, 5, LICHEN, 0.05f, true));
-        if (n >= 4) out.add(new Piece("right_arm").box(-3, 3, 2, 4, 5, 2, COBBLED_DEEP));
-        if (n >= 4) out.add(new Piece("left_leg").box(2, 3, -2, 2, 8, 4, DEEP).box(-2, 6, -4, 4, 4, 2, COBBLED_DEEP)
-            .box(-1, 7, -5, 2, 2, 1, DEEP_IRON));
-        return out;
-    }
-
-    static List<Piece> stages(int n) {
-        int stage = new int[] {1, 2, 1, 3, 2}[n];
-        var out = new ArrayList<Piece>();
-        out.add(brim());
-        if (stage >= 2) {
-            out.add(backpack(n == 1));
-            out.add(holds(n == 1 ? "minecraft:iron_pickaxe" : "minecraft:stone_pickaxe"));
-            out.add(lantern(false));
-        }
-        if (stage == 3) {
-            // Long lost: the rock has started to take him (B's growth, all but the back, where the bag is).
-            for (var piece : overgrown(4))
-                if (!piece.bone.equals("body")) out.add(piece);
-        }
-        return out;
-    }
-
     public static void main(String[] args) throws Exception {
         jar = new ZipFile(args[0]);
-        skin = ImageIO.read(new File(args[1]));
+        var art = new File(args[1]);
         var out = new File(args[2]);
+        // The miner: his hard hat comes from his own (generated) texture.
+        skin = ImageIO.read(new File(art, "assets/meow_variants/textures/entity/zombie/cave/hornik.png"));
         materials();
-        String[] ways = {"a", "b", "c"};
         int written = 0;
-        for (var way : ways)
-            for (int n = 0; n < 5; n++) {
-                var pieces = switch (way) {
-                    case "a" -> kit(n);
-                    case "b" -> overgrown(n);
-                    default -> stages(n);
-                };
-                write(out, "navrh/" + way + "/" + n, pieces);
-                written++;
-            }
-        write(out, "navrh/ted/0", List.of(new Piece("head").box(-5, -5, -1, 1, 1, 1, HELMET).box(4, -5, -1, 1, 1, 1, HELMET)));
-        System.out.println(written + " miners written to " + out);
+        for (int n = 0; n < 5; n++, written++) write(out, "zombie/cave/hornik/kit_" + n, kit(n));
+        System.out.println(written + " kits written to " + out);
     }
 
     /** Lays every box out on a sheet the way a vanilla model's texture is laid out, painted from its material. */
@@ -293,8 +218,8 @@ public final class StrukturaNavrhy {
         }
         json.append(String.join(",", bones.entrySet().stream().map(e -> "\"" + e.getKey() + "\":[" + String.join(",", e.getValue()) + "]").toList()));
         json.append("}}");
-        var jsonFile = new File(out, "assets/meow_variants_test/extras/entity/" + path + ".json");
-        var pngFile = new File(out, "assets/meow_variants_test/textures/entity/" + path + "_extras.png");
+        var jsonFile = new File(out, "assets/meow_variants/extras/entity/" + path + ".json");
+        var pngFile = new File(out, "assets/meow_variants/textures/entity/" + path + "_extras.png");
         jsonFile.getParentFile().mkdirs();
         pngFile.getParentFile().mkdirs();
         Files.writeString(jsonFile.toPath(), json);

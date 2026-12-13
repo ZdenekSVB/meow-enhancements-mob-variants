@@ -10,7 +10,7 @@
       "dev.meow.variants.VariantAbilityGameTest"
     ],
     "fabric-client-gametest": [
-      "dev.meow.variants.NavrhyClientTest",
+      "dev.meow.variants.KitClientTest",
       "dev.meow.variants.JeiClientTest",
       "dev.meow.variants.CompatClientTest"
     ],

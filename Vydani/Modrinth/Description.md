@@ -14,6 +14,7 @@ Creepers, zombies, skeletons, spiders and endermen are covered: 51 looks across 
 ## More than a look
 
 - **In 3D:** cactus arms, crystals, icicles, branches and hats stick out as real rounded shapes on top of the vanilla model. Flowers, branches and wrappings sway, crystals pulse.
+- **Not all alike:** cave miners each carry their own kit: a pickaxe or shovel in hand or on the back, a swinging lantern, a backpack with a torch, a sack of coal, a hard-hat brim, a knee patch. The tools are the real game items.
 - **Glow in the dark:** amethyst, glowing lichen and a miner's lamp light up in caves.
 - **Abilities that fit the look:** the cactus creeper leaves cacti behind, the sandstone one buries you in sand, the ice zombie freezes what it hits, the pharaoh calls two mummies, the outlaw skeleton shoots faster, the sand spider hides in the sand, the tomb guardian enderman blinds whoever stares at it. Effects are noticeable (level II for 5–8 seconds) but not unfair.
 - **Loot:** every look drops a little of what it is made of on top of the usual drops: ice from the frozen zombie, amethyst from the crystal skeleton, vines from the sprouting enderman. The rock tower creeper and the pharaoh drop gold, the outlaw skeleton now and then a saddle.
