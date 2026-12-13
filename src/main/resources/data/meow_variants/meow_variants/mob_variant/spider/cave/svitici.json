@@ -32,5 +32,6 @@
     "death": "minecraft:block.amethyst_cluster.break",
     "step": "minecraft:block.amethyst_cluster.step",
     "ambient": "minecraft:block.amethyst_block.resonate"
-  }
+  },
+  "light": 8
 }

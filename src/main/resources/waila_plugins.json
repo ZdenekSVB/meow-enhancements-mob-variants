@@ -1,0 +1,9 @@
+{
+  "meow_variants:looks": {
+    "entrypoints": {
+      "client": "dev.meow.variants.client.compat.WthitPlugin"
+    },
+    "side": "client",
+    "required": []
+  }
+}

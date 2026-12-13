@@ -27,7 +27,13 @@ Every variant is one small JSON file with a texture and the conditions for it, i
 
 The mod swaps the texture and draws the parts that stick out on top of the vanilla model; abilities and sounds run through Fabric events. Models and animations stay vanilla, so it works next to mods that change mob behaviour or draw things on mobs. If you remove the mod, every mob returns to its vanilla look.
 
-With **JEI** installed, a "Mob looks" page shows every look's spawn egg, where it lives, what it can do and what it drops; look up the uses of an item to see which looks drop it.
+Works with:
+- **JEI**: a "Mob looks" page shows every look's spawn egg, where it lives, what it can do and what it drops; look up the uses of an item to see which looks drop it.
+- **Jade** and **WTHIT**: looking at a mob shows its look, where it comes from and what it can do.
+- **LambDynamicLights**: glowing looks (the miner's lamp, crystals, glowing lichen) light up their surroundings.
+- **Entity Model Features** and **Fresh Animations**: looks are drawn on their animated models; the settings can use the vanilla model for mobs with a look, or keep their look instead.
+- **Sodium** and **Iris** shaders, **Xaero's Minimap** and **JourneyMap** (each look has its own radar icon).
+- **Mod Menu**: a settings screen (how often looks appear, abilities, sounds, drops, which mobs, what is drawn).
 
 Operators can try looks with `/meow_variants set`, `reset` and `reroll`.
 

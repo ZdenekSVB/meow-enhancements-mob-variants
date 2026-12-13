@@ -28,6 +28,8 @@ public final class VariantPicker {
     /** Server thread only. */
     public static void assign(Mob mob, ServerLevel level) {
         if (mob.hasAttached(MeowVariants.VARIANT) || GENETICS && mob instanceof AbstractHorse) return;
+        // Left without an attachment, so it can still get a look once the setting is switched back on.
+        if (!VariantConfig.world().looksFor(mob.getType())) return;
         var candidates = candidates(level, mob.getType());
         if (!candidates.isEmpty()) mob.setAttached(MeowVariants.VARIANT, pick(mob, level, candidates));
     }
@@ -54,7 +56,8 @@ public final class VariantPicker {
         }
         if (top.isEmpty()) return MeowVariants.NONE;
         var chosen = top.get(mob.getRandom().nextInt(top.size()));
-        return mob.getRandom().nextFloat() < chosen.value().chance() ? chosen.key().identifier() : MeowVariants.NONE;
+        float chance = chosen.value().chance() * VariantConfig.world().lookChance / 100f;
+        return mob.getRandom().nextFloat() < chance ? chosen.key().identifier() : MeowVariants.NONE;
     }
 
     private static List<Holder.Reference<MobVariant>> candidates(ServerLevel level, EntityType<?> type) {

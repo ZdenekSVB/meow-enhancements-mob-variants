@@ -2,7 +2,9 @@ package dev.meow.variants.mixin.client;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import dev.meow.variants.VariantConfig;
 import dev.meow.variants.client.VariantExtras;
+import dev.meow.variants.client.compat.CustomModels;
 import dev.meow.variants.client.VariantTextures;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
@@ -23,10 +25,13 @@ abstract class VariantTextureMixin<S extends LivingEntityRenderState> {
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;F)V",
         at = @At("TAIL"))
     private void meow_variants$rememberTexture(LivingEntity entity, S state, float delta, CallbackInfo ci) {
-        state.setData(VariantTextures.TEXTURE, VariantTextures.of(entity, state.isBaby));
-        // Extras are drawn for the grown-up model only: babies are shaped differently.
-        state.setData(VariantExtras.EXTRAS, state.isBaby ? null : VariantExtras.of(entity));
-        state.setData(VariantTextures.GLOW, state.isBaby ? null : VariantTextures.glow(entity));
+        var looks = VariantConfig.looks();
+        var custom = CustomModels.mode(((LivingEntityRenderer<?, ?, ?>) (Object) this).getModel());
+        boolean drawn = looks.textures && custom != VariantConfig.CustomModels.THEIRS, grown = !state.isBaby;
+        state.setData(VariantTextures.TEXTURE, drawn ? VariantTextures.of(entity, state.isBaby) : null);
+        // Extras are drawn for the grown-up model only: babies are shaped differently. So are models from other mods.
+        state.setData(VariantExtras.EXTRAS, drawn && grown && looks.pieces && custom == VariantConfig.CustomModels.ALL ? VariantExtras.of(entity) : null);
+        state.setData(VariantTextures.GLOW, drawn && grown && looks.glow ? VariantTextures.glow(entity) : null);
     }
 
     @ModifyExpressionValue(method = "getRenderType", at = @At(value = "INVOKE",

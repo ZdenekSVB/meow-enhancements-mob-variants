@@ -7,20 +7,49 @@
   "icon": "assets/meow_variants/icon.png",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.meow.variants.MeowVariants"],
-    "client": ["dev.meow.variants.client.MeowVariantsClient"],
-    "jei_mod_plugin": ["dev.meow.variants.client.jei.MeowVariantsJeiPlugin"]
+    "main": [
+      "dev.meow.variants.MeowVariants"
+    ],
+    "client": [
+      "dev.meow.variants.client.MeowVariantsClient"
+    ],
+    "jei_mod_plugin": [
+      "dev.meow.variants.client.jei.MeowVariantsJeiPlugin"
+    ],
+    "modmenu": [
+      "dev.meow.variants.client.compat.VariantModMenu"
+    ],
+    "jade": [
+      "dev.meow.variants.client.compat.JadePlugin"
+    ],
+    "lambdynlights:initializer": [
+      "dev.meow.variants.client.compat.DynamicLights"
+    ],
+    "journeymap": [
+      "dev.meow.variants.client.compat.JourneyMapRadar"
+    ]
   },
   "mixins": [
-    {"config": "meow_variants.client.mixins.json", "environment": "client"}
+    {
+      "config": "meow_variants.client.mixins.json",
+      "environment": "client"
+    }
   ],
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "26.4",
     "java": ">=25",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "cloth-config": "*"
   },
   "suggests": {
-    "jei": "*"
+    "jei": "*",
+    "jade": "*",
+    "wthit": "*",
+    "lambdynlights": "*",
+    "modmenu": "*",
+    "xaerominimap": "*",
+    "journeymap": "*",
+    "entity_model_features": "*"
   }
 }

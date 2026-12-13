@@ -5,11 +5,25 @@
   "name": "Meow Mob Variants Game Tests",
   "environment": "*",
   "entrypoints": {
-    "fabric-gametest": ["dev.meow.variants.VariantGameTest", "dev.meow.variants.VariantAbilityGameTest"],
-    "fabric-client-gametest": ["dev.meow.variants.JeiClientTest"],
-    "jei_mod_plugin": ["dev.meow.variants.JeiClientTest$RuntimeCatcher"]
+    "fabric-gametest": [
+      "dev.meow.variants.VariantGameTest",
+      "dev.meow.variants.VariantAbilityGameTest"
+    ],
+    "fabric-client-gametest": [
+      "dev.meow.variants.JeiClientTest",
+      "dev.meow.variants.CompatClientTest"
+    ],
+    "jei_mod_plugin": [
+      "dev.meow.variants.JeiClientTest$RuntimeCatcher"
+    ],
+    "lambdynlights:initializer": [
+      "dev.meow.variants.CompatClientTest$LightCatcher"
+    ]
   },
   "mixins": [
-    {"config": "meow_variants_test.mixins.json", "environment": "client"}
+    {
+      "config": "meow_variants_test.mixins.json",
+      "environment": "client"
+    }
   ]
 }

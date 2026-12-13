@@ -33,7 +33,7 @@ public final class VariantEffects {
             if (!(entity instanceof Mob mob)) return;
             var variant = variant(mob);
             if (variant == null) return;
-            boolean ticks = variant.sounds().isPresent();
+            boolean ticks = sounds(variant).isPresent();
             for (var ability : abilities(variant)) {
                 ability.load(mob);
                 ticks |= ability.ticks();
@@ -52,15 +52,15 @@ public final class VariantEffects {
                 var variant = variant(mob);
                 if (variant == null) return;
                 for (var ability : abilities(variant)) ability.hurt(mob, source, level);
-                variant.sounds().flatMap(VariantSounds::hurt).ifPresent(sound -> play(level, mob, sound, 0.8F));
+                sounds(variant).flatMap(VariantSounds::hurt).ifPresent(sound -> play(level, mob, sound, 0.8F));
             }
         });
         ServerLivingEntityEvents.AFTER_DEATH.register((entity, source) -> {
             if (!(entity instanceof Mob mob) || !(mob.level() instanceof ServerLevel level)) return;
             var variant = variant(mob);
             if (variant == null) return;
-            variant.sounds().flatMap(VariantSounds::death).ifPresent(sound -> play(level, mob, sound, 1));
-            variant.lootTable().ifPresent(table -> mob.dropFromLootTable(level, source, source.getEntity() instanceof Player, table));
+            sounds(variant).flatMap(VariantSounds::death).ifPresent(sound -> play(level, mob, sound, 1));
+            if (VariantConfig.world().drops) variant.lootTable().ifPresent(table -> mob.dropFromLootTable(level, source, source.getEntity() instanceof Player, table));
         });
     }
 
@@ -83,7 +83,7 @@ public final class VariantEffects {
             var variant = variant(mob);
             if (variant == null) continue;
             for (var ability : abilities(variant)) ability.tick(mob, level);
-            variant.sounds().ifPresent(sounds -> sounds(level, mob, sounds));
+            sounds(variant).ifPresent(sounds -> sounds(level, mob, sounds));
         }
     }
 
@@ -107,7 +107,12 @@ public final class VariantEffects {
         return mob.registryAccess().lookup(MeowVariants.VARIANTS).map(registry -> registry.getValue(worn)).orElse(null);
     }
 
+    private static java.util.Optional<VariantSounds> sounds(MobVariant variant) {
+        return VariantConfig.world().sounds ? variant.sounds() : java.util.Optional.empty();
+    }
+
     private static List<VariantAbilities.Ability> abilities(MobVariant variant) {
+        if (!VariantConfig.world().abilities) return List.of();
         return variant.abilities().stream().map(VariantAbilities::get).filter(java.util.Objects::nonNull).toList();
     }
 }

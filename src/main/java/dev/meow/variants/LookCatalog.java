@@ -36,6 +36,12 @@ public final class LookCatalog {
     private LookCatalog() {
     }
 
+    /** The bundled look with this id, or null (a look from a datapack, or none). */
+    public static Look find(Identifier id) {
+        for (var look : looks()) if (look.id().equals(id)) return look;
+        return null;
+    }
+
     public static synchronized List<Look> looks() {
         if (looks == null) looks = load();
         return looks;

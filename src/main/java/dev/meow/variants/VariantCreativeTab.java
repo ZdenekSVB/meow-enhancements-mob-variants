@@ -63,7 +63,7 @@ public final class VariantCreativeTab {
     }
 
     /** "creeper/desert/piskovcovy" → its translated name, or the file name for a look without one. */
-    private static Component lookName(Identifier look) {
+    public static Component lookName(Identifier look) {
         var path = look.getPath();
         return Component.translatableWithFallback(look.getNamespace() + ".look." + path.replace('/', '.'),
             path.substring(path.lastIndexOf('/') + 1).replace('_', ' '));

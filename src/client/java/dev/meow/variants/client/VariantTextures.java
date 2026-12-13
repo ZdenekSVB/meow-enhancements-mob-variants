@@ -18,7 +18,8 @@ public final class VariantTextures {
     public static final RenderStateDataKey<Identifier> GLOW = RenderStateDataKey.create();
 
     /** Asset id to its texture file, empty when no resource pack has it. Cleared on resource reload. */
-    private static final Map<Identifier, Optional<Identifier>> FILES = new ConcurrentHashMap<>(), GLOWS = new ConcurrentHashMap<>();
+    private static final Map<Identifier, Optional<Identifier>> FILES = new ConcurrentHashMap<>(), GLOWS = new ConcurrentHashMap<>(),
+        ICONS = new ConcurrentHashMap<>();
 
     private VariantTextures() {
     }
@@ -32,6 +33,21 @@ public final class VariantTextures {
     public static Identifier glow(LivingEntity entity) {
         var asset = asset(entity, false);
         return asset == null ? null : GLOWS.computeIfAbsent(asset, id -> file(id.withSuffix("_glow"))).orElse(null);
+    }
+
+    /** The map icon of the look ({@code textures/entity_icon/...}), or null when it has none. */
+    public static Identifier icon(LivingEntity entity) {
+        var asset = asset(entity, false);
+        if (asset == null) return null;
+        return ICONS.computeIfAbsent(asset, id -> {
+            var file = id.withPath(path -> "textures/entity_icon/" + path.substring(path.indexOf('/') + 1) + ".png");
+            return Minecraft.getInstance().getResourceManager().getResource(file).map(resource -> file);
+        }).orElse(null);
+    }
+
+    /** Whether the mob wears a look this game can draw. */
+    public static boolean wears(LivingEntity entity) {
+        return asset(entity, false) != null;
     }
 
     /** The asset id of the variant the mob wears, or null when it wears none. */
@@ -49,6 +65,7 @@ public final class VariantTextures {
     static void forgetFiles() {
         FILES.clear();
         GLOWS.clear();
+        ICONS.clear();
     }
 
     private static Optional<Identifier> file(Identifier asset) {

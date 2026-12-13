@@ -32,5 +32,6 @@
     "death": "minecraft:block.moss_carpet.break",
     "step": "minecraft:block.moss_carpet.step",
     "ambient": "minecraft:block.spore_blossom.fall"
-  }
+  },
+  "light": 7
 }

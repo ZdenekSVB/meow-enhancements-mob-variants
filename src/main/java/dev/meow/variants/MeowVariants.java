@@ -36,6 +36,7 @@ public final class MeowVariants implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        VariantConfig.load();
         PlaceConditions.register();
         VariantCreativeTab.init();
         DynamicRegistries.registerSynced(VARIANTS, MobVariant.CODEC, MobVariant.NETWORK_CODEC);

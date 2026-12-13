@@ -12,6 +12,7 @@ import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 public final class MeowVariantsClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        dev.meow.variants.client.compat.CustomModels.init();
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(MeowVariants.id("variant_textures"),
             (ResourceManagerReloadListener) manager -> {
                 VariantTextures.forgetFiles();

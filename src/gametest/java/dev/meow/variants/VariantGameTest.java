@@ -151,6 +151,43 @@ public final class VariantGameTest {
         test.succeed();
     }
 
+    @GameTest
+    public void settingsDecideWhoGetsALook(GameTestHelper test) {
+        var pos = test.absolutePos(new BlockPos(1, 40, 1));
+        var level = test.getLevel();
+        var original = level.getBiome(pos);
+        var world = VariantConfig.world();
+        int chance = world.lookChance;
+        // Set and restored within this one call on the server thread, so other tests never see it.
+        try {
+            biome(test, pos, Biomes.SNOWY_PLAINS);
+            world.lookChance = 0;
+            expect(test, new Zombie(EntityTypes.ZOMBIE, level), pos, "none");
+            world.lookChance = chance;
+            world.mobs.put("minecraft:zombie", false);
+            var zombie = new Zombie(EntityTypes.ZOMBIE, level);
+            place(test, zombie, pos);
+            test.assertFalse(zombie.hasAttached(MeowVariants.VARIANT), "a switched-off mob is left without a look, so it can get one later");
+            zombie.discard();
+            expect(test, new Creeper(EntityTypes.CREEPER, level), pos, "creeper/snowy");
+        } finally {
+            world.lookChance = chance;
+            world.mobs.remove("minecraft:zombie");
+            FillBiomeCommand.fill(level, pos.offset(-7, -7, -7), pos.offset(7, 7, 7), original);
+        }
+        test.succeed();
+    }
+
+    @GameTest
+    public void glowingLooksLightUp(GameTestHelper test) {
+        var registry = test.getLevel().registryAccess().lookupOrThrow(MeowVariants.VARIANTS);
+        test.assertValueEqual(registry.getValue(MeowVariants.id("zombie/cave/hornik")).light(), 12, "the miner's lamp");
+        long lit = registry.stream().filter(variant -> variant.light() > 0).count();
+        test.assertValueEqual(lit, 6L, "looks that light up their surroundings");
+        test.assertValueEqual(registry.getValue(MeowVariants.id("zombie/snowy/ledovec")).light(), 0, "a look without light");
+        test.succeed();
+    }
+
     private static void biome(GameTestHelper test, BlockPos pos, ResourceKey<Biome> biome) {
         var level = test.getLevel();
         FillBiomeCommand.fill(level, pos.offset(-7, -7, -7), pos.offset(7, 7, 7),

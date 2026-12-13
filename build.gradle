@@ -3,7 +3,7 @@ plugins {
 }
 
 // Verze MC / loaderu / Fabric API drž stejné jako ostatní Meow mody (viz AGENTS.md).
-version = '0.3.0+26.4'
+version = '0.4.0+26.4'
 group = 'dev.meow.variants'
 
 loom {
@@ -27,7 +27,12 @@ fabricApi {
 
 repositories {
     // JEI: only its API is compiled against; the mod runs without JEI (plugin entry point "jei_mod_plugin").
-    maven { url = 'https://maven.blamejared.com/' ; content { includeGroup 'mezz.jei'; includeGroup 'net.mezzdev.config' } }
+    maven { url = 'https://maven.blamejared.com/' ; content { includeGroup 'mezz.jei'; includeGroup 'net.mezzdev.config'; includeGroup 'info.journeymap' } }
+    // Jade, WTHIT, LambDynamicLights and the mods the client test runs with come from Modrinth.
+    maven { url = 'https://api.modrinth.com/maven' ; content { includeGroup 'maven.modrinth' } }
+    maven { url = 'https://maven.gegy.dev/releases/' ; content { includeGroup 'dev.lambdaurora.lambdynamiclights'; includeGroupByRegex 'dev\\.yumi.*' } }
+    maven { url = 'https://maven.shedaniel.me/' ; content { includeGroup 'me.shedaniel.cloth'; includeGroup 'me.shedaniel' } }
+    maven { url = 'https://maven.terraformersmc.com/releases/' ; content { includeGroup 'com.terraformersmc' } }
 }
 
 dependencies {
@@ -36,15 +41,67 @@ dependencies {
     implementation 'net.fabricmc.fabric-api:fabric-api:0.169.3+26.4'
     clientCompileOnly 'mezz.jei:jei-26.4-common-api:32.3.0.7'
     clientCompileOnly 'mezz.jei:jei-26.4-fabric-api:32.3.0.7'
+    // Optional: compiled against, never shipped. Each has its own entry point and is used only when installed.
+    clientCompileOnly 'maven.modrinth:jade:26.4.1+fabric'
+    clientCompileOnly 'maven.modrinth:wthit:fabric-22.1.0'
+    clientCompileOnly 'dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:4.14.0+26.4'
+    clientCompileOnly 'com.terraformersmc:modmenu:22.0.0-rc.1'
+    clientCompileOnly 'maven.modrinth:entity-model-features:3.3.16-fabric-26.4'
+    clientCompileOnly 'maven.modrinth:entitytexturefeatures:7.2.9-fabric-26.4'
+    clientCompileOnly 'maven.modrinth:xaeros-minimap:fabric-26.4-26.6.3'
+    clientCompileOnly 'info.journeymap:journeymap-api-fabric:26.4-2.0.0'
+    // Cloth Config ships inside the mod (settings screen), as in Fletching Table.
+    implementation('me.shedaniel.cloth:cloth-config-fabric:26.4.162') { exclude group: 'net.fabricmc.fabric-api' }
+    include 'me.shedaniel.cloth:cloth-config-fabric:26.4.162'
     // The client test runs with the real JEI to check the plugin.
     gametestCompileOnly 'mezz.jei:jei-26.4-common-api:32.3.0.7'
     gametestRuntimeOnly 'mezz.jei:jei-26.4-fabric:32.3.0.7'
+    // ...and with the other mods this one works with, as players commonly have them together (CompatClientTest).
+    gametestCompileOnly 'maven.modrinth:entity-model-features:3.3.16-fabric-26.4'
+    gametestCompileOnly 'maven.modrinth:entitytexturefeatures:7.2.9-fabric-26.4'
+    gametestCompileOnly 'maven.modrinth:iris:1.12.4+26.4-fabric'
+    gametestCompileOnly 'dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:4.14.0+26.4'
+    gametestCompileOnly 'maven.modrinth:xaeros-minimap:fabric-26.4-26.6.3'
+    for (mod in ['sodium:mc26.4-0.9.4-fabric', 'iris:1.12.4+26.4-fabric', 'entitytexturefeatures:7.2.9-fabric-26.4',
+                 'entity-model-features:3.3.16-fabric-26.4', 'lambdynamiclights:4.14.0+26.4', 'jade:26.4.1+fabric',
+                 'wthit:fabric-22.1.0', 'badpackets:fabric-0.13.0', 'xaeros-minimap:fabric-26.4-26.6.3',
+                 'journeymap:26.4-6.0.12+fabric'])
+        gametestRuntimeOnly "maven.modrinth:$mod"
+    gametestRuntimeOnly 'com.terraformersmc:modmenu:22.0.0-rc.1'
+}
+
+// Resource and shader packs the client test turns on: Fresh Animations (needs Entity Model Features) and a shader pack for Iris.
+def testPacks = [
+    [url: 'https://cdn.modrinth.com/data/50dA9Sha/versions/xfE3qfr5/FreshAnimations_v1.11.2_26.1%2B.zip',
+     file: 'resourcepacks/FreshAnimations.zip', sha1: '8176a3c13963aac2adc1f12214ceabfc45127ab2'],
+    [url: 'https://cdn.modrinth.com/data/HVnmMxH1/versions/fokAwHpM/ComplementaryReimagined_r5.10.1.zip',
+     file: 'shaderpacks/ComplementaryReimagined.zip', sha1: '7fc947d1e7032616e39d6adf8a7c5e6fc171b807'],
+]
+
+// The mods for CompatClientTest are client mods; the server game tests run without them (Xaero's library
+// cannot start inside the game-test server).
+tasks.named('runGameTest') {
+    classpath = classpath.filter { !it.path.replace('\\', '/').contains('/maven.modrinth/') }
 }
 
 // Klientský test běží ve skrytém okně (HiddenWindowMixin) a bez zvuku.
 tasks.named('runClientGameTest') {
     environment 'ALSOFT_DRIVERS', 'null'
     environment 'SDL_AUDIO_DRIVER', 'dummy'
+    doFirst {
+        def run = file('build/run/clientGameTest')
+        def sha1 = { File f -> java.security.MessageDigest.getInstance('SHA-1').digest(f.bytes).encodeHex().toString() }
+        testPacks.each { pack ->
+            def target = new File(run, pack.file)
+            if (target.isFile() && sha1(target) == pack.sha1) return
+            target.parentFile.mkdirs()
+            new URI(pack.url).toURL().withInputStream { input -> target.withOutputStream { it << input } }
+            if (sha1(target) != pack.sha1) { target.delete(); throw new GradleException("Wrong checksum for ${pack.url}") }
+        }
+        // Iris starts with the pack chosen but off; CompatClientTest turns it on for its last screenshot.
+        new File(run, 'config').mkdirs()
+        new File(run, 'config/iris.properties').text = 'enableShaders=false\nshaderPack=ComplementaryReimagined.zip\n'
+    }
 }
 
 java {

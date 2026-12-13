@@ -19,5 +19,6 @@
     "death": "minecraft:block.fungus.break",
     "step": "minecraft:block.nylium.step",
     "ambient": "minecraft:block.shroomlight.fall"
-  }
+  },
+  "light": 7
 }

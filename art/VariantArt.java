@@ -31,6 +31,8 @@ import javax.imageio.ImageIO;
 public final class VariantArt {
     private static final String TEXTURES = "assets/meow_variants/textures/entity/";
     private static final String EXTRAS = "assets/meow_variants/extras/entity/";
+    /** Faces for map mods that draw mobs as icons (JourneyMap). */
+    private static final String ICONS = "assets/meow_variants/textures/entity_icon/";
 
     // ---- Texture layout --------------------------------------------------------------------------------------
 
@@ -1574,6 +1576,7 @@ public final class VariantArt {
                     var glow = glowMask(plain, image, design.glow);
                     if (glow != null) write(glow, new File(output, path + "_glow.png"));
                 }
+                write(face(image, design.mob), new File(output, ICONS + design.mob + "/" + design.name + ".png"));
                 if (mob.baby() != null && !new File(overrides, path + "_baby.png").isFile())
                     write(render(jar, mob.baby(), design, false), new File(output, path + "_baby.png"));
                 if (!design.extras.isEmpty()) {
@@ -1589,6 +1592,15 @@ public final class VariantArt {
             if (args.length > 3) sheet(jar, choices, new File(args[3]), args.length > 6);
             if (args.length > 5) chooser(jar, choices, new File(args[4]), new File(args[5]));
         }
+    }
+
+    /** Map icon (JourneyMap): the front of the head, twice as large, like the map's own mob icons. */
+    private static BufferedImage face(BufferedImage texture, String mob) {
+        int u = mob.equals("spider") ? 40 : 8, v = mob.equals("spider") ? 12 : 8;
+        var icon = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
+        for (int x = 0; x < 16; x++)
+            for (int y = 0; y < 16; y++) icon.setRGB(x, y, texture.getRGB(u + x / 2, v + y / 2));
+        return icon;
     }
 
     private static BufferedImage render(ZipFile jar, String base, Design design, boolean details) throws IOException {

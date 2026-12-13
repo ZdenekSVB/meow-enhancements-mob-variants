@@ -35,7 +35,14 @@ Všechny mody ve složce `Meow Enhancements` musí jít nainstalovat a hrát spo
 ## Kompatibilita s jinými mody
 
 - **JEI** (volitelné, `suggests`): plugin `client/jei/MeowVariantsJeiPlugin` přes Fabric entrypoint `jei_mod_plugin`, kompiluje se jen proti JEI API (`clientCompileOnly`). Kategorie „Vzhledy mobů“ (`LookCategory`) = vajíčko, místo, schopnost a drop každého vzhledu; vajíčka mají podle vzhledu vlastní subtyp. Data čte `LookCatalog` přímo z přibalených souborů modu (klient ze serveru schopnosti ani loot nedostává), takže vzhledy z datapacků v JEI nejsou. Popisy schopností: lang `meow_variants.ability.<id>` v `cs_cz` i `en_us`, nová schopnost potřebuje oba řádky (hlídá test).
-- Plán dalších modů (Jade/WTHIT, EMF/ETF, LambDynamicLights, nastavení, shadery): `Vydani/kompatibilita-plan.md`.
+- Ostatní volitelné mody mají každý svou třídu v `client/compat` a svůj vstup; kompiluje se jen proti jejich API (`clientCompileOnly`), do JARu se nebalí:
+  - **Jade** (entrypoint `jade`, `JadePlugin`) a **WTHIT** (`waila_plugins.json`, `WthitPlugin`): pod mobem vzhled, místo a schopnosti (`LookTooltip`).
+  - **LambDynamicLights** (`lambdynlights:initializer`, `DynamicLights`): svítí podle pole `light` (0–15) ve vzhledu; pole jde i klientovi (`NETWORK_CODEC`).
+  - **Entity Model Features / ETF** (`CustomModels`, `EmfHooks`): když mob má cizí model (Fresh Animations), nastavení `customModels` rozhodne: `ALL` náš vzhled na jejich modelu, `VANILLA` EMF kreslí moba se vzhledem vanilla modelem, `THEIRS` jen jejich.
+  - **Xaero's Minimap / World Map**: definice ikon v `assets/xaerominimap/entity/icon/definition/minecraft/*.json` ukazují na `XaeroIcons.variant`, takže každý vzhled má na radaru svou ikonu.
+  - **JourneyMap** (entrypoint `journeymap`, `JourneyMapRadar`): ikona na radaru = obličej vzhledu `textures/entity_icon/<mob>/<místo>/<vzhled>.png`, generuje ji `art/VariantArt.java`.
+  - **Mod Menu + Cloth Config** (Cloth přibalený přes `include`, jako ve Fletching): `VariantConfigScreen`, soubor `config/meow-mob-variants.json` (`VariantConfig`). Část „svět“ čte server (šance, schopnosti, zvuky, drop, kteří mobové), část „vzhled“ jen klient.
+- `CompatClientTest` (klientský test) spustí hru se Sodium, Iris + Complementary Reimagined, EMF/ETF + Fresh Animations, LambDynamicLights, Jade, WTHIT, Xaero a JourneyMap; balíčky stáhne `runClientGameTest` z Modrinthu (kontrola SHA1).
 
 ## Textury a návrhy vzhledu
 

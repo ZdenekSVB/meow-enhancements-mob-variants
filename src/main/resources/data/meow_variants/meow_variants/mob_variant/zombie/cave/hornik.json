@@ -33,5 +33,6 @@
     "death": "minecraft:block.lantern.break",
     "step": "minecraft:block.stone.step",
     "ambient": "minecraft:block.chain.step"
-  }
+  },
+  "light": 12
 }

@@ -1,0 +1,8 @@
+{
+  "_comment": "Meow Mob Variants: every look of this mob gets a radar icon of its own (see XaeroIcons).",
+  "variants": {
+    "default": "model"
+  },
+  "modelConfigs": [],
+  "variantMethod": "dev.meow.variants.client.compat.XaeroIcons.variant"
+}
