@@ -7,3 +7,6 @@ run/
 
 # Vygenerované náhledy výběru (obsahují pixely z vanilla textur, jdou znovu vytvořit přes previewVariantArt)
 Navrhy/
+
+# Design shots from the game (vanilla pixels, not for the repo)
+Navrhy/struktura/*.png

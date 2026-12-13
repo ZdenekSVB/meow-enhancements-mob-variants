@@ -35,3 +35,21 @@ tasks.register('previewVariantArt', Exec) {
 tasks.named('processClientResources') {
     from(makeVariantArt)
 }
+
+// Design round "more shape" (branch navrh-struktura): miners' pieces painted with the game's block textures,
+// photographed by NavrhyClientTest with ./gradlew runClientGameTest -Pnavrhy
+def navrhy = layout.buildDirectory.dir('generated/navrhy')
+def makeNavrhy = tasks.register('generateNavrhy', Exec) {
+    dependsOn makeVariantArt
+    inputs.file('art/StrukturaNavrhy.java')
+    outputs.dir(navrhy)
+    doFirst {
+        delete navrhy
+        commandLine launcher.get().executablePath.asFile, 'art/StrukturaNavrhy.java', vanillaClientJar(),
+            variantArt.get().file('assets/meow_variants/textures/entity/zombie/cave/hornik.png').asFile, navrhy.get().asFile
+    }
+}
+tasks.named('processGametestResources') {
+    from(makeNavrhy)
+}
+if (project.hasProperty('navrhy')) tasks.named('runClientGameTest') { jvmArgs '-Dmeow.navrhy=true' }

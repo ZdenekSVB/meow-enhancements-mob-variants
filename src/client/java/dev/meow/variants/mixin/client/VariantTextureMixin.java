@@ -30,7 +30,9 @@ abstract class VariantTextureMixin<S extends LivingEntityRenderState> {
         boolean drawn = looks.textures && custom != VariantConfig.CustomModels.THEIRS, grown = !state.isBaby;
         state.setData(VariantTextures.TEXTURE, drawn ? VariantTextures.of(entity, state.isBaby) : null);
         // Extras are drawn for the grown-up model only: babies are shaped differently. So are models from other mods.
-        state.setData(VariantExtras.EXTRAS, drawn && grown && looks.pieces && custom == VariantConfig.CustomModels.ALL ? VariantExtras.of(entity) : null);
+        var pieces = drawn && grown && looks.pieces && custom == VariantConfig.CustomModels.ALL ? VariantExtras.of(entity) : null;
+        state.setData(VariantExtras.EXTRAS, pieces);
+        state.setData(VariantExtras.ITEMS, VariantExtras.items(entity, pieces));
         state.setData(VariantTextures.GLOW, drawn && grown && looks.glow ? VariantTextures.glow(entity) : null);
     }
 
