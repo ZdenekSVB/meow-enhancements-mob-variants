@@ -77,7 +77,14 @@ public final class CompatClientTest implements FabricClientGameTest {
             context.runOnClient(client -> {
                 var miner = miner(client);
                 var lines = LookTooltip.lines(miner);
-                if (lines.size() < 3) throw new AssertionError("Jade/WTHIT lines for the miner: " + lines);
+                if (lines.size() < 3 || lines.size() > 4) throw new AssertionError("Jade/WTHIT lines for the miner: " + lines);
+                // Series style (Standard 3.7): name GRAY, place DARK_GRAY, ability "✦ " DARK_AQUA.
+                var colours = lines.stream().map(line -> line.getStyle().getColor()).toList();
+                if (!colours.get(0).equals(net.minecraft.network.chat.TextColor.fromLegacyFormat(net.minecraft.ChatFormatting.GRAY))
+                    || !colours.get(1).equals(net.minecraft.network.chat.TextColor.fromLegacyFormat(net.minecraft.ChatFormatting.DARK_GRAY))
+                    || !colours.get(2).equals(net.minecraft.network.chat.TextColor.fromLegacyFormat(net.minecraft.ChatFormatting.DARK_AQUA))
+                    || !lines.get(2).getString().startsWith("✦ "))
+                    throw new AssertionError("Jade/WTHIT lines are not in the series style: " + colours + " " + lines);
                 if (VariantTextures.icon(miner) == null) throw new AssertionError("JourneyMap has no icon for the miner");
                 var renderer = client.getEntityRenderDispatcher().getRenderer(miner);
                 var texture = net.minecraft.resources.Identifier.withDefaultNamespace("textures/entity/zombie/zombie.png");

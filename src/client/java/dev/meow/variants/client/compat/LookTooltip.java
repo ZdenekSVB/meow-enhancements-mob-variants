@@ -11,6 +11,8 @@ import net.minecraft.world.entity.Entity;
 
 /** The lines Jade and WTHIT show under a mob that wears a look: its name, where it comes from, what it can do. */
 public final class LookTooltip {
+    private static final int MAX_LINES = 4;
+
     private LookTooltip() {
     }
 
@@ -24,9 +26,12 @@ public final class LookTooltip {
         if (look == null) return lines;
         lines.add(Component.translatable("meow_variants.egg.place",
             Component.translatableWithFallback("meow_variants.place." + look.place(), look.place())).withStyle(ChatFormatting.DARK_GRAY));
-        for (var ability : look.abilities())
+        // Series style: name GRAY, place DARK_GRAY, each ability "✦ " DARK_AQUA, at most four lines.
+        for (var ability : look.abilities()) {
+            if (lines.size() == MAX_LINES) break;
             lines.add(Component.literal("✦ ").append(Component.translatableWithFallback(ability.getNamespace() + ".ability." + ability.getPath(),
                 ability.getPath().replace('_', ' '))).withStyle(ChatFormatting.DARK_AQUA));
+        }
         return lines;
     }
 }
