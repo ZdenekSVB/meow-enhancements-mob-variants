@@ -24,6 +24,7 @@ public final class PlaceConditions {
         register("sky", Sky.MAP_CODEC);
         register("all_of", AllOf.MAP_CODEC);
         register("not", Not.MAP_CODEC);
+        register("winter", Winter.MAP_CODEC);
     }
 
     private static void register(String name, MapCodec<? extends SpawnCondition> codec) {
@@ -62,6 +63,24 @@ public final class PlaceConditions {
 
         @Override
         public MapCodec<Sky> codec() {
+            return MAP_CODEC;
+        }
+    }
+
+    /**
+     * Winter by Serene Seasons at this place (never without it, see {@link Seasons}). Snowy looks use it to come out
+     * in winter outside snowy biomes too.
+     */
+    public record Winter() implements SpawnCondition {
+        public static final MapCodec<Winter> MAP_CODEC = MapCodec.unit(Winter::new);
+
+        @Override
+        public boolean test(SpawnContext context) {
+            return Seasons.winter(context.level().getLevel(), context.biome());
+        }
+
+        @Override
+        public MapCodec<Winter> codec() {
             return MAP_CODEC;
         }
     }

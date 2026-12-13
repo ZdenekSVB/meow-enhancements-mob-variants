@@ -3,7 +3,7 @@ plugins {
 }
 
 // Verze MC / loaderu / Fabric API drž stejné jako ostatní Meow mody (viz AGENTS.md).
-version = '0.5.0+26.4'
+version = '0.5.1+26.4'
 group = 'dev.meow.variants'
 
 loom {
@@ -62,11 +62,19 @@ dependencies {
     gametestCompileOnly 'maven.modrinth:iris:1.12.4+26.4-fabric'
     gametestCompileOnly 'dev.lambdaurora.lambdynamiclights:lambdynamiclights-api:4.14.0+26.4'
     gametestCompileOnly 'maven.modrinth:xaeros-minimap:fabric-26.4-26.6.3'
-    for (mod in ['sodium:mc26.4-0.9.4-fabric', 'iris:1.12.4+26.4-fabric', 'entitytexturefeatures:7.2.9-fabric-26.4',
-                 'entity-model-features:3.3.16-fabric-26.4', 'lambdynamiclights:4.14.0+26.4', 'jade:26.4.1+fabric',
-                 'wthit:fabric-22.1.0', 'badpackets:fabric-0.13.0', 'xaeros-minimap:fabric-26.4-26.6.3',
-                 'journeymap:26.4-6.0.12+fabric'])
-        gametestRuntimeOnly "maven.modrinth:$mod"
+    if (project.hasProperty('withMods')) {
+        // ./gradlew runClientGameTest -PwithMods: beside the other Meow mods and every mod of the test instance
+        // meow-kompatibilita (jars in ../.meow-tools/testmods-26.4, outside the repo; the same versions as below).
+        // Formations turns on its editing tools in a development run and crashes there; this mod comes from the build.
+        gametestRuntimeOnly fileTree(dir: '../.meow-tools/testmods-26.4', include: '*.jar',
+            exclude: ['formations-*.jar', 'meow-mob-variants-*.jar'] + (project.findProperty('skipMods') ?: '').tokenize(','))
+    } else {
+        for (mod in ['sodium:mc26.4-0.9.4-fabric', 'iris:1.12.4+26.4-fabric', 'entitytexturefeatures:7.2.9-fabric-26.4',
+                     'entity-model-features:3.3.16-fabric-26.4', 'lambdynamiclights:4.14.0+26.4', 'jade:26.4.1+fabric',
+                     'wthit:fabric-22.1.0', 'badpackets:fabric-0.13.0', 'xaeros-minimap:fabric-26.4-26.6.3',
+                     'journeymap:26.4-6.0.12+fabric'])
+            gametestRuntimeOnly "maven.modrinth:$mod"
+    }
     gametestRuntimeOnly 'com.terraformersmc:modmenu:22.0.0-rc.1'
 }
 
@@ -81,11 +89,12 @@ def testPacks = [
 // The mods for CompatClientTest are client mods; the server game tests run without them (Xaero's library
 // cannot start inside the game-test server).
 tasks.named('runGameTest') {
-    classpath = classpath.filter { !it.path.replace('\\', '/').contains('/maven.modrinth/') }
+    classpath = classpath.filter { def path = it.path.replace('\\', '/'); !path.contains('/maven.modrinth/') && !path.contains('/testmods-26.4/') }
 }
 
 // Klientský test běží ve skrytém okně (HiddenWindowMixin) a bez zvuku.
 tasks.named('runClientGameTest') {
+    if (project.hasProperty('withMods')) systemProperty 'meow.test.withMods', 'true'
     environment 'ALSOFT_DRIVERS', 'null'
     environment 'SDL_AUDIO_DRIVER', 'dummy'
     doFirst {

@@ -12,7 +12,8 @@
     "fabric-client-gametest": [
       "dev.meow.variants.KitClientTest",
       "dev.meow.variants.JeiClientTest",
-      "dev.meow.variants.CompatClientTest"
+      "dev.meow.variants.CompatClientTest",
+      "dev.meow.variants.ModpackClientTest"
     ],
     "jei_mod_plugin": [
       "dev.meow.variants.JeiClientTest$RuntimeCatcher"

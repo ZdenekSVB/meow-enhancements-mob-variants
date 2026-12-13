@@ -50,6 +50,8 @@
     "modmenu": "*",
     "xaerominimap": "*",
     "journeymap": "*",
-    "entity_model_features": "*"
+    "entity_model_features": "*",
+    "sereneseasons": "*",
+    "biomesoplenty": "*"
   }
 }

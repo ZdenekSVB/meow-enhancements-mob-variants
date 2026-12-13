@@ -8,6 +8,21 @@
         "type": "minecraft:biome",
         "biomes": "#meow_variants:snowy"
       }
+    },
+    {
+      "priority": 1,
+      "condition": {
+        "type": "meow_variants:all_of",
+        "conditions": [
+          {
+            "type": "meow_variants:winter"
+          },
+          {
+            "type": "meow_variants:sky",
+            "visible": true
+          }
+        ]
+      }
     }
   ],
   "abilities": [

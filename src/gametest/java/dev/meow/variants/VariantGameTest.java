@@ -142,6 +142,14 @@ public final class VariantGameTest {
         test.succeed();
     }
 
+    /** Without Serene Seasons it is never winter, so snowy looks stay in snowy places (the server tests run without it). */
+    @GameTest
+    public void winterNeedsSereneSeasons(GameTestHelper test) {
+        var here = SpawnContext.create(test.getLevel(), test.absolutePos(new BlockPos(1, 2, 1)));
+        test.assertFalse(new PlaceConditions.Winter().test(here), "winter without Serene Seasons");
+        test.succeed();
+    }
+
     @GameTest
     public void mobsWithoutVariantsStayUntouched(GameTestHelper test) {
         var cow = new Cow(EntityTypes.COW, test.getLevel());

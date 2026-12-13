@@ -33,8 +33,12 @@ Works with:
 - **Jade** and **WTHIT**: looking at a mob shows its look, where it comes from and what it can do.
 - **LambDynamicLights**: glowing looks (the miner's lamp, crystals, glowing lichen) light up their surroundings.
 - **Entity Model Features** and **Fresh Animations**: looks are drawn on their animated models; the settings can use the vanilla model for mobs with a look, or keep their look instead.
+- **Serene Seasons**: in winter, mobs under the open sky can come in their snowy looks outside snowy biomes too.
+- **Biomes O' Plenty** and other biome mods that use the common biome tags: their deserts, swamps, snowy lands, jungles and wastelands get the matching looks.
+- **Spawn Animations**: mobs climbing out of the ground already wear their look.
 - **Sodium** and **Iris** shaders, **Xaero's Minimap** and **JourneyMap** (each look has its own radar icon).
-- **Mod Menu**: a settings screen (how often looks appear, abilities, sounds, drops, which mobs, what is drawn).
+- **Mod Menu**: a settings screen (how often looks appear, abilities, sounds, drops, which mobs, what is drawn), also usable with Controlify.
+- Performance mods such as Entity Culling, ImmediatelyFast, FerriteCore, Lithium, ModernFix, MoreCulling, C2ME, Sodium Extra and Particle Core.
 
 Operators can try looks with `/meow_variants set`, `reset` and `reroll`.
 

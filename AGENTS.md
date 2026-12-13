@@ -42,6 +42,10 @@ Všechny mody ve složce `Meow Enhancements` musí jít nainstalovat a hrát spo
   - **Xaero's Minimap / World Map**: definice ikon v `assets/xaerominimap/entity/icon/definition/minecraft/*.json` ukazují na `XaeroIcons.variant`, takže každý vzhled má na radaru svou ikonu.
   - **JourneyMap** (entrypoint `journeymap`, `JourneyMapRadar`): ikona na radaru = obličej vzhledu `textures/entity_icon/<mob>/<místo>/<vzhled>.png`, generuje ji `art/VariantArt.java`.
   - **Mod Menu + Cloth Config** (Cloth přibalený přes `include`, jako ve Fletching): `VariantConfigScreen`, soubor `config/meow-mob-variants.json` (`VariantConfig`). Část „svět“ čte server (šance, schopnosti, zvuky, drop, kteří mobové), část „vzhled“ jen klient.
+  - **Serene Seasons** (P5-A): podmínka `meow_variants:winter` (`condition/Seasons`, API čte reflexí, bez SS vždy false); sněžné vzhledy ji mají jako druhou podmínku spolu se `sky`, takže v zimě přijdou i mimo sníh. V tropických biomech SS zima není.
+  - **Biomes O' Plenty** (P12-A): stačí naše tagy biomů (`#c:is_*`, `#minecraft:is_badlands/jungle/nether`); hlídá `ModpackClientTest`.
+- Přehled všech funkcí a chování s mody: `Dokumentace/funkce.md` (Standard 3.8), mění se ve stejném commitu jako kód.
+- `./gradlew runClientGameTest -PwithMods` spustí klientské testy se všemi mody testovací instance (`../.meow-tools/testmods-26.4`, bez vlastního JARu a `formations-*`, další jde vyřadit `-PskipMods=vzor.jar`, Xaero's World Map vyřazovat: v testu se občas zasekne při změně světa); `ModpackClientTest` pak ověří BoP, Serene Seasons, Spawn Animations, Controlify a optimalizační mody. Shadery se v tomhle režimu netestují (padají v Sodium mimo tento mod).
 - `CompatClientTest` (klientský test) spustí hru se Sodium, Iris + Complementary Reimagined, EMF/ETF + Fresh Animations, LambDynamicLights, Jade, WTHIT, Xaero a JourneyMap; balíčky stáhne `runClientGameTest` z Modrinthu (kontrola SHA1).
 
 ## Textury a návrhy vzhledu
