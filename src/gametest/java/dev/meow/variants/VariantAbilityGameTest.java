@@ -64,6 +64,35 @@ public final class VariantAbilityGameTest {
         test.succeed();
     }
 
+    @GameTest
+    public void recipeViewersSeeEveryBundledLook(GameTestHelper test) {
+        var looks = LookCatalog.looks();
+        test.assertValueEqual(looks.size(), 51, "bundled looks");
+        var names = new java.util.HashMap<String, com.google.gson.JsonObject>();
+        for (var language : java.util.List.of("en_us", "cs_cz")) {
+            var file = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer(MeowVariants.MOD_ID).orElseThrow()
+                .findPath("assets/meow_variants/lang/" + language + ".json").orElseThrow();
+            try (var reader = java.nio.file.Files.newBufferedReader(file)) {
+                names.put(language, com.google.gson.JsonParser.parseReader(reader).getAsJsonObject());
+            } catch (java.io.IOException exception) {
+                throw new IllegalStateException(exception);
+            }
+        }
+        for (var look : looks) {
+            test.assertTrue(!look.drops().isEmpty(), look.id() + " shows no drops");
+            for (var drop : look.drops())
+                for (var item : drop.items())
+                    test.assertTrue(net.minecraft.core.registries.BuiltInRegistries.ITEM.containsKey(item), look.id() + " drops an unknown item " + item);
+            for (var ability : look.abilities())
+                for (var language : names.entrySet())
+                    test.assertTrue(language.getValue().has("meow_variants.ability." + ability.getPath()), look.id() + ": " + ability + " has no name in " + language.getKey());
+        }
+        var guardian = looks.stream().filter(look -> look.id().getPath().equals("enderman/desert/strazce_hrobky")).findFirst().orElseThrow();
+        test.assertValueEqual(guardian.drops().getFirst().items().getFirst().getPath(), "enchanted_book", "the tomb guardian's book");
+        test.assertValueEqual(guardian.drops().getFirst().chance(), 0.03F, "the tomb guardian's book chance");
+        test.succeed();
+    }
+
     @GameTest(maxTicks = 120)
     public void explodingCreeperLeavesItsDust(GameTestHelper test) {
         var creeper = wearing(test, EntityTypes.CREEPER, "creeper/badlands/vrstveny", new BlockPos(4, 2, 4));

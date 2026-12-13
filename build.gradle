@@ -3,7 +3,7 @@ plugins {
 }
 
 // Verze MC / loaderu / Fabric API drž stejné jako ostatní Meow mody (viz AGENTS.md).
-version = '0.2.2+26.4'
+version = '0.3.0+26.4'
 group = 'dev.meow.variants'
 
 loom {
@@ -21,14 +21,30 @@ fabricApi {
         createSourceSet = true
         modId = 'meow_variants_test'
         enableGameTests = true
-        enableClientGameTests = false
+        enableClientGameTests = true
     }
+}
+
+repositories {
+    // JEI: only its API is compiled against; the mod runs without JEI (plugin entry point "jei_mod_plugin").
+    maven { url = 'https://maven.blamejared.com/' ; content { includeGroup 'mezz.jei'; includeGroup 'net.mezzdev.config' } }
 }
 
 dependencies {
     minecraft 'com.mojang:minecraft:26.4'
     implementation 'net.fabricmc:fabric-loader:0.20.1'
     implementation 'net.fabricmc.fabric-api:fabric-api:0.169.3+26.4'
+    clientCompileOnly 'mezz.jei:jei-26.4-common-api:32.3.0.7'
+    clientCompileOnly 'mezz.jei:jei-26.4-fabric-api:32.3.0.7'
+    // The client test runs with the real JEI to check the plugin.
+    gametestCompileOnly 'mezz.jei:jei-26.4-common-api:32.3.0.7'
+    gametestRuntimeOnly 'mezz.jei:jei-26.4-fabric:32.3.0.7'
+}
+
+// Klientský test běží ve skrytém okně (HiddenWindowMixin) a bez zvuku.
+tasks.named('runClientGameTest') {
+    environment 'ALSOFT_DRIVERS', 'null'
+    environment 'SDL_AUDIO_DRIVER', 'dummy'
 }
 
 java {

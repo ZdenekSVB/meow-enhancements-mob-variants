@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.meow.variants.test.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["HiddenWindowMixin", "TestMouseMixin"],
+  "injectors": {"defaultRequire": 1}
+}

@@ -8,7 +8,8 @@
   "environment": "*",
   "entrypoints": {
     "main": ["dev.meow.variants.MeowVariants"],
-    "client": ["dev.meow.variants.client.MeowVariantsClient"]
+    "client": ["dev.meow.variants.client.MeowVariantsClient"],
+    "jei_mod_plugin": ["dev.meow.variants.client.jei.MeowVariantsJeiPlugin"]
   },
   "mixins": [
     {"config": "meow_variants.client.mixins.json", "environment": "client"}
@@ -18,5 +19,8 @@
     "minecraft": "26.4",
     "java": ">=25",
     "fabric-api": "*"
+  },
+  "suggests": {
+    "jei": "*"
   }
 }

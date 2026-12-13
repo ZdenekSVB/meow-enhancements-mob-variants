@@ -32,6 +32,11 @@ Všechny mody ve složce `Meow Enhancements` musí jít nainstalovat a hrát spo
 - Schopnosti, loot a zvuky (jen server, volitelné pole varianty): `abilities` (id z `VariantAbilities`, např. `meow_variants:freezing_hit`), `loot_table` (padá při smrti navíc k vanilla lootu; každý vzhled kousek toho, z čeho je – výběr dropů 2026-12-13, skalní věž jako jediná zlatý ingot z creeperů) a `sounds` (`hurt`, `death`, `step`, `ambient`; libovolné sound event id, hraje se navíc k vanilla hlasu). Běží přes Fabric eventy ve `VariantEffects` (žádný mixin): výbuch creepera se pozná při `ENTITY_UNLOAD` (DISCARDED + nafouknutý), zásah přes `AFTER_DAMAGE`, tikající schopnosti a kroky jen u mobů, které je mají. Síla „znatelná“ (výběr 2026-12-11): efekty úrovně II na 5–8 s. Výběr schopností je u každého vzhledu zvlášť podle toho, z čeho je.
 - Kreativní záložka „Meow – Vzhledy mobů“ (`VariantCreativeTab`): vajíčko pro každý vzhled z registru (i z datapacků), vzhled se uloží do `fabric:attachments` v `entity_data`, takže ho picker nepřepíše. Názvy v lang: `meow_variants.look.<mob>.<místo>.<vzhled>`, místa `meow_variants.place.<místo>`; nový vzhled potřebuje i řádky v `cs_cz` a `en_us`.
 
+## Kompatibilita s jinými mody
+
+- **JEI** (volitelné, `suggests`): plugin `client/jei/MeowVariantsJeiPlugin` přes Fabric entrypoint `jei_mod_plugin`, kompiluje se jen proti JEI API (`clientCompileOnly`). Kategorie „Vzhledy mobů“ (`LookCategory`) = vajíčko, místo, schopnost a drop každého vzhledu; vajíčka mají podle vzhledu vlastní subtyp. Data čte `LookCatalog` přímo z přibalených souborů modu (klient ze serveru schopnosti ani loot nedostává), takže vzhledy z datapacků v JEI nejsou. Popisy schopností: lang `meow_variants.ability.<id>` v `cs_cz` i `en_us`, nová schopnost potřebuje oba řádky (hlídá test).
+- Plán dalších modů (Jade/WTHIT, EMF/ETF, LambDynamicLights, nastavení, shadery): `Vydani/kompatibilita-plan.md`.
+
 ## Textury a návrhy vzhledu
 
 Vzhledy se kreslí při buildu přes vanilla texturu podle návrhů v `art/VariantArt.java`: přebarvení + detaily (oblečení, vzory, porost). V repu tak nejsou žádné pixely od Mojangu. Ručně nakreslená textura na stejné cestě v `src/client/resources/assets/meow_variants/textures/entity/<mob>/<místo>/<vzhled>.png` má přednost a návrh se přeskočí.
@@ -49,7 +54,7 @@ Výběr je hotový (2026-12-05): `designs()` vrací 51 vybraných vzhledů, kaž
 Uživatel během práce pracuje na počítači dál — build a testy jen přes Gradle na pozadí, ve hře testuje uživatel sám.
 
 Java není v PATH. Build běží se stejným JDK a Gradle cache jako Fletching Table:
-`JAVA_HOME=%LOCALAPPDATA%/Temp/meow-fletching-26/jdk-25.0.5.1+2`, `GRADLE_USER_HOME=%LOCALAPPDATA%/Temp/meow-fletching-26/gradle-cache`, pak `./gradlew build` a `./gradlew runGameTest` (serverové testy v `src/gametest`, bez okna).
+`JAVA_HOME=%LOCALAPPDATA%/Temp/meow-fletching-26/jdk-25.0.5.1+2`, `GRADLE_USER_HOME=%LOCALAPPDATA%/Temp/meow-fletching-26/gradle-cache`, pak `./gradlew build` a `./gradlew runGameTest` (serverové testy v `src/gametest`, bez okna). `./gradlew runClientGameTest` spustí hru se skutečným JEI ve skrytém okně a bez zvuku (`HiddenWindowMixin`, `JeiClientTest`), snímky v `build/run/clientGameTest/screenshots`.
 
 ## Návrhy
 

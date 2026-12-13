@@ -27,6 +27,8 @@ Every variant is one small JSON file with a texture and the conditions for it, i
 
 The mod swaps the texture and draws the parts that stick out on top of the vanilla model; abilities and sounds run through Fabric events. Models and animations stay vanilla, so it works next to mods that change mob behaviour or draw things on mobs. If you remove the mod, every mob returns to its vanilla look.
 
+With **JEI** installed, a "Mob looks" page shows every look's spawn egg, where it lives, what it can do and what it drops; look up the uses of an item to see which looks drop it.
+
 Operators can try looks with `/meow_variants set`, `reset` and `reroll`.
 
 **Minecraft Java 26.4 · Fabric · Requires Fabric API on client and server.**
